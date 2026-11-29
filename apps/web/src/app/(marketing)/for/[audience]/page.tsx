@@ -93,7 +93,7 @@ export default async function AudiencePage({ params }: Params) {
         </div>
       </section>
 
-      {(audience.id === "founders" || audience.id === "mentors") && <MentorshipProgramme />}
+      {(audience.id === "founders" || audience.id === "mentors") && <MentorshipProgramme audience={audience.id} />}
 
       {(audience.id === "founders" || audience.id === "investors") && <ConnectRequestsBand />}
 

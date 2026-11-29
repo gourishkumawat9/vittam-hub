@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MailCheck, MessagesSquare, PenLine, Rocket, Search } from "lucide-react";
+import { ArrowRight, MailCheck, MessagesSquare, PenLine, Rocket, Search } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
 
 import { SectionHeading } from "./SectionHeading";
 
@@ -16,6 +17,10 @@ interface ProgrammeStep {
  * The owner's mentorship programme process (November 2026). Applications
  * aren't open in the product yet, so the section says so (CLAUDE.md §2), and
  * it never promises selection, funding or investor introductions.
+ *
+ * Selection only admits a venture to the programme's cohort. The platform
+ * itself stays open to every founder: profiles, mentor sessions and connect
+ * requests don't depend on being selected.
  */
 const STEPS: ProgrammeStep[] = [
   {
@@ -49,13 +54,30 @@ const STEPS: ProgrammeStep[] = [
  * Five pill-shaped steps joined by a blue line, with the title and description
  * under each. On phones the steps stack and the line runs down the left.
  */
-export function MentorshipProgramme() {
+const COPY = {
+  founders: {
+    intro: "A structured programme that pairs selected ventures with experienced mentors, in five steps.",
+    next: "Until applications open, you can create your founder profile and request a session with any mentor.",
+    linkLabel: "Create your founder profile",
+    href: "/register?role=founder",
+  },
+  mentors: {
+    intro:
+      "Founders apply, a panel of mentors selects the ventures, and each venture builds its growth plan with mentors from different fields.",
+    next: "Want to mentor in the programme?",
+    linkLabel: "Start with your mentor profile",
+    href: "/register?role=mentor",
+  },
+} as const;
+
+export function MentorshipProgramme({ audience }: { audience: keyof typeof COPY }) {
+  const copy = COPY[audience];
   return (
-    <section id="mentorship-programme" className="scroll-mt-20 bg-background">
+    <section id="mentorship-programme" className="scroll-mt-20 border-b border-border bg-background">
       <div className="mx-auto max-w-content px-6 py-20 lg:py-24">
         <SectionHeading eyebrow="Mentorship programme" title="How the mentorship programme works" />
         <p className="mx-auto mt-4 max-w-2xl text-center text-text-secondary">
-          A structured programme that pairs selected ventures with experienced mentors, in five steps.
+          {copy.intro}
         </p>
         <p className="mt-5 flex justify-center">
           <span className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:border-brand-primary/30 dark:bg-brand-primary/15 dark:text-brand-primary">
@@ -97,7 +119,15 @@ export function MentorshipProgramme() {
           ))}
         </ol>
 
-        <p className="mx-auto mt-14 max-w-2xl text-center text-xs leading-relaxed text-text-secondary">
+        <p className="mx-auto mt-14 max-w-2xl text-center text-sm text-text-secondary">
+          {copy.next}{" "}
+          <Link href={copy.href} className="inline-flex items-center gap-1 font-semibold text-brand-primary hover:underline">
+            {copy.linkLabel}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </p>
+
+        <p className="mx-auto mt-4 max-w-2xl text-center text-xs leading-relaxed text-text-secondary">
           Places depend on fit with the programme&apos;s criteria. Selection isn&apos;t guaranteed, and taking part doesn&apos;t
           guarantee funding or investor introductions.
         </p>
