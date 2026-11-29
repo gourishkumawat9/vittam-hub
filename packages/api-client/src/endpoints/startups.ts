@@ -39,10 +39,46 @@ interface StartupProductSummary {
   productName: string | null;
   description: string | null;
   website: string | null;
+  appStoreUrl?: string | null;
+  playStoreUrl?: string | null;
   demoVideoUrl: string | null;
   pitchVideoUrl: string | null;
   screenshots: string[];
   technologyStack: string[];
+}
+
+/**
+ * Money arrives as a decimal string, or, for a visitor who isn't an investor,
+ * as a range label ("₹1L–10L") or null, depending on the founder's
+ * `metricsVisibility` (common/startups/startup-visibility.ts in the API).
+ */
+type ProjectedAmount = string | number | null;
+
+export interface StartupTractionSummary {
+  monthlyRevenueAmount: ProjectedAmount;
+  arrAmount: ProjectedAmount;
+  mrrAmount: ProjectedAmount;
+  totalUsers: number | null;
+  totalCustomers: number | null;
+  downloads: number | null;
+  retentionRatePercent: string | number | null;
+  growthRatePercent: string | number | null;
+  partnerships: string[];
+  awards: string[];
+  patents: string[];
+  mediaMentions: string[];
+}
+
+/** The raise, goal, valuation, runway, burn and use of funds are null unless the viewer is an investor or the owner. */
+export interface StartupFundingSummary {
+  fundingTypes: string[];
+  currentRaiseAmount: ProjectedAmount;
+  fundingGoalAmount: ProjectedAmount;
+  valuationAmount: ProjectedAmount;
+  previousInvestors: string[];
+  useOfFunds: string | null;
+  runwayMonths: number | null;
+  monthlyBurnRateAmount: ProjectedAmount;
 }
 
 /** The full public-profile shape — `startupSchema` stays slim for search results; this reflects everything `getBySlug`/`getMine` actually return. */
@@ -52,11 +88,18 @@ export interface StartupProfile extends Startup {
   problemStatement: string | null;
   solution: string | null;
   businessModelSummary: string | null;
+  uniqueValueProposition?: string | null;
+  registrationStatus?: string | null;
   headquarters: string | null;
   subIndustry: string | null;
   teamMembers: StartupTeamMemberSummary[];
   product: StartupProductSummary | null;
   milestones: StartupMilestone[];
+  /** Only on `getBySlug`, already filtered for the viewer. */
+  traction?: StartupTractionSummary | null;
+  funding?: StartupFundingSummary | null;
+  /** Only on `getBySlug`: whether this is one of the shared demo profiles. */
+  owner?: { isDemo: boolean };
   trustScore?: TrustScore;
 }
 

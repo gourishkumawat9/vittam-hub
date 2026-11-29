@@ -19,6 +19,10 @@ function setup(password?: string) {
     userProfile: { upsert: upsert(), update: upsert() },
     startup: { upsert: upsert() },
     startupProduct: { upsert: upsert() },
+    startupTraction: { upsert: upsert() },
+    startupFunding: { upsert: upsert() },
+    startupTeamMember: { count: jest.fn().mockResolvedValue(0), createMany: jest.fn().mockResolvedValue({ count: 1 }) },
+    startupMilestone: { count: jest.fn().mockResolvedValue(0), createMany: jest.fn().mockResolvedValue({ count: 1 }) },
     investor: { upsert: upsert() },
     mentorProfile: { upsert: upsert() },
     incubatorProfile: { upsert: upsert() },
@@ -86,8 +90,12 @@ describe("DemoAccountsService", () => {
       expect(args.create.onboardingStatus).toBe("COMPLETED");
     }
     expect(tx.startup.upsert).toHaveBeenCalledTimes(2);
-    // Each demo startup gets its made-up product picture.
+    // Each demo startup gets its made-up product picture, team and milestones; the one that is raising gets traction and funding.
     expect(tx.startupProduct.upsert).toHaveBeenCalledTimes(2);
+    expect(tx.startupTeamMember.createMany).toHaveBeenCalledTimes(2);
+    expect(tx.startupMilestone.createMany).toHaveBeenCalledTimes(2);
+    expect(tx.startupTraction.upsert).toHaveBeenCalledTimes(1);
+    expect(tx.startupFunding.upsert).toHaveBeenCalledTimes(1);
     expect(tx.serviceProviderProfile.upsert).not.toHaveBeenCalled();
     expect(tx.jobSeekerProfile.upsert).not.toHaveBeenCalled();
     expect(tx.investor.upsert).toHaveBeenCalledTimes(1);
@@ -108,5 +116,14 @@ describe("DemoAccountsService", () => {
     const { service, prisma } = setup(undefined);
     prisma.user.updateMany.mockRejectedValue(new Error("db down"));
     await expect(service.onApplicationBootstrap()).resolves.toBeUndefined();
+  });
+
+  it("leaves a demo startup's milestones and team alone once it has some", async () => {
+    const { service, tx } = setup();
+    tx.startupTeamMember.count.mockResolvedValue(3);
+    tx.startupMilestone.count.mockResolvedValue(5);
+    await expect(service.sync(PASSWORD)).resolves.toBe("enabled");
+    expect(tx.startupTeamMember.createMany).not.toHaveBeenCalled();
+    expect(tx.startupMilestone.createMany).not.toHaveBeenCalled();
   });
 });

@@ -23,7 +23,9 @@ export function StatStrip({ stats, className }: { stats: Stat[]; className?: str
         className,
       )}
     >
-      {stats.map((stat) => {
+      {stats.map((stat, index) => {
+        // Two to a row below large screens: an odd last number takes the whole row instead of leaving a grey gap.
+        const span = stats.length % 2 === 1 && index === stats.length - 1 && "col-span-2 lg:col-span-1";
         const body = (
           <>
             <dt className="caption-4">{stat.label}</dt>
@@ -35,12 +37,15 @@ export function StatStrip({ stats, className }: { stats: Stat[]; className?: str
           <Link
             key={stat.label}
             href={stat.href}
-            className="flex flex-col gap-1 bg-surface p-4 transition-colors duration-300 ease-base hover:bg-brand-50 focus-visible:relative dark:hover:bg-white/5 sm:p-6"
+            className={cn(
+              "flex flex-col gap-1 bg-surface p-4 transition-colors duration-300 ease-base hover:bg-brand-50 focus-visible:relative dark:hover:bg-white/5 sm:p-6",
+              span,
+            )}
           >
             {body}
           </Link>
         ) : (
-          <div key={stat.label} className="flex flex-col gap-1 bg-surface p-4 sm:p-6">
+          <div key={stat.label} className={cn("flex flex-col gap-1 bg-surface p-4 sm:p-6", span)}>
             {body}
           </div>
         );

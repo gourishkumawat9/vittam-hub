@@ -132,7 +132,15 @@ export class StartupsService {
   async getBySlug(slug: string) {
     const startup = await this.prisma.startup.findUnique({
       where: { slug },
-      include: { teamMembers: true, product: true, milestones: { orderBy: { achievedAt: "asc" } }, traction: true, funding: true },
+      include: {
+        teamMembers: true,
+        product: true,
+        milestones: { orderBy: { achievedAt: "asc" } },
+        traction: true,
+        funding: true,
+        // Only whether it is a demo profile, so the public page can say so (CLAUDE.md §2).
+        owner: { select: { isDemo: true } },
+      },
     });
     if (!startup) throw new NotFoundException("Startup not found");
     return startup;

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKnownCurrentUser } from "@vittamhub/api-client";
 import { Menu, X } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,6 +10,7 @@ import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { findAudience } from "@/data/audiences";
 import { useScrolled } from "@/hooks/useScrolled";
+import { roleHome } from "@/lib/role-home";
 import { cn } from "@/lib/utils";
 
 import { NavDropdown, type NavDropdownItem } from "./NavDropdown";
@@ -51,6 +53,8 @@ export function NavBar() {
   const scrolled = useScrolled();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Known only once a page has asked (the startup profile does, the home page doesn't), so signed-out visits cost nothing.
+  const { data: user } = useKnownCurrentUser();
 
   useEffect(() => setMobileOpen(false), [pathname]);
 
@@ -94,18 +98,29 @@ export function NavBar() {
 
         <div className="hidden items-center gap-2 xl:flex">
           <ThemeToggle />
-          <Link
-            href="/login"
-            className="rounded-button px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-background-secondary"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/register"
-            className="rounded-button bg-action px-6 py-2.5 text-sm font-medium text-white hover:bg-action-hover transition-transform hover:scale-[1.02] active:scale-[0.98]"
-          >
-            Get started
-          </Link>
+          {user ? (
+            <Link
+              href={roleHome(user.role)}
+              className="rounded-button bg-action px-6 py-2.5 text-sm font-medium text-white hover:bg-action-hover transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            >
+              Your dashboard
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="rounded-button px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-background-secondary"
+              >
+                Log in
+              </Link>
+              <Link
+                href="/register"
+                className="rounded-button bg-action px-6 py-2.5 text-sm font-medium text-white hover:bg-action-hover transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              >
+                Get started
+              </Link>
+            </>
+          )}
         </div>
 
         <div className="flex items-center gap-1 xl:hidden">
@@ -146,15 +161,26 @@ export function NavBar() {
             ))}
           </div>
           <div className="mt-6 flex flex-col gap-2">
-            <Link
-              href="/login"
-              className="rounded-button border border-border px-4 py-2.5 text-center text-sm font-medium text-text-primary"
-            >
-              Log in
-            </Link>
-            <Link href="/register" className="rounded-button bg-action px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-action-hover">
-              Get started
-            </Link>
+            {user ? (
+              <Link
+                href={roleHome(user.role)}
+                className="rounded-button bg-action px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-action-hover"
+              >
+                Your dashboard
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="rounded-button border border-border px-4 py-2.5 text-center text-sm font-medium text-text-primary"
+                >
+                  Log in
+                </Link>
+                <Link href="/register" className="rounded-button bg-action px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-action-hover">
+                  Get started
+                </Link>
+              </>
+            )}
           </div>
         </nav>
       )}
