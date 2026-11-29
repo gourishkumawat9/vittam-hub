@@ -1,0 +1,32 @@
+name: Keep API awake
+
+# The API runs on Render's free plan, which sleeps after 15 idle minutes and
+# then makes the next visitor wait about a minute ("Waking up VittamHub").
+# Pinging /ping (no database, no Redis) every 10 minutes keeps it awake.
+# Backup for the cron-job.org job in docs/deploy-render.md: GitHub can delay
+# scheduled runs at busy times, so the two together leave fewer gaps.
+# Free for a public repository. Remove once the API is on a paid instance.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-api-awake
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Ping the API
+        # A sleeping service holds the request open while it boots, so allow
+        # up to 2 minutes; retry once in case the first try hit a restart.
+        run: |
+          curl --fail --silent --show-error --max-time 120 --retry 2 --retry-delay 10 \
+            -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n" \
+            https://api.vittamhub.com/ping
