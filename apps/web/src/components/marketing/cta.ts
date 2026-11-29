@@ -9,8 +9,8 @@ const base =
 export const cta = {
   /** The action colour on white or grey: the main thing to click. */
   primary: `${base} bg-action text-white shadow-sm hover:bg-action-hover focus-visible:ring-action`,
-  /** The main button on a blue band: still the action colour, which stands out most against blue. */
-  white: `${base} bg-action text-white shadow-md hover:bg-action-hover focus-visible:ring-white focus-visible:ring-offset-brand-700`,
+  /** The main button on a blue band: white, with the action colour as its label. */
+  white: `${base} bg-white text-action-ink shadow-md hover:bg-action-50 focus-visible:ring-white focus-visible:ring-offset-brand-700`,
   /** Outline on a blue band. */
   outlineOnBlue: `${base} border border-white/50 text-white hover:bg-white/10 focus-visible:ring-white focus-visible:ring-offset-brand-700`,
   /** Outline on white or grey. */

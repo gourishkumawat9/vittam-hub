@@ -147,7 +147,7 @@ export function WhyVittamHub() {
                           <ul className="flex flex-col gap-2">
                             {feature.points.map((point) => (
                               <li key={point} className="flex items-start gap-2 text-sm text-text-primary">
-                                <Check className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden="true" />
+                                <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                                 {point}
                               </li>
                             ))}

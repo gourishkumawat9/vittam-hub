@@ -6,6 +6,9 @@
  * needed, credit appreciated but not required. We credit each photo anyway,
  * on the photo itself (`PhotoCredit`) and on the About page.
  *
+ * Every photo shows what its page is for (an idea, a mentor's conversation,
+ * a programme, a campus, a deal), never a landmark or a generic skyline.
+ *
  * Rules (CLAUDE.md §2, §9a):
  *  - A photo sets the scene; it never stands in for a VittamHub member. No
  *    photo of a person is captioned or placed as a founder, investor, mentor
@@ -35,16 +38,15 @@ function photo(name: string, unsplashId: string, alt: string, width: number, hei
 }
 
 export const PHOTOS = {
-  gatewayOfIndia: photo(
-    "gateway-of-india",
-    "1570168007204-dfb528c6958f",
-    "The Gateway of India in Mumbai at dusk, under a pink and violet sky",
-    1200,
+  /** The first step: an idea becoming a product. Founders, the loading page. */
+  wireframeSketch: photo(
+    "wireframe-sketch",
+    "1581291518857-4e27b48ff24e",
+    "A hand sketching an app's screens on paper",
     1600,
-    "50% 40%",
+    1066,
+    "50% 55%",
   ),
-  indiaGate: photo("india-gate", "1587474260584-136574528ed5", "India Gate in New Delhi at dusk", 1600, 1066, "50% 45%"),
-  cityDusk: photo("city-dusk", "1596176530529-78163a4f7af2", "A city's lights coming on at dusk, seen from above", 1600, 1002),
   ideaSketch: photo(
     "idea-sketch",
     "1432888498266-38ffec3eaf0a",
@@ -53,15 +55,7 @@ export const PHOTOS = {
     1062,
     "50% 40%",
   ),
-  notebook: photo("notebook", "1434030216411-0b793f4b4173", "Someone writing notes in a notebook beside a laptop", 1600, 1066),
-  reviewNotes: photo(
-    "review-notes",
-    "1454165804606-c3d57bc86b40",
-    "Two people going through printed notes beside their laptops",
-    1600,
-    1068,
-  ),
-  charts: photo("charts", "1460925895917-afdab827c52f", "A laptop showing charts on a glass desk", 1600, 1140, "50% 45%"),
+  /** Guidance: a one-to-one conversation. Mentors, the loading page. */
   conversation: photo(
     "conversation",
     "1517245386807-bb43f82c33c4",
@@ -69,9 +63,36 @@ export const PHOTOS = {
     1600,
     1066,
   ),
-  whiteboard: photo("whiteboard", "1532619675605-1ede6c2ed2b0", "A plan being sketched out on a whiteboard", 1600, 1067, "40% 50%"),
-  workspace: photo("workspace", "1497366811353-6870744d04b2", "A bright, empty open-plan workspace with a long table", 1600, 1068),
+  /** A programme being planned on a wall of notes. Incubators and accelerators. */
+  planningWall: photo(
+    "planning-wall",
+    "1542626991-cbc4e32524cc",
+    "A hand adding a note to a wall of sticky notes planning a programme",
+    1600,
+    1069,
+    "60% 50%",
+  ),
+  /** Campus. Universities and their startup cells. */
   campus: photo("campus", "1562774053-701939374585", "A university building across a sunlit lawn", 1600, 1048, "50% 55%"),
+  /** Startups at work, as an investor discovers them. */
+  startupOffice: photo(
+    "startup-office",
+    "1559136555-9303baea8ebd",
+    "A small team at work in an open-plan startup office",
+    1600,
+    1066,
+  ),
+  /** An investor reviewing a deal. */
+  reviewNotes: photo(
+    "review-notes",
+    "1454165804606-c3d57bc86b40",
+    "Two people going through printed notes beside their laptops",
+    1600,
+    1068,
+  ),
+  /** Investment: papers being signed. Founders' investor page, the loading page. */
+  signing: photo("signing", "1450101499163-c8848c66ca85", "A hand signing a document at a desk", 1600, 1068, "40% 50%"),
+  /** Events and talks. The community. */
   audience: photo("audience", "1540575467063-178a50c2df87", "An audience at a talk, seen from behind", 1600, 1066, "50% 60%"),
 } as const satisfies Record<string, SitePhoto>;
 

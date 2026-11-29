@@ -35,7 +35,7 @@ export function useLiveProfileStrength(): ProfileStrength | null {
 }
 
 function tone(percent: number) {
-  if (percent >= 80) return { label: "Strong", bar: "bg-success-600", text: "text-success-700 dark:text-success-400" };
+  if (percent >= 80) return { label: "Strong", bar: "bg-brand-700", text: "text-brand-800 dark:text-brand-200" };
   if (percent >= 50) return { label: "Getting there", bar: "bg-brand-600", text: "text-brand-700 dark:text-brand-300" };
   return { label: "Just started", bar: "bg-brand-500", text: "text-brand-700 dark:text-brand-300" };
 }

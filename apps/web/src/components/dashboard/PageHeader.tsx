@@ -15,6 +15,7 @@ export function PageHeader({
   meta,
   actions,
   photo,
+  picture,
   className,
 }: {
   title: React.ReactNode;
@@ -28,9 +29,12 @@ export function PageHeader({
    * working pages (lists, settings) keep the plain header.
    */
   photo?: PhotoName;
+  /** The member's own picture (a startup's product picture), shown in place of `photo` when there is one. */
+  picture?: { src: string; alt: string } | null;
   className?: string;
 }) {
-  if (photo) {
+  if (photo || picture) {
+    const media = "h-48 sm:h-56 lg:order-2 lg:h-auto lg:min-h-[320px]";
     return (
       <header
         className={cn(
@@ -38,7 +42,17 @@ export function PageHeader({
           className,
         )}
       >
-        <Photo name={photo} priority decorative sizes="(min-width: 1024px) 40vw, 100vw" className="h-48 sm:h-56 lg:order-2 lg:h-auto lg:min-h-[320px]" />
+        {picture ? (
+          <div className={cn("relative overflow-hidden bg-brand-50", media)}>
+            {/* The whole picture, uncropped and framed: it is the founder's own product screen. */}
+            <div className="absolute inset-0 flex items-center justify-center p-6 sm:p-8">
+              {/* eslint-disable-next-line @next/next/no-img-element -- the member's own uploaded picture */}
+              <img src={picture.src} alt={picture.alt} className="max-h-full max-w-full rounded-lg border border-border shadow-md" />
+            </div>
+          </div>
+        ) : (
+          photo && <Photo name={photo} priority decorative sizes="(min-width: 1024px) 40vw, 100vw" className={media} />
+        )}
         <div className="flex min-w-0 flex-col justify-center gap-6 p-6 sm:p-8 lg:p-12">
           <div className="flex min-w-0 flex-col gap-4">
             <h1 className="heading-3">{title}</h1>

@@ -152,7 +152,7 @@ export default function FounderDocumentsPage() {
                     <span
                       className={cn(
                         "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
-                        doc ? "bg-success-50 text-success-600 dark:bg-success-500/10" : "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200",
+                        doc ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200" : "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200",
                       )}
                     >
                       {doc ? <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> : <FileText className="h-5 w-5" aria-hidden="true" />}

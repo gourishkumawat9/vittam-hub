@@ -50,7 +50,7 @@ export default function AboutPage() {
         title="Every startup deserves a verified digital identity."
         intro="VittamHub helps founders build trust, gain visibility, and connect with investors and mentors, alongside a community of founders at their stage. We believe investors should discover startups through transparency, not cold outreach."
         image={PRODUCT_SHOTS.startupProfile}
-        photo="indiaGate"
+        photo="ideaSketch"
       />
 
       <section className="bg-background">

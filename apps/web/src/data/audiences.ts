@@ -45,7 +45,7 @@ export interface Audience {
 export const AUDIENCES: Audience[] = [
   {
     id: "founders",
-    photo: "ideaSketch",
+    photo: "wireframeSketch",
     label: "Founders",
     singular: "a founder",
     eyebrow: "For founders",
@@ -257,7 +257,7 @@ export const AUDIENCES: Audience[] = [
   },
   {
     id: "incubators",
-    photo: "workspace",
+    photo: "planningWall",
     label: "Incubators",
     singular: "an incubator",
     eyebrow: "For incubators and accelerators",

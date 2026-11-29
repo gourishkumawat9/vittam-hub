@@ -190,7 +190,7 @@ export default function DocumentVaultPage() {
                 <span
                   className={cn(
                     "flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
-                    doc ? "bg-success-50 text-success-600 dark:bg-success-500/10" : "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200",
+                    doc ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200" : "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200",
                   )}
                 >
                   {doc ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : <BadgeCheck className="h-4 w-4" aria-hidden="true" />}

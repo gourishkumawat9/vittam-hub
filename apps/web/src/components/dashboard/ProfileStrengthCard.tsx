@@ -64,7 +64,7 @@ export function ProfileStrengthCard({ className }: { className?: string }) {
           </ul>
         </div>
       ) : (
-        <p className="text-xs text-success-600">Every question is answered. Your profile is complete.</p>
+        <p className="text-xs text-brand-700 dark:text-brand-300">Every question is answered. Your profile is complete.</p>
       )}
     </Card>
   );

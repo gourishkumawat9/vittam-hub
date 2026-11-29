@@ -21,6 +21,25 @@ type DemoAccount = {
 const now = () => new Date();
 
 /**
+ * The demo startups' made-up logos and product pictures, served by the
+ * website from public/images/demo. They show what a startup profile looks
+ * like once a founder adds pictures; each product picture says it is a demo
+ * startup made up for VittamHub (CLAUDE.md §2).
+ */
+const demoImage = (file: string) => `${(process.env.APP_URL ?? "https://vittamhub.com").replace(/\/$/, "")}/images/demo/${file}`;
+
+/** Gives a demo startup its product picture (the wizard's Product step, `StartupProduct.screenshots`). */
+async function withDemoProductPicture<T extends { id: string }>(tx: Prisma.TransactionClient, startup: T, file: string): Promise<T> {
+  const screenshots = [demoImage(file)];
+  await tx.startupProduct.upsert({
+    where: { startupId: startup.id },
+    update: { screenshots },
+    create: { startupId: startup.id, screenshots },
+  });
+  return startup;
+}
+
+/**
  * What the wizard's first step asks everyone for. Filled in so that "Edit
  * profile" on a demo account opens complete and can be saved straight away:
  * with these blank, saving any edit failed on "Personal details: Required".
@@ -52,7 +71,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     email: `founder@${DEMO_EMAIL_DOMAIN}`,
     fullName: "Demo Founder",
     role: UserRole.FOUNDER,
-    profile: (tx, ownerId) => {
+    profile: async (tx, ownerId) => {
       const data = {
         name: "Demo Startup",
         tagline: "AI study planner for college students (demo profile)",
@@ -67,23 +86,25 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
         foundedYear: 2026,
         location: "Jaipur, India",
         headquarters: "Jaipur, India",
+        logoUrl: demoImage("demo-startup-logo.svg"),
         isFundraising: true,
         verificationStatus: "VERIFIED" as const,
         verifiedAt: now(),
         publishedAt: now(),
       };
-      return tx.startup.upsert({
+      const startup = await tx.startup.upsert({
         where: { ownerId },
         update: data,
         create: { ...data, ownerId, slug: "demo-startup" },
       });
+      return withDemoProductPicture(tx, startup, "demo-startup-product.webp");
     },
   },
   {
     email: `founder2@${DEMO_EMAIL_DOMAIN}`,
     fullName: "Demo Founder Two",
     role: UserRole.FOUNDER,
-    profile: (tx, ownerId) => {
+    profile: async (tx, ownerId) => {
       const data = {
         name: "Demo Fintech Startup",
         tagline: "UPI savings app for first-time earners (demo profile)",
@@ -98,16 +119,18 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
         foundedYear: 2026,
         location: "Bengaluru, India",
         headquarters: "Bengaluru, India",
+        logoUrl: demoImage("demo-fintech-startup-logo.svg"),
         isFundraising: false,
         verificationStatus: "VERIFIED" as const,
         verifiedAt: now(),
         publishedAt: now(),
       };
-      return tx.startup.upsert({
+      const startup = await tx.startup.upsert({
         where: { ownerId },
         update: data,
         create: { ...data, ownerId, slug: "demo-fintech-startup" },
       });
+      return withDemoProductPicture(tx, startup, "demo-fintech-startup-product.webp");
     },
   },
   {

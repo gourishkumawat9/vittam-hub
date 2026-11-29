@@ -58,7 +58,7 @@ export function QuickViewDialog({ startup, onOpenChange }: QuickViewDialogProps)
             {startup.trustScore.factors.map((factor) => (
               <li key={factor.key} className="flex items-center justify-between text-xs text-text-secondary">
                 <span>{factor.label}</span>
-                <span className={factor.earned ? "text-success-600" : "text-text-secondary"}>{factor.earned ? "Yes" : "No"}</span>
+                <span className={factor.earned ? "text-brand-700 dark:text-brand-300" : "text-text-secondary"}>{factor.earned ? "Yes" : "No"}</span>
               </li>
             ))}
           </ul>
@@ -71,7 +71,7 @@ export function QuickViewDialog({ startup, onOpenChange }: QuickViewDialogProps)
               {startup.matchScore.reasons.map((reason) => (
                 <li key={reason.key} className="flex items-center justify-between text-xs text-text-secondary">
                   <span>{reason.label}</span>
-                  <span className={reason.matched ? "text-success-600" : "text-text-secondary"}>{reason.matched ? "Yes" : "No"}</span>
+                  <span className={reason.matched ? "text-brand-700 dark:text-brand-300" : "text-text-secondary"}>{reason.matched ? "Yes" : "No"}</span>
                 </li>
               ))}
             </ul>

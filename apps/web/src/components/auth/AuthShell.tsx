@@ -53,7 +53,7 @@ export function AuthShell({ children, variant = "narrow", cardClassName }: AuthS
           <ul className="flex flex-col gap-2">
             {POINTS.map((point) => (
               <li key={point} className="flex items-start gap-4 text-sm leading-relaxed text-text-primary">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden="true" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                 {point}
               </li>
             ))}

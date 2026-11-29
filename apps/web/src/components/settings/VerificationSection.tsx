@@ -82,7 +82,7 @@ export function VerificationSection({ user }: { user: User }) {
           <li key={requirement.key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 text-sm">
             <span className="flex min-w-0 items-start gap-2">
               {requirement.met ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden />
               ) : (
                 <Circle className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary" aria-hidden />
               )}

@@ -62,7 +62,7 @@ function AutosaveIndicator({ status, isEditing }: { status: AutosaveStatus; isEd
       )}
       {status === "saved" && (
         <>
-          <Cloud className="h-3.5 w-3.5 text-success-600" /> Saved
+          <Cloud className="h-3.5 w-3.5 text-brand-700 dark:text-brand-300" /> Saved
         </>
       )}
       {status === "error" && (
@@ -114,7 +114,7 @@ function StepNav({
           <span
             className={cn(
               "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-              step.done ? "border-success-600 bg-success-600 text-white" : "border-border bg-surface text-text-secondary",
+              step.done ? "border-brand-700 bg-brand-700 text-white" : "border-border bg-surface text-text-secondary",
             )}
           >
             {step.done ? <Check className="h-3 w-3" aria-label="Added" /> : <Plus className="h-3 w-3" aria-hidden="true" />}
@@ -123,7 +123,7 @@ function StepNav({
           <span
             className={cn(
               "font-numeric flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
-              isComplete ? "bg-success-600 text-white" : isActive ? "bg-brand-700 text-white" : "bg-border text-text-secondary",
+              isComplete ? "bg-brand-700 text-white" : isActive ? "bg-brand-700 text-white" : "bg-border text-text-secondary",
             )}
           >
             {isComplete ? <Check className="h-3 w-3" aria-label="Done" /> : index + 1}

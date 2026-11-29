@@ -18,6 +18,7 @@ function setup(password?: string) {
     },
     userProfile: { upsert: upsert(), update: upsert() },
     startup: { upsert: upsert() },
+    startupProduct: { upsert: upsert() },
     investor: { upsert: upsert() },
     mentorProfile: { upsert: upsert() },
     incubatorProfile: { upsert: upsert() },
@@ -85,6 +86,8 @@ describe("DemoAccountsService", () => {
       expect(args.create.onboardingStatus).toBe("COMPLETED");
     }
     expect(tx.startup.upsert).toHaveBeenCalledTimes(2);
+    // Each demo startup gets its made-up product picture.
+    expect(tx.startupProduct.upsert).toHaveBeenCalledTimes(2);
     expect(tx.serviceProviderProfile.upsert).not.toHaveBeenCalled();
     expect(tx.jobSeekerProfile.upsert).not.toHaveBeenCalled();
     expect(tx.investor.upsert).toHaveBeenCalledTimes(1);

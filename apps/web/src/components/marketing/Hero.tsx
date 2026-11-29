@@ -95,7 +95,7 @@ export function Hero() {
           >
             {REASSURANCES.map((item) => (
               <li key={item} className="flex items-center gap-1.5 text-sm text-text-secondary">
-                <Check className="h-4 w-4 text-success-600" aria-hidden="true" />
+                <Check className="h-4 w-4 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                 {item}
               </li>
             ))}

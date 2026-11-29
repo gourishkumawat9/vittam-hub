@@ -26,23 +26,23 @@ export const brand = {
 } as const;
 
 /**
- * Action colour, a warm vermilion, kept for one job only: things a person can
- * click or tap (primary buttons, links, "See all", the focus ring). Nothing
- * decorative uses it, so a glance at a screen shows where to act. It sits
- * opposite the brand blue on the colour wheel, which is why it stands out on
- * blue and white surfaces. White on 600 is 4.6:1, so button labels pass AA;
- * 600 is also the link colour on white.
+ * Action colour, a deep cobalt blue, kept for one job only: things a person
+ * can click or tap (primary buttons, links, "See all", the focus ring).
+ * Nothing decorative uses it, so a glance at a screen shows where to act.
+ * Blue is the colour people already read as "link"; this one is far more
+ * saturated and darker than the soft brand blue, so the two never blur.
+ * White on 600 is 6.6:1; 600 is also the link colour on white.
  */
 export const action = {
-  50: "#FFF5EE",
-  100: "#FFE8D9",
-  200: "#FFCFB0",
-  300: "#FBAA7A",
-  400: "#F5824A",
-  500: "#E8621F",
-  600: "#CC4A0B", // Buttons and links
-  700: "#A93B08", // Hover / pressed
-  800: "#872F07",
+  50: "#EFF3FE",
+  100: "#DCE5FD",
+  200: "#BFD0FB",
+  300: "#93B0F7",
+  400: "#6189F1",
+  500: "#3A66E6",
+  600: "#1F4FD8", // Buttons and links
+  700: "#173CAA", // Hover / pressed
+  800: "#142F82",
 } as const;
 
 /** Text / border scale (Tailwind `gray`). */
@@ -169,7 +169,7 @@ export const semanticColors = {
     action: action[600],
     actionHover: action[500],
     actionInk: action[300],
-    actionSoft: "rgba(232,98,31,0.14)",
+    actionSoft: "rgba(58,102,230,0.16)",
     success: success[500],
     successBg: "rgba(34,197,94,0.12)",
     warning: warning[500],

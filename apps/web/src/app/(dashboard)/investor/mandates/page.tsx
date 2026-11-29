@@ -164,7 +164,7 @@ function criteriaOf(mandate: InvestmentMandate) {
 }
 
 function scoreTone(score: number) {
-  if (score >= 75) return "bg-success-500";
+  if (score >= 75) return "bg-brand-500";
   if (score >= 50) return "bg-brand-primary";
   return "bg-brand-200";
 }
@@ -235,7 +235,7 @@ function MandateCard({ mandate }: { mandate: InvestmentMandate }) {
                     .filter((reason) => reason.matched)
                     .slice(0, 3)
                     .map((reason) => (
-                      <span key={reason.key} className="inline-flex items-center gap-1 rounded-full bg-success-50 px-2 py-0.5 text-[11px] text-success-700">
+                      <span key={reason.key} className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] text-brand-800">
                         <Check className="h-3 w-3" aria-hidden="true" /> {reason.label}
                       </span>
                     ))}

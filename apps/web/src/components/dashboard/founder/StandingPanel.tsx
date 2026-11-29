@@ -46,7 +46,7 @@ function Score({
             <li key={factor.key} className="flex items-center justify-between gap-4 text-xs">
               <span className="flex min-w-0 items-center gap-2">
                 {factor.earned ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-success-600" aria-label="Earned" />
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brand-700 dark:text-brand-300" aria-label="Earned" />
                 ) : (
                   <Circle className="h-3.5 w-3.5 shrink-0 text-neutral-300 dark:text-neutral-600" aria-label="Not yet" />
                 )}

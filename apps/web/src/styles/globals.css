@@ -18,10 +18,10 @@
     --color-brand-primary: 95 137 200;
     --color-brand-secondary: 126 167 216;
     /* Action: only for things a person can click (colors.ts `action`). */
-    --color-action: 204 74 11;
-    --color-action-hover: 169 59 8;
-    --color-action-ink: 204 74 11;
-    --color-action-soft: 255 245 238;
+    --color-action: 31 79 216;
+    --color-action-hover: 23 60 170;
+    --color-action-ink: 31 79 216;
+    --color-action-soft: 239 243 254;
 
     --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
     --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.08), 0 4px 8px rgba(15, 23, 42, 0.04);
@@ -37,10 +37,10 @@
     --color-text-secondary: 156 163 175;
     --color-brand-primary: 108 151 206;
     --color-brand-secondary: 126 167 216;
-    --color-action: 204 74 11;
-    --color-action-hover: 232 98 31;
-    --color-action-ink: 251 170 122;
-    --color-action-soft: 58 36 26;
+    --color-action: 31 79 216;
+    --color-action-hover: 58 102 230;
+    --color-action-ink: 147 176 247;
+    --color-action-soft: 30 38 64;
 
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.24);
     --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.44), 0 4px 8px rgba(0, 0, 0, 0.28);
@@ -56,10 +56,10 @@
       --color-text-secondary: 156 163 175;
       --color-brand-primary: 108 151 206;
       --color-brand-secondary: 126 167 216;
-      --color-action: 204 74 11;
-      --color-action-hover: 232 98 31;
-      --color-action-ink: 251 170 122;
-      --color-action-soft: 58 36 26;
+      --color-action: 31 79 216;
+      --color-action-hover: 58 102 230;
+      --color-action-ink: 147 176 247;
+      --color-action-soft: 30 38 64;
     }
   }
 

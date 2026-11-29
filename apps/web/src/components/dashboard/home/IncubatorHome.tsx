@@ -78,7 +78,7 @@ export function IncubatorHome() {
   return (
     <div className="flex flex-col gap-12">
       <PageHeader
-        photo="workspace"
+        photo="planningWall"
         title={incubator?.organizationName ?? "Incubator home"}
         meta={
           incubator && (

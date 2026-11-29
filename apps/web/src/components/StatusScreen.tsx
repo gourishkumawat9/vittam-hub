@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Logo } from "@/components/Logo";
-import { Photo } from "@/components/Photo";
+import { Photo, PhotoCredit } from "@/components/Photo";
 import type { PhotoName } from "@/data/photos";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,7 @@ export interface StatusScreenProps {
   eyebrow?: string;
   /** Buttons/links, or a progress bar while something loads. */
   children?: ReactNode;
-  /** The photograph beside the message (data/photos.ts). */
+  /** One photograph beside the message (data/photos.ts) instead of the founder's journey. */
   photo?: PhotoName;
   className?: string;
 }
@@ -20,27 +20,31 @@ export interface StatusScreenProps {
 /**
  * The one full-page VittamHub screen for anything that isn't a normal page:
  * loading, waking the API, signing in with Google, outages, crashes and 404s.
- * A strong photograph fills one side (on a phone, the top) and the message
- * sits on white beside it, under the logo and the tagline, so every one of
- * those moments looks like the same product.
+ * The founder's journey fills one side (on a phone, the top) in three
+ * photographs, and the message sits on white beside it, under the logo and
+ * the tagline, so every one of those moments says what VittamHub is for.
  */
 export function StatusScreen({
   title,
   description,
   eyebrow,
   children,
-  photo = "gatewayOfIndia",
+  photo,
   className,
 }: StatusScreenProps) {
   return (
     <div className={cn("flex min-h-screen w-full flex-col bg-background lg:flex-row-reverse", className)}>
-      <Photo
-        name={photo}
-        priority
-        decorative
-        sizes="(min-width: 1024px) 55vw, 100vw"
-        className="h-[38vh] w-full shrink-0 sm:h-[44vh] lg:h-auto lg:min-h-screen lg:w-[55%]"
-      />
+      {photo ? (
+        <Photo
+          name={photo}
+          priority
+          decorative
+          sizes="(min-width: 1024px) 55vw, 100vw"
+          className="h-[38vh] w-full shrink-0 sm:h-[44vh] lg:h-auto lg:min-h-screen lg:w-[55%]"
+        />
+      ) : (
+        <JourneyPhotos />
+      )}
       <div className="flex flex-1 flex-col px-6 py-8 sm:px-12 sm:py-12 lg:px-16 lg:py-16">
         <div className="flex flex-col items-start gap-2">
           <Logo height={32} />
@@ -55,6 +59,35 @@ export function StatusScreen({
           {children && <div className="flex w-full max-w-sm flex-col gap-4">{children}</div>}
         </div>
       </div>
+    </div>
+  );
+}
+
+const JOURNEY: { photo: PhotoName; label: string }[] = [
+  { photo: "wireframeSketch", label: "An idea" },
+  { photo: "conversation", label: "Mentors and incubators" },
+  { photo: "signing", label: "Investors" },
+];
+
+/**
+ * What VittamHub is for, in three photographs: an idea on paper, guidance
+ * from a mentor or incubator, and an investment. Side by side as tall
+ * columns beside the message, and as a short row on a phone.
+ */
+function JourneyPhotos() {
+  return (
+    <div className="relative h-[32vh] w-full shrink-0 sm:h-[40vh] lg:h-auto lg:min-h-screen lg:w-[55%]">
+      <div className="absolute inset-0 grid grid-cols-3 gap-2 bg-background" aria-hidden="true">
+        {JOURNEY.map((step) => (
+          <div key={step.photo} className="relative min-h-0">
+            <Photo name={step.photo} priority decorative credit={false} sizes="(min-width: 1024px) 18vw, 33vw" className="absolute inset-0" />
+            <span className="absolute bottom-4 left-4 mr-4 w-fit rounded-md bg-white/95 px-2 py-1 text-xs font-semibold text-neutral-900 shadow-sm sm:bottom-6 sm:left-6 sm:text-sm">
+              {step.label}
+            </span>
+          </div>
+        ))}
+      </div>
+      <PhotoCredit label="Photos: Unsplash" className="absolute right-2 top-2" />
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { PHOTOS, UNSPLASH_LICENSE_URL, type PhotoName } from "@/data/photos";
 import { cn } from "@/lib/utils";
 
 /** "Photo: Unsplash", linked to the licence. Sits on the photo's corner. */
-export function PhotoCredit({ className }: { className?: string }) {
+export function PhotoCredit({ className, label = "Photo: Unsplash" }: { className?: string; label?: string }) {
   return (
     <a
       href={UNSPLASH_LICENSE_URL}
@@ -15,7 +15,7 @@ export function PhotoCredit({ className }: { className?: string }) {
         className,
       )}
     >
-      Photo: Unsplash
+      {label}
     </a>
   );
 }

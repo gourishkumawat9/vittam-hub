@@ -13,8 +13,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Everything clickable wears the action colour (vermilion), never the
-        // brand blue, so a glance shows where to act. White on action is 4.6:1.
+        // Everything clickable wears the action colour (cobalt), never the soft
+        // brand blue, so a glance shows where to act. White on action is 6.6:1.
         primary: "bg-action text-white shadow-xs hover:bg-action-hover",
         secondary:
           "bg-surface text-action-ink border border-border hover:border-action-300 hover:bg-action-soft dark:hover:border-action-700",

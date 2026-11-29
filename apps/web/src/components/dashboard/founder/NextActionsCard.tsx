@@ -99,7 +99,7 @@ export function NextActionsCard({ trustScore, onAddMilestone }: { trustScore: Tr
     return (
       <Card className="flex h-full flex-col gap-4">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-5 w-5 text-success-600" aria-hidden="true" />
+          <CheckCircle2 className="h-5 w-5 text-brand-700 dark:text-brand-300" aria-hidden="true" />
           <h2 className="title-3">Nothing outstanding</h2>
         </div>
         <p className="text-sm text-text-secondary">

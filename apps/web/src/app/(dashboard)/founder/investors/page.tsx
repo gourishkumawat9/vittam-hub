@@ -41,7 +41,7 @@ export default function FounderInvestorsPage() {
   return (
     <div className="flex flex-col gap-12">
       <PageHeader
-        photo="cityDusk"
+        photo="signing"
         title="Investors"
         description={
           noStartupYet

@@ -227,7 +227,7 @@ export function Step10Review({ onBack, isEditing = false, goToStep, optionalStep
                 <span
                   className={cn(
                     "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                    step.done ? "border-success-600 bg-success-600 text-white" : "border-border text-text-secondary",
+                    step.done ? "border-brand-700 bg-brand-700 text-white" : "border-border text-text-secondary",
                   )}
                 >
                   {step.done ? <Check className="h-3 w-3" aria-hidden="true" /> : <Plus className="h-3 w-3" aria-hidden="true" />}
@@ -318,7 +318,7 @@ function SummaryBlock({ title, rows: items, issue, onEdit }: { title: string; ro
           {issue ? (
             <AlertCircle className="h-4 w-4 text-warning-600" aria-hidden="true" />
           ) : (
-            <Check className="h-4 w-4 text-success-600" aria-hidden="true" />
+            <Check className="h-4 w-4 text-brand-700 dark:text-brand-300" aria-hidden="true" />
           )}
           {title}
         </h4>

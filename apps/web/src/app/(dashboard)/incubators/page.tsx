@@ -40,7 +40,7 @@ export default function IncubatorsDirectoryPage() {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
-        photo="workspace"
+        photo="planningWall"
         title="Incubators and accelerators"
         description="Programmes that take startups in. Each page shows when applications open, how long the programme runs and who can apply."
       />

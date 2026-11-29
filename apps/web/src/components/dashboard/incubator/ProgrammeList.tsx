@@ -23,7 +23,7 @@ export function ProgrammeList({ programmes, viewer }: { programmes: IncubatorPro
             key={programme.id}
             className={cn(
               "flex flex-col gap-4 rounded-button border p-4",
-              status.state === "open" ? "border-success-100 bg-success-50/60 dark:border-success-700/40 dark:bg-success-700/10" : "border-border",
+              status.state === "open" ? "border-brand-100 bg-brand-50/60 dark:border-brand-800 dark:bg-brand-950" : "border-border",
             )}
           >
             <div className="flex flex-wrap items-start justify-between gap-2">

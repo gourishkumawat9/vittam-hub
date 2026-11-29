@@ -656,7 +656,7 @@ export default function CommunityPage() {
             <ul className="flex flex-col gap-2">
               {GUIDELINES.map((line) => (
                 <li key={line} className="flex items-start gap-2 caption-2 text-text-primary">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden="true" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                   {line}
                 </li>
               ))}

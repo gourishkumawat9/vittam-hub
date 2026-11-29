@@ -109,6 +109,11 @@ export default function FounderDashboardPage() {
     <div className="flex flex-col gap-12">
       <PageHeader
         photo="ideaSketch"
+        picture={
+          startup.product?.screenshots[0]
+            ? { src: startup.product.screenshots[0], alt: `${startup.name}'s product` }
+            : null
+        }
         title={startup.name}
         description={startup.tagline}
         meta={

@@ -232,8 +232,8 @@ export default function StartupProfilePage() {
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <Badge variant="brand">{STAGE_LABEL[startup.stage] ?? startup.stage}</Badge>
-          {isVerified && <Badge variant="success">Verified</Badge>}
-          {startup.isFundraising && <Badge variant="warning">Fundraising now</Badge>}
+          {isVerified && <Badge variant="verified">Verified</Badge>}
+          {startup.isFundraising && <Badge variant="success">Fundraising now</Badge>}
         </div>
 
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-12">
@@ -280,6 +280,31 @@ export default function StartupProfilePage() {
   );
 }
 
+/**
+ * The product pictures the founder added in the wizard's Product step: the
+ * first one large, any others below it. Skipped when there are none.
+ */
+function ProductSection({ startup }: { startup: StartupDetail }) {
+  const screenshots = startup.product?.screenshots ?? [];
+  if (screenshots.length === 0) return null;
+  const [first, ...rest] = screenshots;
+  return (
+    <Section title="Product">
+      {startup.product?.description && <Prose>{startup.product.description}</Prose>}
+      {/* eslint-disable-next-line @next/next/no-img-element -- the founder's own uploaded picture */}
+      <img src={first} alt={`${startup.name}'s product`} className="w-full rounded-button border border-border bg-background-secondary object-cover" />
+      {rest.length > 0 && (
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          {rest.map((url, index) => (
+            // eslint-disable-next-line @next/next/no-img-element -- the founder's own uploaded picture
+            <img key={url} src={url} alt={`${startup.name}'s product, picture ${index + 2}`} className="aspect-[4/3] w-full rounded-button border border-border object-cover" />
+          ))}
+        </div>
+      )}
+    </Section>
+  );
+}
+
 /** What the startup does and why: the founder's own words, in the order an investor reads them. */
 function StorySections({ startup }: { startup: StartupDetail }) {
   return (
@@ -287,6 +312,8 @@ function StorySections({ startup }: { startup: StartupDetail }) {
       <Section title="About">
         <Prose>{startup.description}</Prose>
       </Section>
+
+      <ProductSection startup={startup} />
 
       {(startup.problemStatement || startup.solution) && (
         <div className="grid gap-6 sm:grid-cols-2">

@@ -70,7 +70,7 @@ export function RadioCardGroup({ options, value, onChange, multiple = false, col
               <ul className="flex flex-col gap-1.5 border-t border-border pt-4">
                 {option.benefits.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-2 text-xs text-text-secondary">
-                    <Check className="mt-0.5 h-3 w-3 shrink-0 text-success-600" aria-hidden="true" />
+                    <Check className="mt-0.5 h-3 w-3 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                     {benefit}
                   </li>
                 ))}

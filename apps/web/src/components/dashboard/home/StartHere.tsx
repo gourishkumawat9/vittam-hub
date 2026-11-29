@@ -33,7 +33,7 @@ export function StartHere({ title = "Start here", steps }: { title?: string; ste
             >
               <span className="flex items-center gap-2">
                 {step.done ? (
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-success-600" aria-label="Done" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-brand-700 dark:text-brand-300" aria-label="Done" />
                 ) : (
                   <Circle className="h-5 w-5 shrink-0 text-brand-400" aria-label={`Step ${index + 1}`} />
                 )}

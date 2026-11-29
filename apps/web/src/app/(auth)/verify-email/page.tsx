@@ -58,8 +58,8 @@ export default function VerifyEmailPage() {
     return (
       <AuthShell>
         <div className="flex flex-col items-center gap-4 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-success-50">
-            <CheckCircle2 className="h-6 w-6 text-success-600" />
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50">
+            <CheckCircle2 className="h-6 w-6 text-brand-700 dark:text-brand-300" />
           </span>
           <h1 className="heading-4">
             {justVerified ? "Email verified" : "Your email is already verified"}

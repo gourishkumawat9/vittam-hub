@@ -169,7 +169,7 @@ export default function IncubatorDetailPage() {
               <ol className="flex flex-col gap-2">
                 {HOW_TO_APPLY.map((step) => (
                   <li key={step} className="flex items-start gap-2 caption-5">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success-600" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                     {step}
                   </li>
                 ))}

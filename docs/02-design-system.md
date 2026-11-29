@@ -9,19 +9,21 @@ Three scales, each with a job:
 - **`neutral`** (Tailwind `gray`) and **`slate`** (Tailwind `slate`) — used for text/borders and surfaces respectively. These aren't invented: `#F8FAFC`, `#0F172A`, `#020617`, `#E5E7EB`, `#111827`, `#6B7280` in the original brief are *exactly* Tailwind's default gray/slate palette, so we reuse Tailwind's scale rather than re-deriving one that happens to pass through the same six points.
 - **`success` / `warning` / `danger` / `info`** — same reasoning: the spec's hexes are Tailwind's green-600, amber-500, red-600, and blue-500. Reusing the real scale means we get 50/100 tints for badge/alert backgrounds for free, correctly calibrated.
 
-- **`action`** (50–800): a warm vermilion, `action-600` `#CC4A0B`, used **only for things a person can click**: primary buttons (`bg-action`), secondary and outline buttons (action-coloured label), links and "See all" (`text-action-ink`), hover tints (`bg-action-soft`) and the focus ring. It sits opposite the brand blue on the colour wheel, so on white, grey or blue surfaces it is the first thing the eye lands on. White on 600 is 4.6:1. Nothing decorative, no status and no selected state may use it, otherwise it stops meaning "click here".
+- **`action`** (50–800): a saturated cobalt, `action-600` `#1F4FD8` (hover `action-700` `#173CAA`), used **only for things a person can click**: primary buttons (`bg-action`), secondary and outline buttons (action-coloured label), links and "See all" (`text-action-ink`), hover tints (`bg-action-soft`) and the focus ring. Cobalt is the colour people have learned means "link" on the web, and it is far more saturated and deeper than the calm brand blue, so a button never reads as decoration. White on 600 is 6.6:1. Nothing decorative, no status and no selected state may use it, otherwise it stops meaning "click here". A warm vermilion was tried first (November 2026) and dropped at the owner's request; don't bring back orange.
 
 Every colour has one reason to be on screen:
 
 | Colour | Means | Examples |
 |---|---|---|
-| Action (vermilion) | You can click this | Buttons, links, "See all", focus ring |
+| Action (cobalt) | You can click this | Buttons, links, "See all", focus ring |
 | Brand blue | VittamHub, where you are, information | Logo, the active sidebar item and tab, selected chips, progress bars, eyebrow labels, blue bands |
 | Greys | Structure and reading | Text, borders, canvas |
-| Green / amber / red | Status | Verified, fundraising, warnings, errors |
+| Status dots, amber, red | Status | Fundraising, pending (a small dot on a white chip), warnings, errors |
 | V0–V3 tier colours | Verification level only | `TrustTierBadge` |
 
 - **`trustTier`** (V0–V3) — one colour per verification level, used only on trust labels (`TrustTierBadge`), never as a second brand accent: V0 self-declared (slate), V1 document-supported (blue), V2 independently corroborated (violet), V3 matched against an authoritative source (green). Each label carries the level's name too, so colour is never the only signal.
+
+**No light green.** The owner found the pale green ticks and "success" chips made the product feel AI-made, so they were removed in November 2026: done steps and ticks are brand blue, "Verified" is a white chip with a blue outline (`Badge variant="verified"`), and the `success`, `warning` and `info` badges are white chips with a small coloured dot. Green stays only in toasts, the password-strength meter and the admin system-health card, where it is a real status signal.
 
 Buttons are the action colour, never brand blue (see the table above). Warning text uses `warning-700` (`#B45309`) for the same reason.
 
@@ -108,8 +110,10 @@ VittamHub draws its own icons; there is no stock icon library in the app (lucide
 
 **FAQ answers stay true.** The home page's questions (`data/faq.ts`) describe how the product works today: the free plan, connect requests, what "Verified" means, who sees documents, mentor sessions. When one of those rules changes, change the answer with it.
 
-**Photographs set the scene.** Each member's home and each directory (mentors, incubators, universities, investors, Discover, community) opens with `PageHeader photo=…`: the title on white beside a photograph. The audience pages and About pair a photo with a real product screen over its corner, and the home page's audience cards open with one. Photos live in `data/photos.ts` (pre-sized WebP in `public/images/photos`), all from Unsplash under the Unsplash License, each carrying a "Photo: Unsplash" credit and listed under "Photo credits" on the About page. Pick scenes of the work (hands, desks, notebooks, campuses, Indian cities), never a face presented as a member (CLAUDE.md §2).
+**Photographs set the scene.** Each member's home and each directory (mentors, incubators, universities, investors, Discover, community) opens with `PageHeader photo=…`: the title on white beside a photograph. The audience pages and About pair a photo with a real product screen over its corner, and the home page's audience cards open with one. Photos live in `data/photos.ts` (pre-sized WebP in `public/images/photos`), all from Unsplash under the Unsplash License, each carrying a "Photo: Unsplash" credit and listed under "Photo credits" on the About page. Each photo shows what its page is for: a wireframe being sketched (founders), a mentor in conversation (mentors), a programme planning wall (incubators), a campus (universities), a startup office (Discover), a deal being reviewed (investor home), a term sheet being signed (finding investors), an audience at a talk (community). Never landmarks, skylines or scenery that could be any website, and never a face presented as a member (CLAUDE.md §2).
 
-**The loading page is a photograph.** `StatusScreen` (loading, waking the API, Google sign-in, errors, 404) is the logo, tagline and message on white beside a full-height photo, by default the Gateway of India at dusk; on a phone the photo sits on top. The root `loading.tsx` adds a sliding blue bar and fades in after 400ms so quick loads never flash it.
+**Demo startups have their own made-up brand.** The two demo founder profiles carry a logo and a product picture of an invented product (`public/images/demo/`, set by the demo seed), each tagged "Demo startup, made up for VittamHub". A startup's first product screenshot shows on the public profile (Product section) and, uncropped, in the founder home's header in place of the stock photo.
+
+**The loading page shows the journey.** `StatusScreen` (loading, waking the API, Google sign-in, errors, 404) is the logo, tagline and message on white beside three tall photographs labelled "An idea", "Mentors and incubators" and "Investors", the path VittamHub exists for; on a phone they sit on top. A page can pass `photo` to show one photograph instead. The root `loading.tsx` adds a sliding blue bar and fades in after 400ms so quick loads never flash it.
 
 **Public profiles read like a company page.** A light blue cover (never a stock photo), the logo overlapping it, name, tagline and a one-line facts row, then the story on the left (About, problem and solution, business model, team, milestones, activity) and a sticky "Key facts" card on the right with what verification means today. Every section shows only what the member filled in; nothing is padded out. New profile fields belong in the key facts list or as a section in the story column.
