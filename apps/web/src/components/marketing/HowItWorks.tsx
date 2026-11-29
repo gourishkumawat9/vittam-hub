@@ -19,10 +19,13 @@ const STEPS: (Step & { icon: LucideIcon })[] = [
   { title: "Connect with investors", description: "Send connect requests and track every reply in one place.", icon: Users },
 ];
 
+// Whole class names, so Tailwind sees them.
+const STEP_COLUMNS = { 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" } as const;
+
 /** Numbered steps in a row, each under a thin blue rule. Used on every audience page. */
-export function StepsRow({ steps }: { steps: Step[] }) {
+export function StepsRow({ steps, columns = 4 }: { steps: Step[]; columns?: keyof typeof STEP_COLUMNS }) {
   return (
-    <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+    <ol className={`grid gap-8 sm:grid-cols-2 lg:gap-6 ${STEP_COLUMNS[columns]}`}>
       {steps.map((step, index) => (
         <motion.li
           key={step.title}
