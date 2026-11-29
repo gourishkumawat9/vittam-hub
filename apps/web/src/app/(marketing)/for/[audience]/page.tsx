@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { ConnectRequestsBand } from "@/components/marketing/ConnectRequestsBand";
 import { StepsRow } from "@/components/marketing/HowItWorks";
 import { JoinBand } from "@/components/marketing/JoinBand";
+import { MentorshipProgramme } from "@/components/marketing/MentorshipProgramme";
 import { PageHero } from "@/components/marketing/PageHero";
 import { SectionHeading } from "@/components/marketing/SectionHeading";
 import { cta } from "@/components/marketing/cta";
@@ -91,6 +92,8 @@ export default async function AudiencePage({ params }: Params) {
           </div>
         </div>
       </section>
+
+      {(audience.id === "founders" || audience.id === "mentors") && <MentorshipProgramme />}
 
       {(audience.id === "founders" || audience.id === "investors") && <ConnectRequestsBand />}
 
