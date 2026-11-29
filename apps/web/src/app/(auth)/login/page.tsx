@@ -90,7 +90,7 @@ export default function LoginPage() {
       {mfaChallengeToken ? (
         <div className="flex flex-col gap-6">
           <div>
-            <h1 className="font-heading text-2xl font-semibold text-text-primary">Two-factor verification</h1>
+            <h1 className="heading-4">Two-factor verification</h1>
             <p className="mt-1.5 text-sm text-text-secondary">Enter the 6-digit code from your authenticator app, or a recovery code.</p>
           </div>
 
@@ -115,7 +115,7 @@ export default function LoginPage() {
       ) : (
         <div className="flex flex-col gap-6">
           <div>
-            <h1 className="font-heading text-2xl font-semibold text-text-primary">Welcome back</h1>
+            <h1 className="heading-4">Welcome back</h1>
             <p className="mt-1.5 text-sm text-text-secondary">Log in to your VittamHub account</p>
           </div>
 
@@ -129,7 +129,7 @@ export default function LoginPage() {
                 name="rememberMe"
                 render={({ field }) => <Checkbox checked={field.value ?? false} onCheckedChange={field.onChange} label="Remember me" />}
               />
-              <Link href="/forgot-password" className="text-sm font-medium text-brand-primary hover:underline">
+              <Link href="/forgot-password" className="text-sm font-medium text-action-ink hover:underline">
                 Forgot password?
               </Link>
             </div>
@@ -157,7 +157,7 @@ export default function LoginPage() {
 
           <p className="text-center text-sm text-text-secondary">
             Don&apos;t have an account?{" "}
-            <Link href="/register" className="font-medium text-brand-primary hover:underline">
+            <Link href="/register" className="font-medium text-action-ink hover:underline">
               Create account
             </Link>
           </p>

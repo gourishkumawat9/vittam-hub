@@ -1,6 +1,8 @@
 import { Award, BarChart3, Bell, Building2, CalendarClock, ClipboardList, Compass, GraduationCap, Handshake, IdCard, Inbox, Kanban, MessageCircle, MessageSquare, Network, Rocket, School, Send, Target, UserCircle } from "@vittamhub/ui/icons";
 import type { IconComponent } from "@vittamhub/ui/icons";
 
+import type { PhotoName } from "@/data/photos";
+
 export type AudienceId = "founders" | "investors" | "mentors" | "incubators" | "universities";
 
 export interface AudienceCapability {
@@ -11,6 +13,8 @@ export interface AudienceCapability {
 
 export interface Audience {
   id: AudienceId;
+  /** Photograph beside the hero (data/photos.ts). Sets the scene; never presented as a member. */
+  photo: PhotoName;
   /** Short name for the nav, cards and footer. */
   label: string;
   /** "a founder", "an investor": for sentences like "Ready to join as …?" */
@@ -41,6 +45,7 @@ export interface Audience {
 export const AUDIENCES: Audience[] = [
   {
     id: "founders",
+    photo: "ideaSketch",
     label: "Founders",
     singular: "a founder",
     eyebrow: "For founders",
@@ -119,6 +124,7 @@ export const AUDIENCES: Audience[] = [
   },
   {
     id: "investors",
+    photo: "reviewNotes",
     label: "Investors",
     singular: "an investor",
     eyebrow: "For investors",
@@ -193,6 +199,7 @@ export const AUDIENCES: Audience[] = [
   },
   {
     id: "mentors",
+    photo: "conversation",
     label: "Mentors",
     singular: "a mentor",
     eyebrow: "For mentors",
@@ -250,6 +257,7 @@ export const AUDIENCES: Audience[] = [
   },
   {
     id: "incubators",
+    photo: "workspace",
     label: "Incubators",
     singular: "an incubator",
     eyebrow: "For incubators and accelerators",
@@ -312,6 +320,7 @@ export const AUDIENCES: Audience[] = [
   },
   {
     id: "universities",
+    photo: "campus",
     label: "Universities",
     singular: "a university",
     eyebrow: "For universities",

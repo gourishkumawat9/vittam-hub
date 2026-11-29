@@ -161,7 +161,7 @@ export function ImageCropDialog({ file, shape, outputSize, outputType, title, on
         </>
       }
     >
-      <div className="flex flex-col items-center gap-5">
+      <div className="flex flex-col items-center gap-6">
         <div
           role="application"
           aria-label="Image position. Drag, or use the arrow keys to move it and plus or minus to zoom."
@@ -194,7 +194,7 @@ export function ImageCropDialog({ file, shape, outputSize, outputType, title, on
           />
         </div>
 
-        <div className="flex w-full max-w-xs items-center gap-3">
+        <div className="flex w-full max-w-xs items-center gap-4">
           <button
             type="button"
             onClick={() => applyZoom(zoom - 0.2)}

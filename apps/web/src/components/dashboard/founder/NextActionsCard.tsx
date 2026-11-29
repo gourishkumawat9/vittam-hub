@@ -97,7 +97,7 @@ export function NextActionsCard({ trustScore, onAddMilestone }: { trustScore: Tr
 
   if (actions.length === 0) {
     return (
-      <Card className="flex h-full flex-col gap-3">
+      <Card className="flex h-full flex-col gap-4">
         <div className="flex items-center gap-2">
           <CheckCircle2 className="h-5 w-5 text-success-600" aria-hidden="true" />
           <h2 className="title-3">Nothing outstanding</h2>
@@ -111,7 +111,7 @@ export function NextActionsCard({ trustScore, onAddMilestone }: { trustScore: Tr
 
   return (
     <Card className="flex h-full flex-col gap-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-2">
           <Target className="h-4 w-4 text-text-secondary" aria-hidden="true" />
           <h2 className="title-3">Your next actions</h2>
@@ -127,7 +127,7 @@ export function NextActionsCard({ trustScore, onAddMilestone }: { trustScore: Tr
         {actions.map((factor) => {
           const action = ACTIONS[factor.key]!;
           return (
-            <li key={factor.key} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <li key={factor.key} className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm font-medium text-text-primary">{action.title}</p>

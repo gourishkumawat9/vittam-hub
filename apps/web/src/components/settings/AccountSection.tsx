@@ -19,7 +19,7 @@ export function AccountSection({ user }: { user: User }) {
   const editProfile = editProfileLink(user.role);
 
   return (
-    <Card className="flex flex-col gap-5">
+    <Card className="flex flex-col gap-6">
       <h2 className="font-heading text-base font-semibold text-text-primary">Account</h2>
 
       <div className="flex items-center gap-4">
@@ -30,7 +30,7 @@ export function AccountSection({ user }: { user: User }) {
         </div>
       </div>
 
-      <dl className="flex flex-col gap-3 border-t border-border pt-4 text-sm">
+      <dl className="flex flex-col gap-4 border-t border-border pt-4 text-sm">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <dt className="text-text-secondary">Email</dt>
           <dd className="flex min-w-0 flex-wrap items-center gap-2">
@@ -41,7 +41,7 @@ export function AccountSection({ user }: { user: User }) {
               <>
                 <Badge variant="warning">Not verified</Badge>
                 {!user.isDemo && (
-                  <Link href="/verify-email" className="font-medium text-brand-700 underline-offset-2 hover:underline">
+                  <Link href="/verify-email" className="font-medium text-action-ink underline-offset-2 hover:underline">
                     Verify now
                   </Link>
                 )}
@@ -54,7 +54,7 @@ export function AccountSection({ user }: { user: User }) {
       {editProfile && (
         <p className="border-t border-border pt-4 text-sm text-text-secondary">
           Your name, photo and everything on your public profile are changed in{" "}
-          <Link href={editProfile.href} className="font-medium text-brand-700 underline-offset-2 hover:underline">
+          <Link href={editProfile.href} className="font-medium text-action-ink underline-offset-2 hover:underline">
             {editProfile.label}
           </Link>
           .

@@ -52,7 +52,7 @@ export function SetUpProfileCard() {
   return (
     <Card className="flex flex-col gap-6 border-brand-200 bg-gradient-to-br from-brand-50 to-surface dark:from-background-secondary lg:flex-row lg:items-start lg:justify-between">
       <div className="flex min-w-0 flex-col gap-4 lg:max-w-xl">
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-4">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-100">
             <Rocket className="h-5 w-5 text-brand-700" aria-hidden="true" />
           </span>
@@ -68,9 +68,9 @@ export function SetUpProfileCard() {
         {isLoading ? (
           <Skeleton className="h-24 w-full" />
         ) : (
-          <ol className="flex flex-col gap-2.5" aria-label="Steps to publish your startup profile">
+          <ol className="flex flex-col gap-2" aria-label="Steps to publish your startup profile">
             {steps.map((step) => (
-              <li key={step.label} className="flex items-start gap-2.5">
+              <li key={step.label} className="flex items-start gap-2">
                 {step.done ? (
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden="true" />
                 ) : (

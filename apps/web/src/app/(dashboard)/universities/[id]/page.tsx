@@ -53,19 +53,19 @@ export default function UniversityDetailPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-4">
           <Avatar name={university.institutionName} src={university.logoUrl} size="lg" className="rounded-card" />
           <div className="flex min-w-0 flex-col gap-1">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <h1 className="heading-5">{university.institutionName}</h1>
               <VerifiedBadge status={university.verificationStatus} />
             </div>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 caption-2">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 caption-2">
               <span>{cell}</span>
               {university.affiliationType && <Badge variant="neutral">{INSTITUTION_TYPE_LABEL[university.affiliationType] ?? university.affiliationType}</Badge>}
               {website && (
-                <a href={website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-primary hover:underline">
+                <a href={website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-action-ink hover:underline">
                   <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                   {new URL(website).hostname.replace(/^www\./, "")}
                 </a>
@@ -89,9 +89,9 @@ export default function UniversityDetailPage() {
           <Card className="flex flex-col gap-4">
             <PanelTitle icon={Lightbulb} title="What students can join" />
             {university.programsOffered.length > 0 ? (
-              <ul className="grid gap-3 sm:grid-cols-2">
+              <ul className="grid gap-4 sm:grid-cols-2">
                 {university.programsOffered.map((programme) => (
-                  <li key={programme} className="flex items-start gap-3 rounded-button border border-border p-4">
+                  <li key={programme} className="flex items-start gap-4 rounded-button border border-border p-4">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-button bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200">
                       <Lightbulb className="h-4 w-4" aria-hidden="true" />
                     </span>
@@ -144,9 +144,9 @@ export default function UniversityDetailPage() {
               <ul className="flex flex-col">
                 {NEXT_STEPS.map((step) => (
                   <li key={step.href}>
-                    <Link href={step.href} className="group flex items-center justify-between gap-3 py-2">
+                    <Link href={step.href} className="group flex items-center justify-between gap-4 py-2">
                       <span className="flex flex-col">
-                        <span className="body-5 text-text-primary group-hover:text-brand-primary">{step.label}</span>
+                        <span className="body-5 text-text-primary group-hover:text-action-ink">{step.label}</span>
                         <span className="caption-5">{step.hint}</span>
                       </span>
                       <ArrowRight className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

@@ -30,7 +30,7 @@ export function StepsRow({ steps }: { steps: Step[] }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.4, delay: index * 0.1 }}
-          className="flex flex-col gap-3 border-t-2 border-brand-primary pt-5"
+          className="flex flex-col gap-4 border-t-2 border-brand-primary pt-6"
         >
           <span className="font-numeric text-sm font-semibold text-brand-primary">Step {index + 1}</span>
           <h3 className="font-heading text-lg font-bold text-text-primary">{step.title}</h3>
@@ -55,10 +55,10 @@ export function HowItWorks() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="flex flex-1 items-start gap-4 rounded-card border border-border bg-surface p-5 shadow-sm lg:flex-col lg:items-center lg:gap-3 lg:p-6 lg:text-center"
+                className="flex flex-1 items-start gap-4 rounded-card border border-border bg-surface p-6 shadow-sm lg:flex-col lg:items-center lg:gap-4 lg:p-6 lg:text-center"
               >
                 <step.icon className="h-8 w-8 shrink-0 text-brand-primary" aria-hidden="true" />
-                <span className="flex flex-col gap-1 lg:items-center lg:gap-3">
+                <span className="flex flex-col gap-1 lg:items-center lg:gap-4">
                   <span className="font-numeric text-xs font-bold text-brand-primary">STEP {index + 1}</span>
                   <h3 className="font-heading text-base font-semibold text-text-primary">{step.title}</h3>
                   <p className="text-sm text-text-secondary">{step.description}</p>

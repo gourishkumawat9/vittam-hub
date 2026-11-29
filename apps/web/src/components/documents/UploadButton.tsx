@@ -23,7 +23,7 @@ export function UploadButton({
       className={cn(
         "inline-flex cursor-pointer items-center gap-1.5 rounded-button px-3 py-2 text-sm font-semibold transition-colors focus-within:ring-2 focus-within:ring-brand-primary",
         variant === "primary"
-          ? "bg-brand-primary text-white hover:bg-brand-700"
+          ? "bg-action text-white hover:bg-action-hover"
           : "border border-border bg-surface text-text-primary hover:bg-background-secondary",
         disabled && "pointer-events-none opacity-60",
       )}

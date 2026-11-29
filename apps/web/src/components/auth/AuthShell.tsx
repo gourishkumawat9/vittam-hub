@@ -45,14 +45,14 @@ export function AuthShell({ children, variant = "narrow", cardClassName }: AuthS
         <Link href="/" className="w-fit" aria-label="VittamHub home">
           <Logo height={30} />
         </Link>
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-primary">
             Visibility for tomorrow&apos;s unicorns
           </p>
-          <p className="font-heading text-3xl font-bold tracking-tight text-text-primary xl:text-4xl">The digital identity for every startup.</p>
-          <ul className="flex flex-col gap-2.5">
+          <p className="font-display text-3xl font-medium tracking-tight text-text-primary xl:text-4xl">The digital identity for every startup.</p>
+          <ul className="flex flex-col gap-2">
             {POINTS.map((point) => (
-              <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-text-primary">
+              <li key={point} className="flex items-start gap-4 text-sm leading-relaxed text-text-primary">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden="true" />
                 {point}
               </li>

@@ -9,36 +9,52 @@ Three scales, each with a job:
 - **`neutral`** (Tailwind `gray`) and **`slate`** (Tailwind `slate`) — used for text/borders and surfaces respectively. These aren't invented: `#F8FAFC`, `#0F172A`, `#020617`, `#E5E7EB`, `#111827`, `#6B7280` in the original brief are *exactly* Tailwind's default gray/slate palette, so we reuse Tailwind's scale rather than re-deriving one that happens to pass through the same six points.
 - **`success` / `warning` / `danger` / `info`** — same reasoning: the spec's hexes are Tailwind's green-600, amber-500, red-600, and blue-500. Reusing the real scale means we get 50/100 tints for badge/alert backgrounds for free, correctly calibrated.
 
+- **`action`** (50–800): a warm vermilion, `action-600` `#CC4A0B`, used **only for things a person can click**: primary buttons (`bg-action`), secondary and outline buttons (action-coloured label), links and "See all" (`text-action-ink`), hover tints (`bg-action-soft`) and the focus ring. It sits opposite the brand blue on the colour wheel, so on white, grey or blue surfaces it is the first thing the eye lands on. White on 600 is 4.6:1. Nothing decorative, no status and no selected state may use it, otherwise it stops meaning "click here".
+
+Every colour has one reason to be on screen:
+
+| Colour | Means | Examples |
+|---|---|---|
+| Action (vermilion) | You can click this | Buttons, links, "See all", focus ring |
+| Brand blue | VittamHub, where you are, information | Logo, the active sidebar item and tab, selected chips, progress bars, eyebrow labels, blue bands |
+| Greys | Structure and reading | Text, borders, canvas |
+| Green / amber / red | Status | Verified, fundraising, warnings, errors |
+| V0–V3 tier colours | Verification level only | `TrustTierBadge` |
+
 - **`trustTier`** (V0–V3) — one colour per verification level, used only on trust labels (`TrustTierBadge`), never as a second brand accent: V0 self-declared (slate), V1 document-supported (blue), V2 independently corroborated (violet), V3 matched against an authoritative source (green). Each label carries the level's name too, so colour is never the only signal.
 
-Buttons that carry white text use `brand-700`, not `brand-600`, so small button text clears 4.5:1. Warning text uses `warning-700` (`#B45309`) for the same reason.
+Buttons are the action colour, never brand blue (see the table above). Warning text uses `warning-700` (`#B45309`) for the same reason.
 
 Components never reference `brand.600` or `neutral.900` directly — they use the **semantic layer** (`semanticColors.light` / `.dark`, exposed as CSS variables in `globals.css` and as Tailwind classes like `bg-brand-primary`, `text-text-secondary`). A rebrand or a contrast fix touches `colors.ts` once; no component changes.
 
 ## Typography ([`typography.ts`](../packages/tokens/src/typography.ts))
 
-One typeface, Manrope, for everything since November 2026 (self-hosted, see `apps/web/src/fonts/README.md`). Inter, IBM Plex Sans and JetBrains Mono were dropped: one family keeps the interface calm, and numbers use Manrope with `tabular-nums` so columns of figures still line up.
+Two families with separate jobs since late November 2026, in the manner of BCG, J.P. Morgan and Goldman Sachs: a serif for what you read first, a plain sans for everything you work with. Both are self-hosted (see `apps/web/src/fonts/README.md`).
 
 | Token | Family | Used for |
 |---|---|---|
+| `fontFamily.display` | Source Serif 4 (400–600, 32pt optical size) | Page titles and section headings only: the `heading-*` classes, marketing `h1`/`h2`, the loading and status screens |
+| `fontFamily.heading` / `body` / `numeric` | Manrope | Card and panel titles (`title-*`), interface copy, buttons, forms, figures (with `tabular-nums`) |
 | `fontFamily.brand` | Henderson Sans, falling back to Manrope | Logo/wordmark only (licensed asset, not yet added) |
-| `fontFamily.heading` / `body` / `numeric` | Manrope | Headings, UI copy, metrics |
 | `fontFamily.mono` | System monospace | Request IDs and code only |
+
+Headings are set at a medium weight (500), not bold: serif display type carries authority through its shapes. Every line height sits on the 8px grid (12/20, 14/24, 16/24, 18/28, 20/32, 24/32, 32/40, 40/48, 48/56, 56/64, 72/80). Running text keeps lines under about 80 characters (`max-w-xl`/`max-w-2xl`).
 
 `textStyles` composes family + size + weight + tracking into named styles (`h1`, `bodyBase`, `metricLg`, ...) so a designer reviewing a screenshot can say "that should be `h3`" instead of "20px Manrope semibold" — the vocabulary is the token name.
 
 In the app, the same idea is a set of text classes in `apps/web/src/styles/globals.css`, numbered from biggest to smallest within each role:
 
-- `heading-1` to `heading-6`: page titles. A dashboard page title is `heading-5`; a section inside it is `heading-6`.
+- `heading-1` to `heading-6`: page and section titles, in the serif. A dashboard page title is `heading-4` (`heading-3` when the header has a photo); a section heading inside it (`SectionHeader`) is `heading-5`.
 - `title-1` to `title-5`: card and panel titles (`PanelTitle` uses `title-3`), list item names (`title-4`).
-- `body-3` to `body-6`: running text.
+- `body-2` to `body-6`: running text (`body-2` is the 18px lead paragraph under a big title).
+- `link-action`: the one inline-link style (action colour, underlined on hover).
 - `caption-1` to `caption-5`: secondary text in the muted grey (`caption-5` for hints under a field).
 
 Use sentence case for every heading and button ("Connect requests", not "Connect Requests"). Text never truncates inside a panel title: titles wrap, and the right-hand action wraps under them on a phone.
 
 ## Spacing, radius, breakpoints ([`spacing.ts`](../packages/tokens/src/spacing.ts))
 
-Strict 8-point grid (4/8/12/16/24/32/40/48/64/80/96/120), matching the brief exactly — no ad hoc 10px or 18px gaps. Radius is role-based, not size-based: `radius.card` (16px), `radius.button`/`radius.input` (12px), `radius.modal` (20px) — so "make this button's corners match the input next to it" is automatic, not a coincidence of picking the same number twice. Breakpoints (`sm`–`2xl`) top out at `1440px`, the spec's max content width, enforced via `max-w-content` in Tailwind.
+Layout spacing is on the 8px grid: gaps, paddings and margins between blocks are 8/16/24/32/48/64/96. Half-steps (4px, and 12px inside small controls such as chips) are only for the inside of a control or an icon-and-label pair, never between blocks. Dashboard pages sit in 32px (phone 16px) gutters with 48px between sections; panels are padded 24px, heroes 48px. Button heights are 32/40/48 (`sm`/`md`/`lg`). Radius is role-based, not size-based: `radius.card` (16px), `radius.button`/`radius.input` (12px), `radius.modal` (20px) — so "make this button's corners match the input next to it" is automatic, not a coincidence of picking the same number twice. Breakpoints (`sm`–`2xl`) top out at `1440px`, the spec's max content width, enforced via `max-w-content` in Tailwind.
 
 ## Shadow ([`shadows.ts`](../packages/tokens/src/shadows.ts))
 
@@ -91,5 +107,9 @@ VittamHub draws its own icons; there is no stock icon library in the app (lucide
 **Marketing sections show the product.** Where a section explains a feature, it shows the real screen beside the words (`ProductShot` in a light blue panel), not an icon grid. The home page's "What you can do today" is a product tour: pick a feature on the left, its screen shows on the right. On wide screens it steps through by itself (7 seconds each, with a bar showing when it moves on), stops when the visitor picks a feature or presses "Pause the tour", pauses on hover and keyboard focus, and never moves with reduced motion or on phones, where each feature opens onto its own screen in place. Screens stay inside their panel's sides so the frame's "Demo data" tag is always visible (CLAUDE.md §2). Retake the screens in `data/product-shots.ts` when a dashboard changes noticeably.
 
 **FAQ answers stay true.** The home page's questions (`data/faq.ts`) describe how the product works today: the free plan, connect requests, what "Verified" means, who sees documents, mentor sessions. When one of those rules changes, change the answer with it.
+
+**Photographs set the scene.** Each member's home and each directory (mentors, incubators, universities, investors, Discover, community) opens with `PageHeader photo=…`: the title on white beside a photograph. The audience pages and About pair a photo with a real product screen over its corner, and the home page's audience cards open with one. Photos live in `data/photos.ts` (pre-sized WebP in `public/images/photos`), all from Unsplash under the Unsplash License, each carrying a "Photo: Unsplash" credit and listed under "Photo credits" on the About page. Pick scenes of the work (hands, desks, notebooks, campuses, Indian cities), never a face presented as a member (CLAUDE.md §2).
+
+**The loading page is a photograph.** `StatusScreen` (loading, waking the API, Google sign-in, errors, 404) is the logo, tagline and message on white beside a full-height photo, by default the Gateway of India at dusk; on a phone the photo sits on top. The root `loading.tsx` adds a sliding blue bar and fades in after 400ms so quick loads never flash it.
 
 **Public profiles read like a company page.** A light blue cover (never a stock photo), the logo overlapping it, name, tagline and a one-line facts row, then the story on the left (About, problem and solution, business model, team, milestones, activity) and a sticky "Key facts" card on the right with what verification means today. Every section shows only what the member filled in; nothing is padded out. New profile fields belong in the key facts list or as a section in the story column.

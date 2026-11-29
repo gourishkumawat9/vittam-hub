@@ -25,7 +25,7 @@ export function CommunityPreview({ limit = 3, emptyHint }: { limit?: number; emp
     <Card className="flex flex-col gap-4">
       <PanelTitle icon={Users} title="From the community" right={<PanelLink href="/community">Open community</PanelLink>} />
       {isLoading ? (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           {Array.from({ length: limit }).map((_, i) => (
             <Skeleton key={i} className="h-14 w-full" />
           ))}
@@ -39,7 +39,7 @@ export function CommunityPreview({ limit = 3, emptyHint }: { limit?: number; emp
       ) : (
         <ul className="flex flex-col gap-4">
           {posts.map((post) => (
-            <li key={post.id} className="flex items-start gap-3">
+            <li key={post.id} className="flex items-start gap-4">
               <Avatar name={post.author.fullName} src={post.author.avatarUrl} size="sm" />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

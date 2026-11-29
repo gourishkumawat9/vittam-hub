@@ -46,11 +46,11 @@ export function CtaSection() {
         >
           <LogoMark variant="white" className="mx-auto mb-6 h-12 w-12" />
         </motion.div>
-        <h2 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">Ready to build tomorrow&apos;s unicorn?</h2>
+        <h2 className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">Ready to build tomorrow&apos;s unicorn?</h2>
         <p className="mx-auto mt-4 max-w-xl text-white">
           Join VittamHub and build the verified digital identity your startup, or your next investment, deserves.
         </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
             href="/register?role=founder"
             className="inline-flex items-center justify-center gap-2 rounded-button bg-white px-6 py-3.5 text-sm font-semibold text-brand-800 shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98]"

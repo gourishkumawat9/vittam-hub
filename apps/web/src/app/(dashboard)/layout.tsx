@@ -36,7 +36,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <header className="nav-blur sticky top-0 z-stickyNav h-16 border-b border-border">
           <Topbar />
         </header>
-        <main id="main" className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main id="main" className="flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
           <div className="mx-auto w-full max-w-7xl">{children}</div>
         </main>
       </div>

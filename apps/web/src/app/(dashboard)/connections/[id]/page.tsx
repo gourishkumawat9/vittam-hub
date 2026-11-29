@@ -75,12 +75,12 @@ function MeetingsCard({ connectionId, onPropose }: { connectionId: string; onPro
       {isLoading ? (
         <Skeleton className="h-16 w-full" />
       ) : upcoming.length > 0 ? (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-4">
           {upcoming.map((meeting) => {
             const when = new Date(meeting.scheduledAt);
             const joinHref = externalHref(meeting.videoCallUrl);
             return (
-              <li key={meeting.id} className="flex items-start gap-3">
+              <li key={meeting.id} className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-button bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200">
                   <span className="text-[10px] font-semibold uppercase leading-none">{when.toLocaleDateString(undefined, { month: "short" })}</span>
                   <span className="font-numeric text-lg font-bold leading-tight">{when.getDate()}</span>
@@ -91,7 +91,7 @@ function MeetingsCard({ connectionId, onPropose }: { connectionId: string; onPro
                   </p>
                   {meeting.notes && <p className="caption-5 line-clamp-2">{meeting.notes}</p>}
                   {joinHref && (
-                    <a href={joinHref} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-brand-primary hover:underline">
+                    <a href={joinHref} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-action-ink hover:underline">
                       <Video className="h-3.5 w-3.5" aria-hidden="true" /> Join call
                     </a>
                   )}
@@ -131,16 +131,16 @@ function RequestCard({ connection }: { connection: ConnectionWithRelations }) {
     <Card className="flex flex-col gap-4">
       <PanelTitle icon={MessageCircle} title="The connect request" />
       {connection.startup && (
-        <Link href={`/startups/${connection.startup.slug}`} className="group flex items-center gap-3 rounded-button border border-border p-3 transition-colors hover:border-brand-300">
+        <Link href={`/startups/${connection.startup.slug}`} className="group flex items-center gap-4 rounded-button border border-border p-4 transition-colors hover:border-brand-300">
           <Avatar name={connection.startup.name} src={connection.startup.logoUrl} size="md" className="rounded-button" />
           <span className="flex min-w-0 flex-col">
-            <span className="body-5 truncate text-text-primary group-hover:text-brand-primary">{connection.startup.name}</span>
+            <span className="body-5 truncate text-text-primary group-hover:text-action-ink">{connection.startup.name}</span>
             <span className="caption-5 line-clamp-2">{connection.startup.tagline}</span>
           </span>
         </Link>
       )}
       {connection.introduction && <p className="body-6 whitespace-pre-line text-text-secondary">{connection.introduction}</p>}
-      <dl className="grid grid-cols-2 gap-3 rounded-button bg-background-secondary p-3">
+      <dl className="grid grid-cols-2 gap-4 rounded-button bg-background-secondary p-4">
         <div className="flex flex-col gap-0.5">
           <dt className="caption-5">Raising</dt>
           <dd className="body-5 text-text-primary">
@@ -257,7 +257,7 @@ export default function ConnectionThreadPage() {
     return (
       <div className="flex flex-col gap-6">
         {back}
-        <Card className="mx-auto flex w-full max-w-xl flex-col items-center gap-3 py-10 text-center">
+        <Card className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 py-10 text-center">
           <Avatar name={otherParty.fullName} src={otherParty.avatarUrl} size="lg" />
           <div className="flex flex-col items-center gap-2">
             <p className="title-2">{otherParty.fullName}</p>
@@ -282,8 +282,8 @@ export default function ConnectionThreadPage() {
           aria-label={`Conversation with ${otherParty.fullName}`}
           className="flex h-[calc(100dvh-11rem)] min-h-[30rem] flex-col overflow-hidden rounded-card border border-border bg-surface lg:col-span-8"
         >
-          <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-6">
-            <div className="flex min-w-0 items-center gap-3">
+          <header className="flex items-center justify-between gap-4 border-b border-border px-4 py-4 sm:px-6">
+            <div className="flex min-w-0 items-center gap-4">
               <Avatar name={otherParty.fullName} src={otherParty.avatarUrl} size="md" />
               <div className="min-w-0">
                 <h1 className="title-2 truncate">{otherParty.fullName}</h1>
@@ -299,9 +299,9 @@ export default function ConnectionThreadPage() {
             </Button>
           </header>
 
-          <div ref={scrollRef} className="flex flex-1 flex-col gap-5 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
+          <div ref={scrollRef} className="flex flex-1 flex-col gap-6 overflow-y-auto px-4 py-6 sm:px-6" aria-live="polite">
             {isLoading ? (
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-4">
                 <Skeleton className="h-10 w-2/3" />
                 <Skeleton className="ml-auto h-10 w-1/2" />
               </div>
@@ -315,8 +315,8 @@ export default function ConnectionThreadPage() {
               </div>
             ) : (
               days.map((day) => (
-                <div key={day.label} className="flex flex-col gap-3">
-                  <div className="flex items-center gap-3" role="separator" aria-label={day.label}>
+                <div key={day.label} className="flex flex-col gap-4">
+                  <div className="flex items-center gap-4" role="separator" aria-label={day.label}>
                     <span className="h-px flex-1 bg-border" />
                     <span className="caption-5 font-semibold">{day.label}</span>
                     <span className="h-px flex-1 bg-border" />
@@ -354,7 +354,7 @@ export default function ConnectionThreadPage() {
               event.preventDefault();
               void send();
             }}
-            className="flex flex-col gap-1.5 border-t border-border p-3 sm:p-4"
+            className="flex flex-col gap-1.5 border-t border-border p-4 sm:p-4"
           >
             <div className="flex items-end gap-2">
               <label htmlFor="message" className="sr-only">

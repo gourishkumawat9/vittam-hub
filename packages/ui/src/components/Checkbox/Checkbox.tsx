@@ -20,7 +20,7 @@ export function Checkbox({ checked, onCheckedChange, label, error, disabled }: C
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="flex items-start gap-2.5">
+      <div className="flex items-start gap-2">
         <RadixCheckbox.Root
           id={id}
           checked={checked}

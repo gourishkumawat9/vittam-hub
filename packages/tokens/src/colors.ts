@@ -25,6 +25,26 @@ export const brand = {
   950: "#1D2C40",
 } as const;
 
+/**
+ * Action colour, a warm vermilion, kept for one job only: things a person can
+ * click or tap (primary buttons, links, "See all", the focus ring). Nothing
+ * decorative uses it, so a glance at a screen shows where to act. It sits
+ * opposite the brand blue on the colour wheel, which is why it stands out on
+ * blue and white surfaces. White on 600 is 4.6:1, so button labels pass AA;
+ * 600 is also the link colour on white.
+ */
+export const action = {
+  50: "#FFF5EE",
+  100: "#FFE8D9",
+  200: "#FFCFB0",
+  300: "#FBAA7A",
+  400: "#F5824A",
+  500: "#E8621F",
+  600: "#CC4A0B", // Buttons and links
+  700: "#A93B08", // Hover / pressed
+  800: "#872F07",
+} as const;
+
 /** Text / border scale (Tailwind `gray`). */
 export const neutral = {
   50: "#F9FAFB",
@@ -119,6 +139,10 @@ export const semanticColors = {
     brandPrimary: brand[600],
     brandSecondary: brand[400],
     brandDark: slate[900],
+    action: action[600],
+    actionHover: action[700],
+    actionInk: action[600],
+    actionSoft: action[50],
     success: success[600],
     successBg: success[50],
     warning: warning[500],
@@ -127,7 +151,7 @@ export const semanticColors = {
     dangerBg: danger[50],
     info: info[500],
     infoBg: info[50],
-    focusRing: brand[600],
+    focusRing: action[600],
   },
   // Dark mode is flat neutral grey (#181818 canvas, #1F1F1F cards), never navy.
   dark: {
@@ -142,6 +166,10 @@ export const semanticColors = {
     brandPrimary: brand[500],
     brandSecondary: brand[400],
     brandDark: slate[900],
+    action: action[600],
+    actionHover: action[500],
+    actionInk: action[300],
+    actionSoft: "rgba(232,98,31,0.14)",
     success: success[500],
     successBg: "rgba(34,197,94,0.12)",
     warning: warning[500],
@@ -150,7 +178,7 @@ export const semanticColors = {
     dangerBg: "rgba(239,68,68,0.12)",
     info: info[500],
     infoBg: "rgba(59,130,246,0.12)",
-    focusRing: brand[400],
+    focusRing: action[400],
   },
 } as const;
 

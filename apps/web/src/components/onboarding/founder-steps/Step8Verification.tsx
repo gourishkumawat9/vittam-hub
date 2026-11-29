@@ -103,7 +103,7 @@ export function Step8Verification({ defaultValues, onNext, onBack }: StepProps) 
     const isUploading = uploadingType === type;
     return (
       <li key={type} className="flex items-center justify-between gap-4 px-4 py-3.5">
-        <div className="flex min-w-0 items-start gap-3">
+        <div className="flex min-w-0 items-start gap-4">
           {uploaded ? (
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-label="Uploaded" />
           ) : (

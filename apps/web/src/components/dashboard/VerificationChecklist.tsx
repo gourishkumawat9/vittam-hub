@@ -34,7 +34,7 @@ export function VerificationChecklist({ className }: { className?: string }) {
         <ProgressBar value={percent} />
         <ul className="flex flex-col gap-2">
           {progress.requirements.map((requirement) => (
-            <li key={requirement.key} className="flex items-start justify-between gap-3">
+            <li key={requirement.key} className="flex items-start justify-between gap-4">
               <span className="flex min-w-0 items-start gap-2">
                 {requirement.met ? (
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-label="Done" />

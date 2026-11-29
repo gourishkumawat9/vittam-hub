@@ -93,7 +93,7 @@ export function Step4Market({ defaultValues, onNext, onBack }: StepProps) {
         <Input label="SOM (₹)" type="number" {...register("somAmount")} />
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <span className="text-sm font-medium text-text-primary">Customer personas</span>
           <button
@@ -105,7 +105,7 @@ export function Step4Market({ defaultValues, onNext, onBack }: StepProps) {
           </button>
         </div>
         {personas.fields.map((field, index) => (
-          <div key={field.id} className="flex gap-2 rounded-card border border-border p-3">
+          <div key={field.id} className="flex gap-2 rounded-card border border-border p-4">
             <div className="grid flex-1 gap-2 sm:grid-cols-2">
               <Input placeholder="Persona name" {...register(`customerPersonas.${index}.name`)} />
               <Input placeholder="Short description" {...register(`customerPersonas.${index}.description`)} />
@@ -117,7 +117,7 @@ export function Step4Market({ defaultValues, onNext, onBack }: StepProps) {
         ))}
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <span className="text-sm font-medium text-text-primary">Competitors</span>
           <button
@@ -129,7 +129,7 @@ export function Step4Market({ defaultValues, onNext, onBack }: StepProps) {
           </button>
         </div>
         {competitors.fields.map((field, index) => (
-          <div key={field.id} className="flex gap-2 rounded-card border border-border p-3">
+          <div key={field.id} className="flex gap-2 rounded-card border border-border p-4">
             <div className="grid flex-1 gap-2 sm:grid-cols-2">
               <Input placeholder="Competitor name" {...register(`competitors.${index}.name`)} />
               <Input placeholder="How you differentiate" {...register(`competitors.${index}.differentiator`)} />

@@ -120,10 +120,10 @@ function AlertsTab({ follows }: { follows: StartupFollowWithStartup[] }) {
           <Card className="overflow-hidden p-0">
             <ul className="flex flex-col divide-y divide-border">
               {triggers.map((trigger) => (
-                <li key={trigger.id} className="flex items-center gap-3 px-4 py-3 sm:px-5">
+                <li key={trigger.id} className="flex items-center gap-4 px-4 py-4 sm:px-6">
                   <Avatar name={trigger.startup.name} src={trigger.startup.logoUrl} size="md" className="rounded-button" />
                   <div className="min-w-0 flex-1">
-                    <Link href={`/startups/${trigger.startup.slug}`} className="body-5 truncate text-text-primary hover:text-brand-primary">
+                    <Link href={`/startups/${trigger.startup.slug}`} className="body-5 truncate text-text-primary hover:text-action-hover">
                       {trigger.startup.name}
                     </Link>
                     <p className="caption-5">{describeTrigger(trigger)}</p>
@@ -166,10 +166,10 @@ function WatchlistCard({ follow }: { follow: StartupFollowWithStartup }) {
 
   return (
     <Card className="flex flex-col gap-4">
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-4">
         <Avatar name={startup.name} src={startup.logoUrl} size="md" className="rounded-button" />
         <div className="min-w-0 flex-1">
-          <Link href={`/startups/${startup.slug}`} className="title-3 block truncate hover:text-brand-primary">
+          <Link href={`/startups/${startup.slug}`} className="title-3 block truncate hover:text-action-hover">
             {startup.name}
           </Link>
           <p className="caption-5 line-clamp-2">{startup.tagline}</p>
@@ -182,7 +182,7 @@ function WatchlistCard({ follow }: { follow: StartupFollowWithStartup }) {
         {follow.notifyOnUpdate && <Badge variant="info">Watching</Badge>}
       </div>
 
-      <div className="flex flex-col gap-2 rounded-button bg-background-secondary p-3">
+      <div className="flex flex-col gap-2 rounded-button bg-background-secondary p-4">
         <label className="flex flex-col gap-1">
           <span className="caption-4">List</span>
           <input
@@ -210,7 +210,7 @@ function WatchlistCard({ follow }: { follow: StartupFollowWithStartup }) {
         </label>
       </div>
 
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3">
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-4">
         <span className="caption-5">Saved {formatRelativeTime(follow.createdAt)}</span>
         <div className="flex items-center gap-1">
           <Button
@@ -309,7 +309,7 @@ function WatchlistContent() {
       ) : shown.length > 0 ? (
         <div className="flex flex-col gap-8">
           {orderedGroupNames.map((groupName) => (
-            <section key={groupName} className="flex flex-col gap-3" aria-label={groupName}>
+            <section key={groupName} className="flex flex-col gap-4" aria-label={groupName}>
               <h2 className="flex items-center gap-2 title-4 text-text-secondary">
                 {groupName}
                 <span className="rounded-full bg-background-secondary px-2 py-0.5 font-numeric caption-4">{groups.get(groupName)!.length}</span>

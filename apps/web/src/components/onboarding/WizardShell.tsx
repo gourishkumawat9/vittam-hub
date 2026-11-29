@@ -105,7 +105,7 @@ function StepNav({
         disabled={isLocked}
         aria-current={isActive ? "step" : undefined}
         className={cn(
-          "flex items-center gap-2.5 rounded-button px-3 py-2 text-left text-sm transition-colors duration-200 ease-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
+          "flex items-center gap-2 rounded-button px-3 py-2 text-left text-sm transition-colors duration-200 ease-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
           isActive ? "bg-brand-50 font-semibold text-brand-800 dark:bg-white/10 dark:text-brand-200" : "text-text-secondary hover:bg-background-secondary",
           isLocked && !isActive && "cursor-not-allowed opacity-50",
         )}
@@ -199,9 +199,9 @@ export function WizardShell({
   return (
     <div className="min-h-screen bg-background-secondary">
       <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Logo />
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             {ready && !failed && <ProfileStrengthPill />}
             <AutosaveIndicator status={autosaveStatus} isEditing={isEditing} />
             {isEditing && exitHref && (
@@ -274,7 +274,7 @@ export function WizardShell({
                   <button
                     type="button"
                     onClick={() => onStepSelect(lastStepIndex)}
-                    className="rounded-button bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-800"
+                    className="rounded-button bg-action px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-action-hover"
                   >
                     {steps.length > 2 ? "Review and save" : "Continue to save"}
                   </button>
@@ -317,10 +317,10 @@ export function WizardShell({
           initial={{ opacity: 0, x: 12 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="min-w-0 flex-1 rounded-card border border-border bg-surface p-5 sm:p-8"
+          className="min-w-0 flex-1 rounded-card border border-border bg-surface p-6 sm:p-8"
         >
           {failed ? (
-            <div className="flex flex-col items-start gap-3 py-6">
+            <div className="flex flex-col items-start gap-4 py-6">
               <h2 className="heading-6">Your answers didn&apos;t load</h2>
               <p className="text-sm text-text-secondary">Nothing is lost. Check your connection and try again.</p>
               {onRetry && (

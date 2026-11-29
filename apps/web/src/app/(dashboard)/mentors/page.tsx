@@ -25,6 +25,7 @@ export default function MentorsDirectoryPage() {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
+        photo="conversation"
         title="Mentors"
         description="Search by expertise and request a session with your question. A mentor sets the time once they accept."
       />
@@ -51,7 +52,7 @@ export default function MentorsDirectoryPage() {
           {items.map((mentor) => (
             <Link key={mentor.id} href={`/mentors/${mentor.id}`} className="group rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
               <Card interactive className="flex h-full flex-col gap-4">
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-4">
                   <Avatar name={mentor.owner.fullName} src={mentor.owner.avatarUrl} size="md" />
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -71,7 +72,7 @@ export default function MentorsDirectoryPage() {
                   {mentor.expertise.length > 4 && <Badge variant="neutral">+{mentor.expertise.length - 4} more</Badge>}
                 </div>
 
-                <dl className="grid grid-cols-3 gap-2 rounded-button bg-background-secondary p-3">
+                <dl className="grid grid-cols-3 gap-2 rounded-button bg-background-secondary p-4">
                   <div className="flex flex-col gap-0.5">
                     <dt className="caption-5">Experience</dt>
                     <dd className="body-5 text-text-primary">{mentor.yearsExperience != null ? `${mentor.yearsExperience} yrs` : "—"}</dd>
@@ -95,7 +96,7 @@ export default function MentorsDirectoryPage() {
                   </div>
                 </dl>
 
-                <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+                <div className="mt-auto flex items-center justify-between gap-4 border-t border-border pt-4">
                   <span className="caption-5 truncate">{mentor.pricingModel ?? "Pricing not listed"}</span>
                   <span className="flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-primary">
                     View profile <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

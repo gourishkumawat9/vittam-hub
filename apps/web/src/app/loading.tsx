@@ -1,16 +1,18 @@
-import { CinematicLoader } from "@/components/loader/CinematicLoader";
+import { LoadingBar, StatusScreen } from "@/components/StatusScreen";
 
 /**
  * Root-level Suspense fallback. Route segments should generally ship their
- * own `loading.tsx` with a skeleton shaped like the real content — this one
- * is the last-resort fallback for the app shell itself. The loader waits a
- * moment before appearing, so quick navigations don't flash it.
+ * own `loading.tsx` with a skeleton shaped like the real content; this one
+ * is the last-resort fallback for the app shell itself. It is the site's
+ * loading page: the main photograph beside the logo and a moving bar. It
+ * fades in after a moment, so quick navigations don't flash it.
  */
 export default function RootLoading() {
   return (
-    <div className="flex h-screen w-full flex-col items-center justify-center bg-background px-6" role="status">
-      <CinematicLoader appearAfter={400} />
-      <span className="sr-only">Loading VittamHub</span>
+    <div className="animate-appear-delayed">
+      <StatusScreen title="Getting things ready" description="Opening VittamHub for you.">
+        <LoadingBar label="Loading VittamHub" />
+      </StatusScreen>
     </div>
   );
 }

@@ -19,8 +19,8 @@ import { activeSessions, sessionPhase } from "@/components/dashboard/mentor/sess
 function SentRequestCard({ booking }: { booking: MentorBookingWithRelations }) {
   return (
     <Card className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-4">
           <Avatar name={booking.mentor.fullName} src={booking.mentor.avatarUrl} size="md" />
           <div className="min-w-0">
             <p className="title-3 truncate">{booking.mentor.fullName}</p>
@@ -42,8 +42,8 @@ function SentRequestCard({ booking }: { booking: MentorBookingWithRelations }) {
 function DeclinedRow({ booking, viewer }: { booking: MentorBookingWithRelations; viewer: "mentor" | "founder" }) {
   const other = viewer === "mentor" ? booking.founder : booking.mentor;
   return (
-    <li className="flex items-center justify-between gap-3 py-3">
-      <div className="flex min-w-0 items-center gap-3">
+    <li className="flex items-center justify-between gap-4 py-4">
+      <div className="flex min-w-0 items-center gap-4">
         <Avatar name={other.fullName} src={other.avatarUrl} size="sm" />
         <div className="min-w-0">
           <p className="body-5 truncate text-text-primary">{other.fullName}</p>

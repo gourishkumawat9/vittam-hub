@@ -71,6 +71,8 @@ The owner's own blue is the brand colour: `brand-600` `#5F89C8` and its scale in
 
 The home page is the original one (hero film, audience cards, journey, features as a product tour of real screens, how it works, example startups and investors, community, FAQ, closing card) and keeps its motion: fade-ups on scroll, the hero film and parallax, the marquee and hover lifts. Use pictures where a section needs one: real VittamHub screens captured on the demo accounts (`ProductShot`, `data/product-shots.ts`), or photos the owner provides, and never present a photo of people as VittamHub members (§2). The login and sign-up pages show the home page's film (`HeroFilm`) beside the form, not a product screen, at the owner's request. BCG careers (careers.bcg.com) stays a reference for layout ideas. See docs/02-design-system.md.
 
+Since late November 2026 (owner's request): headings are set in a serif (Source Serif 4, `heading-*` / `font-display`) over a Manrope interface; layout spacing is on the 8px grid; and one vermilion **action colour** (`action-600` `#CC4A0B`) marks everything clickable, and nothing else, while brand blue means identity, selection and information. Dashboards and directories open with a photograph (`PageHeader photo=…`, Unsplash photos in `data/photos.ts`, credited), and the loading page is a full-height photo beside the logo (`StatusScreen`).
+
 ## 10. North star
 
 VittamHub is the digital identity and discovery platform for startups — investors, mentors, incubators, universities, service providers, talent, and grants in one ecosystem, taking founders from Idea to Unicorn. Every feature decision should weigh trust, transparency, automation, scalability, security, performance, and premium UX.

@@ -15,7 +15,7 @@ import localFont from "next/font/local";
  */
 
 /**
- * The site's one typeface. Headings, body copy and figures all use Manrope;
+ * The interface typeface. Card titles, body copy, buttons and figures use Manrope;
  * `--font-heading`, `--font-body` and `--font-numeric` all point at it so the
  * token names in @vittamhub/tokens keep working. Figures get tabular digits
  * from the `.font-numeric` rule in globals.css.
@@ -50,4 +50,17 @@ export const manrope = localFont({
  * ...and add `hendersonSans.variable` alongside `fontVariables` in layout.tsx.
  */
 
-export const fontVariables = manrope.variable;
+/**
+ * The display serif, for page titles and section headings only (the
+ * `heading-*` classes). Source Serif 4, pinned at its 32pt optical size,
+ * regular to semibold. See src/fonts/README.md.
+ */
+export const sourceSerif = localFont({
+  src: "../fonts/SourceSerif4-latin.woff2",
+  weight: "400 600",
+  variable: "--font-display",
+  display: "swap",
+  fallback: ["Georgia", "Cambria", "Times New Roman", "serif"],
+});
+
+export const fontVariables = `${manrope.variable} ${sourceSerif.variable}`;

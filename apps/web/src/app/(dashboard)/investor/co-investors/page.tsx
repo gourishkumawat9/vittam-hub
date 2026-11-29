@@ -61,15 +61,15 @@ export default function CoInvestorGraphPage() {
           {data.coInvestors.length > 0 ? (
             <ul className="flex flex-col divide-y divide-border">
               {data.coInvestors.map((co) => (
-                <li key={co.investorId} className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex min-w-0 items-center gap-3">
+                <li key={co.investorId} className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex min-w-0 items-center gap-4">
                     <Avatar src={co.avatarUrl} name={co.fullName} size="md" />
                     <div className="min-w-0">
                       <p className="body-5 truncate text-text-primary">{co.fullName}</p>
                       <p className="caption-5 truncate">{co.sharedStartups.map((s) => s.name).join(", ")}</p>
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-3">
+                  <div className="flex shrink-0 items-center gap-4">
                     <div className="flex -space-x-2" aria-hidden="true">
                       {co.sharedStartups.slice(0, 4).map((startup) => (
                         <Avatar key={startup.id} src={startup.logoUrl} name={startup.name} size="sm" className="rounded-button ring-2 ring-surface" />
@@ -88,7 +88,7 @@ export default function CoInvestorGraphPage() {
               title="No co-investors yet"
               description="When another investor records an investment in a startup you've recorded in Portfolio, they show up here."
               action={
-                <Link href="/investor/portfolio" className="text-sm font-medium text-brand-primary hover:underline">
+                <Link href="/investor/portfolio" className="text-sm font-medium text-action-ink hover:underline">
                   Open portfolio
                 </Link>
               }
@@ -101,13 +101,13 @@ export default function CoInvestorGraphPage() {
           <PanelTitle icon={Users} title="Thesis like yours" />
           <p className="caption-5">Investors who back the same sectors or stages and haven&apos;t invested alongside you yet. People to talk to about a round.</p>
           {data.syndicatePartners.length > 0 ? (
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-4">
               {data.syndicatePartners.map((partner) => {
                 const sectors = partner.preferredIndustries.filter((s) => mySectors.has(s));
                 const stages = partner.preferredStages.filter((s) => myStages.has(s));
                 return (
-                  <li key={partner.ownerId} className="flex flex-col gap-2 rounded-button border border-border p-3">
-                    <div className="flex items-center gap-3">
+                  <li key={partner.ownerId} className="flex flex-col gap-2 rounded-button border border-border p-4">
+                    <div className="flex items-center gap-4">
                       <Avatar name={partner.owner.fullName} size="sm" />
                       <div className="min-w-0">
                         <p className="body-5 truncate text-text-primary">{partner.owner.fullName}</p>
@@ -133,9 +133,9 @@ export default function CoInvestorGraphPage() {
               })}
             </ul>
           ) : (
-            <p className="caption-5 rounded-button bg-background-secondary px-3 py-3">
+            <p className="caption-5 rounded-button bg-background-secondary px-3 py-4">
               No other investor shares your sectors or stages yet. Set them on your{" "}
-              <Link href="/investor/profile" className="font-medium text-brand-primary hover:underline">
+              <Link href="/investor/profile" className="font-medium text-action-ink hover:underline">
                 profile
               </Link>{" "}
               if you haven&apos;t.

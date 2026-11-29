@@ -94,7 +94,7 @@ export function ScheduleSessionDialog({
       }
     >
       <form
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-6"
         onSubmit={(event) => {
           event.preventDefault();
           void save();

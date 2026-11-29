@@ -99,8 +99,8 @@ export function WhyVittamHub() {
         onFocus={(event) => event.target.matches(":focus-visible") && setPaused(true)}
         onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setPaused(false)}
       >
-        <div className="flex flex-col gap-3 lg:col-span-5">
-          <ul className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4 lg:col-span-5">
+          <ul className="flex flex-col gap-4">
             {PLATFORM_FEATURES.map((feature, index) => {
               const isActive = index === activeIndex;
               return (
@@ -119,7 +119,7 @@ export function WhyVittamHub() {
                       setActiveIndex(index);
                       setAutoplay(false);
                     }}
-                    className="flex w-full items-start gap-4 rounded-card p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-primary"
+                    className="flex w-full items-start gap-4 rounded-card p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-primary"
                   >
                     <feature.icon
                       className={cn("mt-0.5 h-7 w-7 shrink-0 transition-colors duration-300", isActive ? "text-brand-primary" : "text-text-secondary")}
@@ -143,10 +143,10 @@ export function WhyVittamHub() {
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="flex flex-col gap-4 px-5 pb-5 sm:pl-[4.75rem]">
+                        <div className="flex flex-col gap-4 px-6 pb-6 sm:pl-[4.75rem]">
                           <ul className="flex flex-col gap-2">
                             {feature.points.map((point) => (
-                              <li key={point} className="flex items-start gap-2.5 text-sm text-text-primary">
+                              <li key={point} className="flex items-start gap-2 text-sm text-text-primary">
                                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden="true" />
                                 {point}
                               </li>
@@ -154,7 +154,7 @@ export function WhyVittamHub() {
                           </ul>
                           <Link
                             href={feature.link.href}
-                            className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-primary hover:underline"
+                            className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-action-ink hover:underline"
                           >
                             {feature.link.label}
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />

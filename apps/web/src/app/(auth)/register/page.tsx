@@ -70,12 +70,12 @@ export default function RegisterPage() {
     return (
       <AuthShell variant="wide">
         <div className="mb-8 text-center">
-          <h1 className="font-heading text-2xl font-semibold text-text-primary sm:text-3xl">Who are you joining as?</h1>
+          <h1 className="font-display text-2xl font-medium text-text-primary sm:text-3xl">Who are you joining as?</h1>
           <p className="mt-2 text-text-secondary">Pick the one that fits best. It decides which questions we ask next.</p>
         </div>
 
         {fromGoogleLogin && (
-          <p className="mb-6 rounded-card border border-brand-200 bg-brand-50 px-4 py-3 text-center text-sm text-text-primary" role="status">
+          <p className="mb-6 rounded-card border border-brand-200 bg-brand-50 px-4 py-4 text-center text-sm text-text-primary" role="status">
             There&apos;s no VittamHub account with that address yet. Pick who you&apos;re joining as, then continue with it again to
             create your account.
           </p>
@@ -83,7 +83,7 @@ export default function RegisterPage() {
 
         <div className="flex flex-col gap-8">
           {PERSONA_GROUPS.map((group) => (
-            <section key={group.group} aria-labelledby={`group-${group.group}`} className="flex flex-col gap-3">
+            <section key={group.group} aria-labelledby={`group-${group.group}`} className="flex flex-col gap-4">
               <div>
                 <h2 id={`group-${group.group}`} className="title-3 text-text-primary">
                   {group.title}
@@ -107,7 +107,7 @@ export default function RegisterPage() {
 
         <p className="mt-8 text-center text-sm text-text-secondary">
           Already have an account?{" "}
-          <Link href="/login" className="font-medium text-brand-primary hover:underline">
+          <Link href="/login" className="font-medium text-action-ink hover:underline">
             Log in
           </Link>
         </p>
@@ -162,10 +162,10 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
         ← Change who you are
       </button>
 
-      <div className="mb-6 flex items-center gap-3">
+      <div className="mb-6 flex items-center gap-4">
         <persona.icon className="h-8 w-8 shrink-0 text-brand-primary" aria-hidden="true" />
         <div>
-          <h1 className="font-heading text-lg font-semibold text-text-primary">Create your account</h1>
+          <h1 className="heading-4">Create your account</h1>
           <p className="text-xs text-text-secondary">Joining as {persona.title.toLowerCase()}</p>
         </div>
       </div>
@@ -249,11 +249,11 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
               label={
                 <>
                   I&apos;m 18 or older, and I agree to the{" "}
-                  <a href="/terms" target="_blank" rel="noopener" className="text-brand-primary underline">
+                  <a href="/terms" target="_blank" rel="noopener" className="text-action-ink underline">
                     Terms of Service
                   </a>{" "}
                   and{" "}
-                  <a href="/privacy" target="_blank" rel="noopener" className="text-brand-primary underline">
+                  <a href="/privacy" target="_blank" rel="noopener" className="text-action-ink underline">
                     Privacy Policy
                   </a>
                 </>
@@ -280,7 +280,7 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
 
       <p className="mt-6 text-center text-sm text-text-secondary">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-brand-primary hover:underline">
+        <Link href="/login" className="font-medium text-action-ink hover:underline">
           Log in
         </Link>
       </p>

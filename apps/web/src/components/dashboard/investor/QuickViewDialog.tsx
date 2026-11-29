@@ -39,7 +39,7 @@ export function QuickViewDialog({ startup, onOpenChange }: QuickViewDialogProps)
           <Badge variant="neutral">{startup.teamSize} {startup.teamSize === 1 ? "person" : "people"}</Badge>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 rounded-card bg-background-secondary p-3 text-xs">
+        <div className="grid grid-cols-2 gap-4 rounded-card bg-background-secondary p-4 text-xs">
           <span className="text-text-secondary">Founder</span>
           <span className="text-right font-medium text-text-primary">{startup.owner.fullName}</span>
           <span className="text-text-secondary">Funding requirement</span>

@@ -29,7 +29,7 @@ export function FeaturedInvestors() {
               whileHover={{ y: -4 }}
               className="flex flex-col rounded-card border border-border bg-surface p-6 shadow-sm transition-shadow hover:shadow-lg"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 font-heading text-sm font-bold text-brand-700">
                   {investor.initials}
                 </div>
@@ -39,7 +39,7 @@ export function FeaturedInvestors() {
                 </div>
               </div>
 
-              <dl className="mt-5 flex flex-col gap-2.5 text-xs">
+              <dl className="mt-6 flex flex-col gap-2 text-xs">
                 <div className="flex items-center justify-between">
                   <dt className="text-text-secondary">Ticket size</dt>
                   <dd className="font-medium text-text-primary">{investor.ticketSize}</dd>
@@ -58,7 +58,7 @@ export function FeaturedInvestors() {
                 ))}
               </div>
 
-              <div className="mt-5 border-t border-border pt-4">
+              <div className="mt-6 border-t border-border pt-4">
                 <Badge variant={investor.openForPitches ? "success" : "neutral"}>
                   {investor.openForPitches ? "Open for pitches" : "Not currently reviewing"}
                 </Badge>

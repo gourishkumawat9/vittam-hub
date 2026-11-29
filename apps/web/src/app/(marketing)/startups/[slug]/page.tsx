@@ -76,7 +76,7 @@ type ActivityEntries = ReturnType<typeof usePublicFounderActivity>["data"];
 
 function Section({ id, title, children, className }: { id?: string; title: string; children: React.ReactNode; className?: string }) {
   return (
-    <Card className={cn("flex flex-col gap-3", className)}>
+    <Card className={cn("flex flex-col gap-4", className)}>
       <h2 id={id} className="title-2">
         {title}
       </h2>
@@ -93,7 +93,7 @@ function Prose({ children }: { children: React.ReactNode }) {
 function Fact({ label, value }: { label: string; value: React.ReactNode }) {
   if (value === null || value === undefined || value === "") return null;
   return (
-    <div className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
+    <div className="flex items-start justify-between gap-4 py-4 first:pt-0 last:pb-0">
       <dt className="caption-4">{label}</dt>
       <dd className="text-right body-5 text-text-primary">{value}</dd>
     </div>
@@ -174,7 +174,7 @@ export default function StartupProfilePage() {
 
       {/* Positioned so the logo and name sit on top of the cover, not under it. */}
       <div className="relative mx-auto w-full max-w-content px-6">
-        <header className="-mt-10 flex flex-col gap-5 sm:-mt-12 lg:flex-row lg:items-end lg:justify-between">
+        <header className="-mt-10 flex flex-col gap-6 sm:-mt-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
             {startup.logoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- external, user-uploaded logo URL
@@ -190,7 +190,7 @@ export default function StartupProfilePage() {
             )}
             <div className="flex min-w-0 flex-col gap-1.5 sm:pb-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-heading text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">{startup.name}</h1>
+                <h1 className="font-display text-2xl font-medium tracking-tight text-text-primary sm:text-3xl">{startup.name}</h1>
                 {isVerified && (
                   <BadgeCheck className="h-6 w-6 shrink-0 text-brand-primary" aria-label="Verified" role="img" />
                 )}
@@ -230,7 +230,7 @@ export default function StartupProfilePage() {
           </div>
         </header>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2">
+        <div className="mt-6 flex flex-wrap items-center gap-2">
           <Badge variant="brand">{STAGE_LABEL[startup.stage] ?? startup.stage}</Badge>
           {isVerified && <Badge variant="success">Verified</Badge>}
           {startup.isFundraising && <Badge variant="warning">Fundraising now</Badge>}
@@ -331,9 +331,9 @@ function TeamSection({ startup }: { startup: StartupDetail }) {
   if (startup.teamMembers.length === 0) return null;
   return (
     <Section title="Founders and team">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         {startup.teamMembers.map((member) => (
-          <div key={member.id} className="flex items-center gap-3 rounded-card border border-border p-3">
+          <div key={member.id} className="flex items-center gap-4 rounded-card border border-border p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-100 font-heading text-xs font-bold text-brand-700 dark:bg-brand-900 dark:text-brand-100">
               {member.fullName.slice(0, 2).toUpperCase()}
             </div>
@@ -353,7 +353,7 @@ function TimelineSection({ startup }: { startup: StartupDetail }) {
   return (
     <Section title="Milestones">
       {startup.milestones.length > 0 ? (
-        <ol className="flex flex-col gap-5 border-l-2 border-border pl-5">
+        <ol className="flex flex-col gap-6 border-l-2 border-border pl-6">
           {startup.milestones.map((milestone) => (
             <li key={milestone.id} className="relative flex flex-col gap-0.5">
               <span aria-hidden="true" className="absolute -left-[27px] top-1 h-3 w-3 rounded-full border-2 border-surface bg-brand-primary" />
@@ -377,7 +377,7 @@ function TimelineSection({ startup }: { startup: StartupDetail }) {
                         href={externalHref(url)}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex h-10 items-center gap-1 rounded-button border border-border px-2 text-xs text-text-secondary hover:text-brand-primary"
+                        className="flex h-10 items-center gap-1 rounded-button border border-border px-2 text-xs text-text-secondary hover:text-action-hover"
                       >
                         <FileText className="h-3 w-3" aria-hidden="true" /> Evidence
                       </a>
@@ -399,9 +399,9 @@ function ActivitySection({ activity }: { activity: ActivityEntries }) {
   if (!activity || activity.length === 0) return null;
   return (
     <Section title="Recent activity">
-      <ul className="flex flex-col gap-3">
+      <ul className="flex flex-col gap-4">
         {activity.map((entry) => (
-          <li key={entry.id} className="flex items-start justify-between gap-3">
+          <li key={entry.id} className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-2">
               <Activity className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
               <div>

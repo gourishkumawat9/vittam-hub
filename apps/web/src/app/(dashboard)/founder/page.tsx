@@ -89,10 +89,11 @@ export default function FounderDashboardPage() {
     return (
       <div className="flex flex-col gap-8">
         <PageHeader
-          title="Founder home"
+          photo="ideaSketch"
+        title="Founder home"
           description="Your account is ready. Set up your startup profile whenever you like."
           actions={
-            <Button variant="secondary" size="sm" asChild>
+            <Button variant="secondary" asChild>
               <Link href="/founder/investors">Browse investors</Link>
             </Button>
           }
@@ -105,8 +106,9 @@ export default function FounderDashboardPage() {
   const quotaHint = quota && (quota.limit === null ? "Unlimited this month" : `${quota.remaining} of ${quota.limit} left this month`);
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-12">
       <PageHeader
+        photo="ideaSketch"
         title={startup.name}
         description={startup.tagline}
         meta={
@@ -122,15 +124,15 @@ export default function FounderDashboardPage() {
         }
         actions={
           <>
-            <Button variant="secondary" size="sm" asChild>
+            <Button variant="secondary" asChild>
               <Link href={`/startups/${startup.slug}`}>
                 <Eye className="h-4 w-4" aria-hidden="true" /> View public page
               </Link>
             </Button>
-            <Button variant="secondary" size="sm" onClick={openMilestone}>
+            <Button variant="secondary" onClick={openMilestone}>
               <Plus className="h-4 w-4" aria-hidden="true" /> Add milestone
             </Button>
-            <Button size="sm" asChild>
+            <Button asChild>
               <Link href="/founder/investors">Find investors</Link>
             </Button>
           </>
@@ -194,14 +196,14 @@ export default function FounderDashboardPage() {
         />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="flex flex-col gap-8 lg:col-span-2">
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-4">
               <h3 className="title-4">Your connect requests</h3>
               <ConnectRequestsList limit={5} emptyHint="Send your first request from the investors page. Each one carries your summary and deck." />
             </div>
             {recommendationsLoading ? (
               <CardGridSkeleton count={2} />
             ) : recommendations && recommendations.recommendedInvestors.length > 0 ? (
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-4">
                 <h3 className="title-4">Investors who fit your startup</h3>
                 <div className="grid gap-6 sm:grid-cols-2">
                   {recommendations.recommendedInvestors.slice(0, 2).map((match) => (

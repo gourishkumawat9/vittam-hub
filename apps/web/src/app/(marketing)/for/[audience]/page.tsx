@@ -53,6 +53,7 @@ export default async function AudiencePage({ params }: Params) {
         title={audience.heroTitle}
         intro={audience.heroIntro}
         image={PRODUCT_SHOTS[audience.id as ProductShotKey]}
+        photo={audience.photo}
         actions={
           <>
             <Link href={registerHref} className={cta.primary}>
@@ -110,7 +111,7 @@ export default async function AudiencePage({ params }: Params) {
               <li key={other.id}>
                 <Link
                   href={`/for/${other.id}`}
-                  className="group flex h-full flex-col gap-3 rounded-card border border-border bg-surface p-6 shadow-sm transition-[box-shadow,transform] duration-200 hover:-translate-y-1 hover:shadow-lg"
+                  className="group flex h-full flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-sm transition-[box-shadow,transform] duration-200 hover:-translate-y-1 hover:shadow-lg"
                 >
                   <other.icon className="h-6 w-6 text-brand-primary" aria-hidden="true" />
                   <span className="font-heading text-lg font-bold text-text-primary">{other.label}</span>

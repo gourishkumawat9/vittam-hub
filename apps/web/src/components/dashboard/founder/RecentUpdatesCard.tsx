@@ -29,7 +29,7 @@ function EvidenceRow({ evidenceUrls }: { evidenceUrls: string[] }) {
             href={externalHref(url)}
             target="_blank"
             rel="noreferrer"
-            className="flex h-8 items-center gap-1 rounded-button border border-border px-2 text-xs text-text-secondary hover:text-brand-primary"
+            className="flex h-8 items-center gap-1 rounded-button border border-border px-2 text-xs text-text-secondary hover:text-action-hover"
           >
             {url.startsWith("http") && !url.includes("/documents/") ? <Link2 className="h-3 w-3" /> : <FileText className="h-3 w-3" />}
             Evidence
@@ -48,9 +48,9 @@ export function RecentUpdatesCard({ milestones }: { milestones: StartupMilestone
       <PanelTitle icon={History} title="Your milestones" />
 
       {recent.length > 0 ? (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-4">
           {recent.map((milestone) => (
-            <li key={milestone.id} className="flex items-start justify-between gap-3 text-sm">
+            <li key={milestone.id} className="flex items-start justify-between gap-4 text-sm">
               <div>
                 <p className="font-medium text-text-primary">{milestone.title}</p>
                 {milestone.description && <p className="text-xs text-text-secondary">{milestone.description}</p>}

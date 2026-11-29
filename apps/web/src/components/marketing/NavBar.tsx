@@ -74,7 +74,7 @@ export function NavBar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 xl:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 xl:flex" aria-label="Primary">
           <NavDropdown label="Startups" items={STARTUP_ITEMS} />
           <NavDropdown label="Investors" items={INVESTOR_ITEMS} />
           {SIMPLE_LINKS.map((link) => (
@@ -102,7 +102,7 @@ export function NavBar() {
           </Link>
           <Link
             href="/register"
-            className="rounded-button bg-brand-primary px-5 py-2.5 text-sm font-medium text-white transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            className="rounded-button bg-action px-6 py-2.5 text-sm font-medium text-white hover:bg-action-hover transition-transform hover:scale-[1.02] active:scale-[0.98]"
           >
             Get started
           </Link>
@@ -133,7 +133,7 @@ export function NavBar() {
             {MOBILE_GROUPS.map((group) => (
               <div key={group.title}>
                 <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary">{group.title}</p>
-                <ul className="mt-3 flex flex-col gap-3">
+                <ul className="mt-4 flex flex-col gap-4">
                   {group.items.map((link) => (
                     <li key={link.href}>
                       <Link href={link.href} className="block text-sm font-medium text-text-secondary" onClick={() => setMobileOpen(false)}>
@@ -152,7 +152,7 @@ export function NavBar() {
             >
               Log in
             </Link>
-            <Link href="/register" className="rounded-button bg-brand-primary px-4 py-2.5 text-center text-sm font-medium text-white">
+            <Link href="/register" className="rounded-button bg-action px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-action-hover">
               Get started
             </Link>
           </div>

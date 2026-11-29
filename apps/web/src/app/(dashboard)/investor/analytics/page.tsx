@@ -53,9 +53,9 @@ function Bars({ buckets, label, order, empty }: { buckets: AnalyticsBucket[]; la
     : [...buckets].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
   const max = Math.max(1, ...sorted.map((b) => b.count));
   return (
-    <ul className="flex flex-col gap-2.5">
+    <ul className="flex flex-col gap-2">
       {sorted.map((bucket) => (
-        <li key={bucket.label} className="grid grid-cols-[minmax(0,9rem)_1fr_2rem] items-center gap-3 text-sm">
+        <li key={bucket.label} className="grid grid-cols-[minmax(0,9rem)_1fr_2rem] items-center gap-4 text-sm">
           <span className="truncate text-text-secondary">{label(bucket.label)}</span>
           <span className="h-2 overflow-hidden rounded-full bg-background-secondary">
             <span className="block h-full rounded-full bg-brand-primary" style={{ width: `${(bucket.count / max) * 100}%` }} />
@@ -69,7 +69,7 @@ function Bars({ buckets, label, order, empty }: { buckets: AnalyticsBucket[]; la
 
 function BarsPanel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <h3 className="caption-4 uppercase tracking-wide">{title}</h3>
       {children}
     </div>
@@ -158,7 +158,7 @@ export default function AnalyticsPage() {
 
       <Card className="flex flex-col gap-4">
         <PanelTitle icon={Briefcase} title="Your deal flow" />
-        <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <ol className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {flow.map((step, index) => (
             <li key={step.label} className="relative">
               <Link
@@ -216,7 +216,7 @@ export default function AnalyticsPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="flex flex-col gap-5">
+        <Card className="flex flex-col gap-6">
           <PanelTitle icon={PieChart} title="Where you've invested" />
           <BarsPanel title="Industry">
             <Bars buckets={data.investmentDistribution} label={industry} empty="Record an investment in Portfolio and it shows here." />
@@ -232,7 +232,7 @@ export default function AnalyticsPage() {
             </BarsPanel>
           )}
         </Card>
-        <Card className="flex flex-col gap-5">
+        <Card className="flex flex-col gap-6">
           <PanelTitle icon={Kanban} title="Your pipeline" />
           <BarsPanel title="Stage">
             <Bars buckets={data.pipeline} label={(raw) => PIPELINE_STAGE_LABEL[raw] ?? raw} order={PIPELINE_ORDER} empty="Add startups to your pipeline from Discover." />
@@ -245,7 +245,7 @@ export default function AnalyticsPage() {
         </Card>
       </div>
 
-      <Card className="flex flex-col gap-5">
+      <Card className="flex flex-col gap-6">
         <PanelTitle
           icon={Ban}
           title="Why you passed"
