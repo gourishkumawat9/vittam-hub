@@ -27,6 +27,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
+      - name: Diagnose (temporary)
+        continue-on-error: true
+        run: |
+          dig +short api.vittamhub.com CNAME; dig +short api.vittamhub.com
+          for u in https://vittamhub-api.onrender.com/ping https://api.vittamhub.com/robots.txt https://api.vittamhub.com/ping; do
+            echo "== $u"; curl -sS -v -m 25 -o /tmp/b -w "HTTP %{http_code} in %{time_total}s\n" "$u" 2>&1 | grep -E "^(< HTTP|< server|< x-render|< rndr|HTTP |curl:|\* Connected|\* SSL)" ; head -c 300 /tmp/b; echo
+          done
       - name: Ping the API
         # A sleeping service holds the request open while it boots, so allow
         # up to 2 minutes; retry once in case the first try hit a restart.
