@@ -11,6 +11,10 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+  # Runs once on a PR that edits this file, so a change is checked against
+  # the live API before it merges.
+  pull_request:
+    paths: [.github/workflows/keep-api-awake.yml]
 
 permissions: {}
 
@@ -30,3 +34,10 @@ jobs:
           curl --fail --silent --show-error --max-time 120 --retry 2 --retry-delay 10 \
             -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n" \
             https://api.vittamhub.com/ping
+      - name: Report API health
+        # Informational only: shows whether the database answers too.
+        if: always()
+        continue-on-error: true
+        run: |
+          curl --silent --show-error --max-time 60 -w "\nHTTP %{http_code} in %{time_total}s\n" \
+            https://api.vittamhub.com/health
