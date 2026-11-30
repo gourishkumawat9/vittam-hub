@@ -12,6 +12,7 @@ import type {
   TeamMemberCategory,
   TrustScore,
   TrustV2Preview,
+  UpdateStartupPicturesInput,
   UpdateStartupVisibilityInput,
 } from "@vittamhub/types";
 
@@ -82,7 +83,17 @@ export interface StartupFundingSummary {
 }
 
 /** The full public-profile shape — `startupSchema` stays slim for search results; this reflects everything `getBySlug`/`getMine` actually return. */
+/** `PATCH /v1/startups/me/pictures`: the pictures as they now stand. */
+export interface StartupPictures {
+  slug: string;
+  logoUrl: string | null;
+  coverImageUrl: string | null;
+  screenshots: string[];
+}
+
 export interface StartupProfile extends Startup {
+  /** The founder's own wide picture across the top of the profile; null shows the plain blue band. */
+  coverImageUrl?: string | null;
   mission: string | null;
   vision: string | null;
   problemStatement: string | null;
@@ -155,4 +166,7 @@ export const startupsApi = {
   getMyBenchmark: () => apiRequest<GrowthBenchmark>("/v1/startups/me/benchmark"),
   updateMyVisibility: (input: UpdateStartupVisibilityInput) =>
     apiRequest<StartupProfile>("/v1/startups/me/visibility", { method: "PATCH", body: input }),
+  /** Logo, cover or product pictures, changed from the public profile. Only the fields sent change; `null` removes one. */
+  updateMyPictures: (input: UpdateStartupPicturesInput) =>
+    apiRequest<StartupPictures>("/v1/startups/me/pictures", { method: "PATCH", body: input }),
 };

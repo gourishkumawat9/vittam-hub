@@ -21,7 +21,7 @@ type DemoAccount = {
 const now = () => new Date();
 
 /**
- * The demo startups' made-up logos and product pictures, served by the
+ * The demo startups' made-up logos, covers and product pictures, served by the
  * website from public/images/demo. They show what a startup profile looks
  * like once a founder adds pictures; each product picture says it is a demo
  * startup made up for VittamHub (CLAUDE.md §2).
@@ -116,6 +116,8 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
         location: "Jaipur, India",
         headquarters: "Jaipur, India",
         logoUrl: demoImage("demo-startup-logo.svg"),
+        // Made up like the logo. Shared logins: a cover someone changed while trying the profile comes back at the next boot.
+        coverImageUrl: demoImage("demo-startup-cover.webp"),
         problemStatement:
           "Students get a syllabus on day one and a pile of deadlines by week six. Most study plans are made once and dropped the first time a student falls behind.",
         solution:
@@ -185,6 +187,8 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
         location: "Bengaluru, India",
         headquarters: "Bengaluru, India",
         logoUrl: demoImage("demo-fintech-startup-logo.svg"),
+        // Made up like the logo. Shared logins: a cover someone changed while trying the profile comes back at the next boot.
+        coverImageUrl: demoImage("demo-fintech-startup-cover.webp"),
         problemStatement: "First-time earners pay for almost everything by UPI and rarely see the small amounts add up, so saving never starts.",
         solution: "Every UPI payment is rounded up to the next ten rupees and the change goes to a savings goal the person picks.",
         isFundraising: false,

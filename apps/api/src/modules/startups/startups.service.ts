@@ -1,7 +1,13 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import type { Prisma } from "@prisma/client";
-import type { CreateStartupInput, Industry, StartupSearchFilters, UpdateStartupVisibilityInput } from "@vittamhub/types";
+import type {
+  CreateStartupInput,
+  Industry,
+  StartupSearchFilters,
+  UpdateStartupPicturesInput,
+  UpdateStartupVisibilityInput,
+} from "@vittamhub/types";
 import { buildPaginatedResult, paginationToOffset, slugify } from "@vittamhub/utils";
 
 import { isDemoViewer } from "../../common/demo/demo-scope";
@@ -162,6 +168,47 @@ export class StartupsService {
     return this.prisma.startup.update({ where: { ownerId }, data: input });
   }
 
+  /**
+   * Changes the logo, the cover or the product pictures from the public
+   * profile itself, without a trip through the wizard.
+   *
+   * The wizard keeps its own copy of the profile while an edit is open but
+   * unsaved. That copy gets the same pictures, or saving the wizard later
+   * would quietly put the old ones back.
+   */
+  async updatePictures(ownerId: string, input: UpdateStartupPicturesInput) {
+    const startup = await this.prisma.startup.findUnique({ where: { ownerId }, select: { id: true } });
+    if (!startup) throw new NotFoundException("You haven't created a startup profile yet");
+
+    const updated = await this.prisma.$transaction(async (tx) => {
+      const data: Prisma.StartupUpdateInput = {};
+      if (input.logoUrl !== undefined) data.logoUrl = input.logoUrl;
+      if (input.coverImageUrl !== undefined) data.coverImageUrl = input.coverImageUrl;
+      if (Object.keys(data).length > 0) await tx.startup.update({ where: { id: startup.id }, data });
+
+      if (input.screenshots !== undefined) {
+        await tx.startupProduct.upsert({
+          where: { startupId: startup.id },
+          create: { startupId: startup.id, screenshots: input.screenshots },
+          update: { screenshots: input.screenshots },
+        });
+      }
+
+      const profile = await tx.userProfile.findUnique({ where: { userId: ownerId }, select: { onboardingDraft: true } });
+      const draft = withPictures(profile?.onboardingDraft ?? null, input);
+      if (draft) await tx.userProfile.update({ where: { userId: ownerId }, data: { onboardingDraft: draft } });
+
+      return tx.startup.findUniqueOrThrow({
+        where: { id: startup.id },
+        select: { slug: true, logoUrl: true, coverImageUrl: true, product: { select: { screenshots: true } } },
+      });
+    });
+
+    // No "profile.upserted": pictures are no signal for verification or
+    // profile strength, and a recompute would only churn the badge.
+    return { slug: updated.slug, logoUrl: updated.logoUrl, coverImageUrl: updated.coverImageUrl, screenshots: updated.product?.screenshots ?? [] };
+  }
+
   async create(ownerId: string, input: CreateStartupInput) {
     const slug = await this.generateUniqueSlug(input.name);
     const startup = await this.prisma.startup.create({ data: { ...input, ownerId, slug } });
@@ -179,4 +226,33 @@ export class StartupsService {
     }
     return candidate;
   }
+}
+
+/**
+ * The wizard's saved draft with `input`'s pictures written into it, or null
+ * when there is no draft to keep in step (none saved, or no section the
+ * pictures belong to). Only sections already in the draft are touched: adding
+ * one would make the wizard treat a step the founder never opened as edited.
+ */
+export function withPictures(raw: Prisma.JsonValue | null, input: UpdateStartupPicturesInput): Prisma.InputJsonObject | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const draft = { ...raw } as Record<string, Prisma.JsonValue>;
+  let changed = false;
+
+  const startupInfo = draft.startupInfo;
+  if (input.logoUrl !== undefined && startupInfo && typeof startupInfo === "object" && !Array.isArray(startupInfo)) {
+    const next = { ...startupInfo };
+    if (input.logoUrl === null) delete next.logoUrl;
+    else next.logoUrl = input.logoUrl;
+    draft.startupInfo = next;
+    changed = true;
+  }
+
+  const product = draft.product;
+  if (input.screenshots !== undefined && product && typeof product === "object" && !Array.isArray(product)) {
+    draft.product = { ...product, screenshots: input.screenshots };
+    changed = true;
+  }
+
+  return changed ? (draft as Prisma.InputJsonObject) : null;
 }

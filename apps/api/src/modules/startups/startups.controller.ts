@@ -5,12 +5,14 @@ import {
   createMilestoneInputSchema,
   createStartupInputSchema,
   startupSearchFiltersSchema,
+  updateStartupPicturesInputSchema,
   updateStartupVisibilityInputSchema,
   updateTractionInputSchema,
   type CreateFundingRoundInput,
   type CreateMilestoneInput,
   type CreateStartupInput,
   type StartupSearchFilters,
+  type UpdateStartupPicturesInput,
   type UpdateStartupVisibilityInput,
   type UpdateTractionInput,
 } from "@vittamhub/types";
@@ -158,6 +160,14 @@ export class StartupsController {
   @ApiOperation({ summary: "Set who can see the caller's profile and how metrics show publicly (Bundle 30)" })
   updateMyVisibility(@CurrentUser() user: AuthenticatedUser, @Body() input: UpdateStartupVisibilityInput) {
     return this.startupsService.updateVisibility(user.sub, input);
+  }
+
+  @Patch("me/pictures")
+  @Roles("FOUNDER")
+  @UsePipes(new ZodValidationPipe(updateStartupPicturesInputSchema))
+  @ApiOperation({ summary: "Change the caller's logo, cover picture or product pictures straight from their public profile" })
+  updateMyPictures(@CurrentUser() user: AuthenticatedUser, @Body() input: UpdateStartupPicturesInput) {
+    return this.startupsService.updatePictures(user.sub, input);
   }
 
   @Get("me/funding-rounds")

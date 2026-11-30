@@ -42,6 +42,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { FollowButton } from "@/components/dashboard/FollowButton";
 import { StatStrip, type Stat } from "@/components/dashboard/StatStrip";
+import {
+  AddProductPicturesButton,
+  LogoEditButton,
+  ProductPictureActions,
+  ProfileCover,
+  ProfilePicturesProvider,
+} from "@/components/startups/ProfilePictures";
 import { externalHref } from "@/lib/safe-url";
 import { cn } from "@/lib/utils";
 
@@ -204,7 +211,7 @@ export default function StartupProfilePage() {
   };
   const sections = profileSections(startup, activity, viewer);
 
-  return (
+  const page = (
     <div className="flex flex-col pb-24">
       {startup.owner?.isDemo && (
         <p className="border-b border-border bg-background-secondary px-6 py-2 text-center text-sm text-text-secondary">
@@ -213,11 +220,8 @@ export default function StartupProfilePage() {
       )}
       {viewer.isOwner && <OwnerBar />}
 
-      <div className="relative">
-        {/* Cover: the brand's light blue, never a photo standing in for the company. */}
-        <div aria-hidden="true" className="relative h-32 overflow-hidden bg-gradient-to-r from-brand-100 via-brand-50 to-brand-200 dark:from-brand-950 dark:via-background-secondary dark:to-brand-900 sm:h-48">
-          <div className="bg-grid-pattern absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-        </div>
+      {/* The founder's own cover picture, or the brand's light blue; never a stock photo standing in for the company. */}
+      <ProfileCover coverImageUrl={startup.coverImageUrl}>
         {viewer.isInvestor && (
           <div className="absolute inset-x-0 top-0">
             <div className="mx-auto max-w-content px-6 py-4">
@@ -230,7 +234,7 @@ export default function StartupProfilePage() {
             </div>
           </div>
         )}
-      </div>
+      </ProfileCover>
 
       <div className="relative mx-auto w-full max-w-content px-6">
         <ProfileHeader startup={startup} viewer={viewer} />
@@ -259,19 +263,32 @@ export default function StartupProfilePage() {
       </div>
     </div>
   );
+
+  // The founder's own page: pictures can be changed right here.
+  return viewer.isOwner ? <ProfilePicturesProvider startup={startup}>{page}</ProfilePicturesProvider> : page;
 }
 
-/** Above the cover, for the founder looking at their own page: how others see it, and the way to change it. */
+/**
+ * Above the cover, for the founder looking at their own page: how others see
+ * it, and the ways to change it. Pictures change in place (the cover and logo
+ * carry their own buttons); everything else opens the wizard.
+ */
 function OwnerBar() {
   return (
     <div className="border-b border-brand-100 bg-brand-50 dark:border-white/10 dark:bg-brand-primary/10">
-      <div className="mx-auto flex max-w-content flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="body-6 text-text-primary">This is your public profile. Investors and other members see it like this.</p>
-        <Button size="sm" asChild>
-          <Link href="/onboarding/founder?step=review">
-            <Pencil className="h-4 w-4" aria-hidden="true" /> Edit profile
-          </Link>
-        </Button>
+      <div className="mx-auto flex max-w-content flex-col gap-4 px-6 py-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-1">
+          <p className="body-6 text-text-primary">This is your public profile. Investors and other members see it like this.</p>
+          <p className="caption-2">Change the cover and logo with the buttons on them, or add pictures of your product.</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+          <AddProductPicturesButton />
+          <Button size="sm" asChild>
+            <Link href="/onboarding/founder?step=review">
+              <Pencil className="h-4 w-4" aria-hidden="true" /> Edit profile
+            </Link>
+          </Button>
+        </div>
       </div>
     </div>
   );
@@ -303,7 +320,10 @@ function ProfileHeader({ startup, viewer }: { startup: StartupProfile; viewer: V
   const isVerified = startup.verificationStatus === "VERIFIED";
   return (
     <header className="flex flex-col gap-6">
-      <StartupLogo startup={startup} className="-mt-12 h-24 w-24 sm:-mt-16 sm:h-32 sm:w-32" />
+      <div className="relative -mt-12 w-fit sm:-mt-16">
+        <StartupLogo startup={startup} className="h-24 w-24 sm:h-32 sm:w-32" />
+        <LogoEditButton />
+      </div>
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex min-w-0 max-w-3xl flex-col gap-4">
           <div className="flex flex-col gap-2">
@@ -569,7 +589,22 @@ function ProfileSection({
 }
 
 /** What the owner sees where a section is still empty: why it matters and the wizard step that fills it. */
-function OwnerPrompt({ id, title, text, href, action }: { id: string; title: string; text: string; href: string; action: string }) {
+function OwnerPrompt({
+  id,
+  title,
+  text,
+  href,
+  action,
+  extra,
+}: {
+  id: string;
+  title: string;
+  text: string;
+  href: string;
+  action: string;
+  /** A second way to fill the section in place, beside the wizard link. */
+  extra?: React.ReactNode;
+}) {
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-36">
       <div className="flex flex-col gap-4 rounded-card border border-dashed border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
@@ -580,11 +615,14 @@ function OwnerPrompt({ id, title, text, href, action }: { id: string; title: str
           <p className="body-6 text-text-secondary">{text}</p>
           <p className="caption-5">Only you see this until it is filled in.</p>
         </div>
-        <Button variant="secondary" size="sm" asChild>
-          <Link href={href}>
-            {action} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </Button>
+        <div className="flex flex-wrap items-center gap-4">
+          {extra}
+          <Button variant="secondary" size="sm" asChild>
+            <Link href={href}>
+              {action} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );
@@ -649,7 +687,8 @@ function ProductSection({ startup, viewer }: { startup: StartupProfile; viewer: 
         title="Product"
         text="Add a screenshot and a line on what it does. A picture of the product is the first thing investors open."
         href="/onboarding/founder?step=product"
-        action="Add your product"
+        action="Describe your product"
+        extra={<AddProductPicturesButton variant="primary" label="Add pictures" />}
       />
     ) : null;
   }
@@ -665,7 +704,16 @@ function ProductSection({ startup, viewer }: { startup: StartupProfile; viewer: 
   const status = startup.productStatus ? PRODUCT_LABEL[startup.productStatus] : null;
 
   return (
-    <ProfileSection id="product" title="Product" aside={status ? <Badge variant="brand">{status}</Badge> : undefined}>
+    <ProfileSection
+      id="product"
+      title="Product"
+      aside={
+        <div className="flex flex-wrap items-center gap-4">
+          {status && <Badge variant="brand">{status}</Badge>}
+          <AddProductPicturesButton label="Add pictures" />
+        </div>
+      }
+    >
       {(product.productName || product.description) && (
         <div className="flex flex-col gap-2">
           {product.productName && <p className="title-2">{product.productName}</p>}
@@ -673,14 +721,20 @@ function ProductSection({ startup, viewer }: { startup: StartupProfile; viewer: 
         </div>
       )}
       {first && (
-        // eslint-disable-next-line @next/next/no-img-element -- the founder's own uploaded picture
-        <img src={first} alt={`${startup.name}'s product`} className="w-full rounded-card border border-border bg-background-secondary" />
+        <div className="relative">
+          {/* eslint-disable-next-line @next/next/no-img-element -- the founder's own uploaded picture */}
+          <img src={first} alt={`${startup.name}'s product`} className="w-full rounded-card border border-border bg-background-secondary" />
+          <ProductPictureActions url={first} isMain />
+        </div>
       )}
       {rest.length > 0 && (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
           {rest.map((url, index) => (
-            // eslint-disable-next-line @next/next/no-img-element -- the founder's own uploaded picture
-            <img key={url} src={url} alt={`${startup.name}'s product, picture ${index + 2}`} className="aspect-[4/3] w-full rounded-card border border-border object-cover" />
+            <div key={url} className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element -- the founder's own uploaded picture */}
+              <img src={url} alt={`${startup.name}'s product, picture ${index + 2}`} className="aspect-[4/3] w-full rounded-card border border-border object-cover" />
+              <ProductPictureActions url={url} isMain={false} />
+            </div>
           ))}
         </div>
       )}

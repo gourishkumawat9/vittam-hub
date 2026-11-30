@@ -56,6 +56,26 @@ export const updateStartupVisibilityInputSchema = z.object({
 });
 export type UpdateStartupVisibilityInput = z.infer<typeof updateStartupVisibilityInputSchema>;
 
+/** The most product pictures a profile holds, the same cap as the wizard's product step. */
+export const MAX_PRODUCT_PICTURES = 10;
+
+/**
+ * The founder's pictures, changed straight from their public profile: the
+ * logo, the cover across the top and the product pictures. Each field is
+ * optional, so one call changes only what it names; `null` takes a picture
+ * away. `screenshots` is the whole list in its new order.
+ */
+export const updateStartupPicturesInputSchema = z
+  .object({
+    logoUrl: httpUrlSchema.nullable().optional(),
+    coverImageUrl: httpUrlSchema.nullable().optional(),
+    screenshots: z.array(httpUrlSchema).max(MAX_PRODUCT_PICTURES, `A profile can show up to ${MAX_PRODUCT_PICTURES} product pictures`).optional(),
+  })
+  .refine((input) => input.logoUrl !== undefined || input.coverImageUrl !== undefined || input.screenshots !== undefined, {
+    message: "Nothing to change",
+  });
+export type UpdateStartupPicturesInput = z.infer<typeof updateStartupPicturesInputSchema>;
+
 export const createStartupInputSchema = startupSchema.pick({
   name: true,
   tagline: true,

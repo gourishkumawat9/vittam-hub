@@ -97,6 +97,7 @@ export class UsersService {
           select: {
             id: true,
             logoUrl: true,
+            coverImageUrl: true,
             teamMembers: { select: { photoUrl: true } },
             milestones: { select: { evidenceUrls: true } },
             product: { select: { screenshots: true } },
@@ -200,6 +201,7 @@ export class UsersService {
       const pictures = [
         account?.avatarUrl,
         startup?.logoUrl,
+        startup?.coverImageUrl,
         investor?.logoUrl,
         incubator?.logoUrl,
         university?.logoUrl,
