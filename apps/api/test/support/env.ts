@@ -29,6 +29,10 @@ export const TEST_DATABASE_URL = toTestSchemaUrl(baseUrl);
 
 /** Point every DB connection at the test schema. Runs on import (setupFiles), before the app boots. */
 export function applyTestDatabaseEnv(): void {
+  // The suites sign up investors, mentors and universities to test them; at
+  // launch only founders can sign up (common/signup/signup-open.ts), so open all here.
+  // auth.e2e-spec checks the launch gate by setting this back for one test.
+  process.env.SIGNUP_OPEN_ROLES = process.env.SIGNUP_OPEN_ROLES ?? "FOUNDER,INVESTOR,MENTOR,INCUBATOR,UNIVERSITY";
   process.env.DATABASE_URL = TEST_DATABASE_URL;
   process.env.SHADOW_DATABASE_URL = TEST_DATABASE_URL;
   process.env.NODE_ENV = "test";

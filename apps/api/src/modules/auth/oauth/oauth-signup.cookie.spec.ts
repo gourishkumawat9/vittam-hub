@@ -1,9 +1,26 @@
 import { rememberSignupPersona, signupPersonaFrom, takeSignupPersona } from "./oauth-signup.cookie";
 
 describe("signupPersonaFrom", () => {
-  it("accepts a persona whose role is open for sign-up", () => {
+  const opened = process.env.SIGNUP_OPEN_ROLES;
+  afterEach(() => {
+    if (opened === undefined) delete process.env.SIGNUP_OPEN_ROLES;
+    else process.env.SIGNUP_OPEN_ROLES = opened;
+  });
+
+  it("at launch, accepts founder personas only", () => {
+    delete process.env.SIGNUP_OPEN_ROLES;
     expect(signupPersonaFrom("STUDENT")).toBe("STUDENT");
+    expect(signupPersonaFrom("EXPLORER")).toBe("EXPLORER");
+    expect(signupPersonaFrom("STARTUP_FOUNDER")).toBe("STARTUP_FOUNDER");
+    expect(signupPersonaFrom("INVESTMENT_FIRM")).toBeUndefined();
+    expect(signupPersonaFrom("MENTOR")).toBeUndefined();
+    expect(signupPersonaFrom("INSTITUTION")).toBeUndefined();
+  });
+
+  it("accepts a persona whose role has been opened", () => {
+    process.env.SIGNUP_OPEN_ROLES = "FOUNDER,INVESTOR";
     expect(signupPersonaFrom("INVESTMENT_FIRM")).toBe("INVESTMENT_FIRM");
+    expect(signupPersonaFrom("MENTOR")).toBeUndefined();
   });
 
   it("ignores anything else", () => {
@@ -15,6 +32,14 @@ describe("signupPersonaFrom", () => {
 
 describe("remembering the account type across the provider's round trip", () => {
   const response = () => ({ cookie: jest.fn(), clearCookie: jest.fn() });
+  const opened = process.env.SIGNUP_OPEN_ROLES;
+  beforeAll(() => {
+    process.env.SIGNUP_OPEN_ROLES = "FOUNDER,MENTOR";
+  });
+  afterAll(() => {
+    if (opened === undefined) delete process.env.SIGNUP_OPEN_ROLES;
+    else process.env.SIGNUP_OPEN_ROLES = opened;
+  });
 
   it("keeps the persona from the sign-up button and hands it to the callback once", () => {
     const res = response();

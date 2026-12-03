@@ -14,7 +14,8 @@ import { AuthShell } from "@/components/auth/AuthShell";
 import { OAuthButtons } from "@/components/auth/OAuthButtons";
 import { Turnstile } from "@/components/auth/Turnstile";
 import { ChoiceChips } from "@/components/onboarding/fields";
-import { PERSONA_GROUPS, PERSONA_OPTIONS, personaFromQuery, type PersonaOption } from "@/data/account-types";
+import { PERSONA_EARLY_ACCESS, PERSONA_GROUPS, PERSONA_OPTIONS, personaFromQuery, personaOpen, type PersonaOption } from "@/data/account-types";
+import { earlyAccessMailto, TEAM_EMAIL } from "@/data/contact";
 
 /**
  * The sign-up form, asking what BHASKAR asks before registration: nationality,
@@ -67,11 +68,26 @@ export default function RegisterPage() {
   const fromGoogleLogin = searchParams.get("error") === "oauth_no_account";
 
   if (!selected) {
+    const openOptions = PERSONA_OPTIONS.filter(personaOpen);
+    const soonOptions = PERSONA_OPTIONS.filter((option) => !personaOpen(option));
+    const toCard = (option: PersonaOption, badge?: string) => ({
+      value: option.persona,
+      icon: option.icon,
+      title: option.title,
+      description: option.description,
+      badge,
+    });
+    const pick = (value: string) => setSelected(PERSONA_OPTIONS.find((option) => option.persona === value) ?? null);
+
     return (
       <AuthShell variant="wide">
         <div className="mb-8 text-center">
           <h1 className="font-display text-2xl font-medium text-text-primary sm:text-3xl">Who are you joining as?</h1>
-          <p className="mt-2 text-text-secondary">Pick the one that fits best. It decides which questions we ask next.</p>
+          <p className="mt-2 text-text-secondary">
+            {soonOptions.length > 0
+              ? "Sign-up is open to founders now, including ideas that aren't registered yet. The rest of the ecosystem joins soon."
+              : "Pick the one that fits best. It decides which questions we ask next."}
+          </p>
         </div>
 
         {fromGoogleLogin && (
@@ -82,27 +98,33 @@ export default function RegisterPage() {
         )}
 
         <div className="flex flex-col gap-8">
-          {PERSONA_GROUPS.map((group) => (
-            <section key={group.group} aria-labelledby={`group-${group.group}`} className="flex flex-col gap-4">
+          {PERSONA_GROUPS.map((group) => {
+            const options = openOptions.filter((option) => option.group === group.group);
+            if (options.length === 0) return null;
+            return (
+              <section key={group.group} aria-labelledby={`group-${group.group}`} className="flex flex-col gap-4">
+                <div>
+                  <h2 id={`group-${group.group}`} className="title-3 text-text-primary">
+                    {group.title}
+                  </h2>
+                  <p className="caption-5">{group.description}</p>
+                </div>
+                <RadioCardGroup columns={3} value="" onChange={pick} options={options.map((option) => toCard(option))} />
+              </section>
+            );
+          })}
+
+          {soonOptions.length > 0 && (
+            <section aria-labelledby="group-soon" className="flex flex-col gap-4">
               <div>
-                <h2 id={`group-${group.group}`} className="title-3 text-text-primary">
-                  {group.title}
+                <h2 id="group-soon" className="title-3 text-text-primary">
+                  Opening soon
                 </h2>
-                <p className="caption-5">{group.description}</p>
+                <p className="caption-5">Sign-up for these opens after founders. Pick yours to get on the early list.</p>
               </div>
-              <RadioCardGroup
-                columns={3}
-                value=""
-                onChange={(value) => setSelected(PERSONA_OPTIONS.find((option) => option.persona === value) ?? null)}
-                options={PERSONA_OPTIONS.filter((option) => option.group === group.group).map((option) => ({
-                  value: option.persona,
-                  icon: option.icon,
-                  title: option.title,
-                  description: option.description,
-                }))}
-              />
+              <RadioCardGroup columns={3} value="" onChange={pick} options={soonOptions.map((option) => toCard(option, "Opens soon"))} />
             </section>
-          ))}
+          )}
         </div>
 
         <p className="mt-8 text-center text-sm text-text-secondary">
@@ -112,6 +134,16 @@ export default function RegisterPage() {
           </Link>
         </p>
       </AuthShell>
+    );
+  }
+
+  if (!personaOpen(selected)) {
+    return (
+      <OpeningSoon
+        persona={selected}
+        onChangePersona={() => setSelected(null)}
+        onJoinAsFounder={() => setSelected(PERSONA_OPTIONS.find(personaOpen) ?? null)}
+      />
     );
   }
 
@@ -277,6 +309,70 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
       </form>
 
       <OAuthButtons className="mt-6" persona={persona.persona} />
+
+      <p className="mt-6 text-center text-sm text-text-secondary">
+        Already have an account?{" "}
+        <Link href="/login" className="font-medium text-action-ink hover:underline">
+          Log in
+        </Link>
+      </p>
+    </AuthShell>
+  );
+}
+
+/**
+ * An account type whose sign-up hasn't opened (SIGNUP_OPEN_ROLES): what's
+ * coming, and an email to the team to be told when it opens. Nothing is
+ * stored; there's no waiting list behind a form, so the page doesn't pretend
+ * there is one.
+ */
+function OpeningSoon({ persona, onChangePersona, onJoinAsFounder }: { persona: PersonaOption; onChangePersona: () => void; onJoinAsFounder: () => void }) {
+  const audience = PERSONA_EARLY_ACCESS[persona.persona];
+  return (
+    <AuthShell>
+      <button type="button" onClick={onChangePersona} className="mb-4 text-sm text-text-secondary hover:text-text-primary">
+        ← Change who you are
+      </button>
+
+      <div className="mb-6 flex items-center gap-4">
+        <persona.icon className="h-8 w-8 shrink-0 text-brand-primary" aria-hidden="true" />
+        <div>
+          <h1 className="heading-4">Sign-up opens soon</h1>
+          <p className="text-xs text-text-secondary">For {persona.title.toLowerCase()} accounts</p>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-4 text-sm text-text-secondary">
+        <p>
+          VittamHub is open to founders first, so that there are real startup profiles here before anyone else arrives. Accounts for mentors,
+          investors, incubators, accelerators and universities open next.
+        </p>
+        <p>
+          Want to be told when yours opens? Email the team with a line about who you are. You&apos;ll hear back personally, and you&apos;ll be
+          among the first invited.
+        </p>
+      </div>
+
+      <div className="mt-6 flex flex-col gap-4">
+        {audience && (
+          <Button asChild className="w-full">
+            <a href={earlyAccessMailto(audience)}>Email us for early access</a>
+          </Button>
+        )}
+        <p className="text-center text-xs text-text-secondary">
+          Or write to{" "}
+          <a href={`mailto:${TEAM_EMAIL}`} className="font-medium text-action-ink hover:underline">
+            {TEAM_EMAIL}
+          </a>
+        </p>
+      </div>
+
+      <div className="mt-8 rounded-card border border-border bg-background-secondary p-4 text-sm text-text-secondary">
+        Building a startup yourself, or exploring an idea?{" "}
+        <button type="button" onClick={onJoinAsFounder} className="font-medium text-action-ink hover:underline">
+          Join as a founder now
+        </button>
+      </div>
 
       <p className="mt-6 text-center text-sm text-text-secondary">
         Already have an account?{" "}

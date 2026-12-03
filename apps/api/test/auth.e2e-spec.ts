@@ -59,6 +59,22 @@ describe("Auth (e2e)", () => {
         });
       expect(res.status).toBe(400);
     });
+
+    it("at launch, signs up founders but answers 403 for investors, mentors, incubators and universities", async () => {
+      const opened = process.env.SIGNUP_OPEN_ROLES;
+      delete process.env.SIGNUP_OPEN_ROLES; // the launch list: founders only
+      try {
+        for (const role of ["INVESTOR", "MENTOR", "INCUBATOR", "UNIVERSITY"] as const) {
+          const closed = await registerViaApi(app, { role });
+          expect(closed.status).toBe(403);
+          expect(closed.body.error?.message).toMatch(/opens soon/);
+        }
+        const founder = await registerViaApi(app, { role: "FOUNDER" });
+        expect(founder.status).toBe(201);
+      } finally {
+        process.env.SIGNUP_OPEN_ROLES = opened;
+      }
+    });
   });
 
   describe("POST /v1/auth/login", () => {

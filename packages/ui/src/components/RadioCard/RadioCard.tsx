@@ -11,6 +11,8 @@ export interface RadioCardOption {
   title: string;
   description?: string;
   benefits?: string[];
+  /** A short label in the card's corner, such as "Opens soon". */
+  badge?: string;
 }
 
 interface RadioCardGroupProps {
@@ -54,10 +56,14 @@ export function RadioCardGroup({ options, value, onChange, multiple = false, col
               <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-xl">
                 {option.icon ? <option.icon className="h-5 w-5 text-brand-700" aria-hidden="true" /> : option.emoji}
               </div>
-              {isSelected && (
+              {isSelected ? (
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-primary">
                   <Check className="h-3.5 w-3.5 text-white" />
                 </span>
+              ) : (
+                option.badge && (
+                  <span className="rounded-md border border-border bg-background-secondary px-2 py-0.5 text-xs font-medium text-text-secondary">{option.badge}</span>
+                )
               )}
             </div>
 

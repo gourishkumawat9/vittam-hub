@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 
-import { ConflictException, Injectable, Logger, UnauthorizedException } from "@nestjs/common";
+import { ConflictException, ForbiddenException, Injectable, Logger, UnauthorizedException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { JwtService } from "@nestjs/jwt";
 import { Prisma, type User } from "@prisma/client";
@@ -14,6 +14,7 @@ import {
 } from "@vittamhub/types";
 import * as argon2 from "argon2";
 
+import { isSignupOpenNow, SIGNUP_CLOSED_MESSAGE } from "../../common/signup/signup-open";
 import { PrismaService } from "../../database/prisma/prisma.service";
 import { EmailQueueService } from "../jobs/email-queue.service";
 import { UsersService } from "../users/users.service";
@@ -63,6 +64,8 @@ export class AuthService {
 
   async register(input: RegisterInput, meta: RequestMeta) {
     await this.captchaService.verify(input.captchaToken, meta.ipAddress);
+    // Only some account types are open at launch; the website shows the rest as "Coming soon".
+    if (!isSignupOpenNow(input.role)) throw new ForbiddenException(SIGNUP_CLOSED_MESSAGE);
 
     const alreadyRegistered = new ConflictException("An account with this email already exists");
     const existing = await this.usersService.findByEmail(input.email);
@@ -180,7 +183,8 @@ export class AuthService {
       return this.finishOAuthSignIn(await this.linkOAuthAccount(existingByEmail, profile), meta);
     }
 
-    if (!signupPersona) {
+    // No account type picked (started from the login page), or one that isn't open for sign-up yet.
+    if (!signupPersona || !isSignupOpenNow(PERSONA_ROLE[signupPersona])) {
       throw new OAuthSignInException("oauth_no_account", `No account uses this ${profile.provider} address yet`);
     }
 
