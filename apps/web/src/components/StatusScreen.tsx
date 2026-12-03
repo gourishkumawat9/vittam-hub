@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Logo } from "@/components/Logo";
-import { Photo, PhotoCredit } from "@/components/Photo";
+import { Photo } from "@/components/Photo";
 import type { PhotoName } from "@/data/photos";
 import { cn } from "@/lib/utils";
 
@@ -80,14 +80,13 @@ function JourneyPhotos() {
       <div className="absolute inset-0 grid grid-cols-3 gap-2 bg-background" aria-hidden="true">
         {JOURNEY.map((step) => (
           <div key={step.photo} className="relative min-h-0">
-            <Photo name={step.photo} priority decorative credit={false} sizes="(min-width: 1024px) 18vw, 33vw" className="absolute inset-0" />
+            <Photo name={step.photo} priority decorative sizes="(min-width: 1024px) 18vw, 33vw" className="absolute inset-0" />
             <span className="absolute bottom-4 left-4 mr-4 w-fit rounded-md bg-white/95 px-2 py-1 text-xs font-semibold text-neutral-900 shadow-sm sm:bottom-6 sm:left-6 sm:text-sm">
               {step.label}
             </span>
           </div>
         ))}
       </div>
-      <PhotoCredit label="Photos: Unsplash" className="absolute right-2 top-2" />
     </div>
   );
 }
