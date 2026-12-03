@@ -16,12 +16,23 @@ interface OnboardingStoreState {
   editing: boolean;
   /** While editing: something has been changed that isn't live yet. */
   pendingEdits: boolean;
+  /**
+   * The profile was just published from this wizard and the page is on its
+   * way to the dashboard. The wizard must not load the draft again meanwhile:
+   * it used to, opened "About you" for a moment, and that step's autosave
+   * left a stray draft behind the live profile ("unsaved changes" next time).
+   */
+  closed: boolean;
   setSectionData: (section: OnboardingDraftSection, data: unknown) => void;
   setStep: (step: number) => void;
   setAutosaveStatus: (status: AutosaveStatus) => void;
   markEdited: () => void;
   hydrate: (ownerId: string, draft: Record<string, unknown>, step: number, mode?: { editing: boolean; pendingEdits: boolean }) => void;
   reset: () => void;
+  /** After publishing: clears the answers and keeps the wizard from loading them again until it is next opened. */
+  closeAfterPublish: () => void;
+  /** The wizard was opened again: it may load the draft. */
+  reopen: () => void;
 }
 
 const EMPTY = {
@@ -31,6 +42,7 @@ const EMPTY = {
   autosaveStatus: "idle" as AutosaveStatus,
   editing: false,
   pendingEdits: false,
+  closed: false,
 };
 
 /**
@@ -53,6 +65,8 @@ export const useOnboardingStore = create<OnboardingStoreState>()((set) => ({
   hydrate: (ownerId, draft, step, mode = { editing: false, pendingEdits: false }) =>
     set({ ownerId, draft, step, autosaveStatus: "idle", editing: mode.editing, pendingEdits: mode.pendingEdits }),
   reset: () => set({ ...EMPTY }),
+  closeAfterPublish: () => set({ ...EMPTY, closed: true }),
+  reopen: () => set({ closed: false }),
 }));
 
 // Remove the copy older versions of the site left behind.

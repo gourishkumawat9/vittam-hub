@@ -32,10 +32,18 @@ export function useOnboardingDraft(steps: readonly { id: string }[]) {
   const ready = !!user && ownerId === user.id;
   const isEditing = serverState?.status === OnboardingStatus.COMPLETED;
 
+  // A new visit to the wizard may load the draft again, even straight after a publish.
+  // Declared before the effect below so it has run by the time that one reads the flag.
+  useEffect(() => {
+    if (useOnboardingStore.getState().closed) useOnboardingStore.getState().reopen();
+  }, []);
+
   useEffect(() => {
     // Wait for an answer fetched for this visit: a cached one could be the
     // draft as it stood before the profile was last published.
     if (!user || !serverState || !isFetchedAfterMount) return;
+    // Just published from this page, which is now leaving for the dashboard.
+    if (useOnboardingStore.getState().closed) return;
     if (ownerId === user.id) return; // already loaded for this person in this tab
     hydrate(user.id, serverState.draft ?? {}, Math.min(serverState.step, stepCount - 1), {
       editing: serverState.status === OnboardingStatus.COMPLETED,
