@@ -21,6 +21,16 @@ const PREFIX_ROLES: Record<string, string[]> = {
 };
 
 /**
+ * Founders find a mentor by email for now (the team introduces them; see
+ * /founder/mentorship), so the mentor directory and session pages, which would
+ * be empty until mentors can sign up, send them there instead.
+ */
+const FOUNDER_MENTORSHIP = "/founder/mentorship";
+function isFounderMentorPage(pathname: string): boolean {
+  return pathname === "/mentors" || pathname === "/mentors/bookings" || pathname.startsWith("/mentors/bookings/");
+}
+
+/**
  * Reads `role` and `exp` from the session JWT without verifying it. That's
  * fine here: the result only picks a redirect, and the API still rejects a
  * forged or expired token on every request.
@@ -59,6 +69,10 @@ export function middleware(request: NextRequest) {
   const allowedRoles = protectedPrefix ? PREFIX_ROLES[protectedPrefix] : undefined;
   if (session && allowedRoles && !allowedRoles.includes(session.role)) {
     return NextResponse.redirect(new URL(roleHome(session.role), request.url));
+  }
+
+  if (session?.role === "FOUNDER" && isFounderMentorPage(pathname)) {
+    return NextResponse.redirect(new URL(FOUNDER_MENTORSHIP, request.url));
   }
 
   if (isAuthRoute && session) {

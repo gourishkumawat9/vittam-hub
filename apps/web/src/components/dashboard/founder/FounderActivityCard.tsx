@@ -49,7 +49,7 @@ export function FounderActivityCard() {
           })}
         </ul>
       ) : (
-        <EmptyState icon={Activity} title="No activity yet" description="Post an update, add a milestone, or post a job to get started." className="py-8" />
+        <EmptyState icon={Activity} title="No activity yet" description="Post an update or add a milestone to get started." className="py-8" />
       )}
     </Card>
   );

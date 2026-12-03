@@ -45,6 +45,17 @@ describe("middleware", () => {
     expect(visit("/founder", founder)).toBeNull();
   });
 
+  it("sends founders from the mentor directory and sessions to mentorship by email", () => {
+    const founder = { vh_session: jwt({ role: "FOUNDER", exp: inAnHour }) };
+    expect(visit("/mentors", founder)).toBe("/founder/mentorship");
+    expect(visit("/mentors/bookings", founder)).toBe("/founder/mentorship");
+    expect(visit("/founder/mentorship", founder)).toBeNull();
+    // A mentor's own profile still opens (it is linked from the community), and other roles keep the directory.
+    expect(visit("/mentors/some-mentor-id", founder)).toBeNull();
+    const incubator = { vh_session: jwt({ role: "INCUBATOR", exp: inAnHour }) };
+    expect(visit("/mentors", incubator)).toBeNull();
+  });
+
   it("lets admins open every area", () => {
     const admin = { vh_session: jwt({ role: "ADMIN", exp: inAnHour }) };
     expect(visit("/investor", admin)).toBeNull();

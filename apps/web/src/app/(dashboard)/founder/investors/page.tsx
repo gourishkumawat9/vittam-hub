@@ -1,7 +1,7 @@
 "use client";
 
-import { useFounderRecommendations, useInvestors, useMyStartup, type InvestorWithOwner } from "@vittamhub/api-client";
-import type { InvestorSearchFilters } from "@vittamhub/types";
+import { useCurrentUser, useFounderRecommendations, useInvestors, useMyStartup, type InvestorWithOwner } from "@vittamhub/api-client";
+import { isSignupOpen, UserRole, type InvestorSearchFilters } from "@vittamhub/types";
 import { Button, Dialog, EmptyState } from "@vittamhub/ui";
 import { Handshake } from "@vittamhub/ui/icons";
 import Link from "next/link";
@@ -9,6 +9,7 @@ import { useState } from "react";
 
 import { SendConnectRequestDialog } from "@/components/connections/SendConnectRequestDialog";
 import { CardGridSkeleton } from "@/components/dashboard/CardGridSkeleton";
+import { ComingSoonPanel, DemoPreviewNote } from "@/components/dashboard/ComingSoonPanel";
 import { PageHeader, SectionHeader } from "@/components/dashboard/PageHeader";
 import { ConnectRequestsList } from "@/components/dashboard/founder/ConnectRequestsList";
 import { InvestorCard } from "@/components/dashboard/founder/InvestorCard";
@@ -16,11 +17,63 @@ import { InvestorFiltersBar } from "@/components/dashboard/founder/InvestorFilte
 import { isNotFoundError } from "@/lib/utils";
 
 /**
+ * Investors, for a founder. Until investor sign-up opens (SIGNUP_OPEN_ROLES)
+ * there is nobody real to list, so a founder sees what is coming instead of an
+ * empty directory. The shared demo accounts keep the full directory of demo
+ * investors as a preview.
+ */
+export default function FounderInvestorsPage() {
+  const { data: user } = useCurrentUser();
+  if (!user) return <CardGridSkeleton />;
+  if (!isSignupOpen(UserRole.INVESTOR) && !user.isDemo) return <InvestorsComingSoon />;
+  return <InvestorDirectory preview={!isSignupOpen(UserRole.INVESTOR)} />;
+}
+
+function InvestorsComingSoon() {
+  const { isError, error } = useMyStartup();
+  const noStartupYet = isError && isNotFoundError(error);
+  return (
+    <div className="flex flex-col gap-12">
+      <PageHeader
+        photo="signing"
+        title="Investors"
+        description="Investor sign-up opens soon. VittamHub is open to founders first, so there are real startup profiles here before investors arrive."
+      />
+      <ComingSoonPanel
+        title="Investors join VittamHub next"
+        description={
+          <>
+            <p>When they do, the ones who back your stage and sector show up here first, and you reach them with a connect request.</p>
+            <p>The best thing to do now is make your profile complete, so it is ready the day they arrive.</p>
+          </>
+        }
+        howItWillWork={[
+          "Investors list the stages, sectors and cheque sizes they back, so you see the ones that fit first.",
+          "You send a connect request with a short introduction, your funding need and, if you like, your pitch deck.",
+          "The investor accepts, declines or lets it be. Nobody can message you, or them, before they accept.",
+          "Once they accept, chat, documents and meetings open between you.",
+        ]}
+        actions={
+          <>
+            <Button asChild>
+              <Link href={noStartupYet ? "/onboarding/founder" : "/founder#profile-strength"}>{noStartupYet ? "Set up your profile" : "Complete your profile"}</Link>
+            </Button>
+            <Button variant="secondary" asChild>
+              <Link href="/founder/mentorship">Find a mentor meanwhile</Link>
+            </Button>
+          </>
+        }
+      />
+    </div>
+  );
+}
+
+/**
  * Finding investors, moved off the founder home so that page can stay a
  * summary. Founders never message an investor directly: every card's button
  * opens a connect request (CLAUDE.md §4).
  */
-export default function FounderInvestorsPage() {
+function InvestorDirectory({ preview }: { preview: boolean }) {
   const [filters, setFilters] = useState<InvestorSearchFilters>({ matchMyStartup: true, page: 1, pageSize: 20 });
   const { data: results, isLoading } = useInvestors(filters);
   const { data: recommendations } = useFounderRecommendations();
@@ -49,6 +102,12 @@ export default function FounderInvestorsPage() {
             : "Send a connect request with your summary and deck. Chat, documents and meetings open once an investor accepts."
         }
       />
+
+      {preview && (
+        <DemoPreviewNote>
+          A preview on a demo account: these are demo investors, not real ones. Investor sign-up for real accounts opens soon.
+        </DemoPreviewNote>
+      )}
 
       {recommended.length > 0 && (
         <section className="flex flex-col gap-4" aria-labelledby="recommended-heading">

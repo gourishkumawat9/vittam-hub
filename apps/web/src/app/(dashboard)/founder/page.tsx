@@ -2,6 +2,7 @@
 
 import {
   useConnectionQuota,
+  useCurrentUser,
   useFounderRecommendations,
   useMyGrowthBenchmark,
   useMyStartup,
@@ -10,8 +11,9 @@ import {
   useProfileStrength,
   type InvestorWithOwner,
 } from "@vittamhub/api-client";
+import { isSignupOpen, UserRole } from "@vittamhub/types";
 import { Badge, Button, Card, ErrorState, Skeleton } from "@vittamhub/ui";
-import { Eye, Plus } from "@vittamhub/ui/icons";
+import { ArrowRight, Eye, GraduationCap, Handshake, Plus } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -43,6 +45,11 @@ import { isNotFoundError } from "@/lib/utils";
  * own page (/founder/investors) so this one stays a summary.
  */
 export default function FounderDashboardPage() {
+  const { data: user } = useCurrentUser();
+  // Until investor sign-up opens there is nobody real to reach, so the home
+  // leads with the profile and mentorship. Demo accounts keep the investor
+  // side as a preview, with demo investors.
+  const investorsLive = isSignupOpen(UserRole.INVESTOR) || !!user?.isDemo;
   const { data: startup, isLoading: startupLoading, isError: startupFailed, error: startupError, refetch: refetchStartup } = useMyStartup();
   const { data: health } = useMyStartupHealth();
   const { data: benchmark } = useMyGrowthBenchmark();
@@ -90,12 +97,18 @@ export default function FounderDashboardPage() {
       <div className="flex flex-col gap-8">
         <PageHeader
           photo="ideaSketch"
-        title="Founder home"
+          title="Founder home"
           description="Your account is ready. Set up your startup profile whenever you like."
           actions={
-            <Button variant="secondary" asChild>
-              <Link href="/founder/investors">Browse investors</Link>
-            </Button>
+            investorsLive ? (
+              <Button variant="secondary" asChild>
+                <Link href="/founder/investors">Browse investors</Link>
+              </Button>
+            ) : (
+              <Button variant="secondary" asChild>
+                <Link href="/founder/mentorship">Find a mentor</Link>
+              </Button>
+            )
           }
         />
         <SetUpProfileCard />
@@ -138,7 +151,7 @@ export default function FounderDashboardPage() {
               <Plus className="h-4 w-4" aria-hidden="true" /> Add milestone
             </Button>
             <Button asChild>
-              <Link href="/founder/investors">Find investors</Link>
+              {investorsLive ? <Link href="/founder/investors">Find investors</Link> : <Link href="/founder/mentorship">Find a mentor</Link>}
             </Button>
           </>
         }
@@ -157,23 +170,27 @@ export default function FounderDashboardPage() {
       {analytics ? (
         <StatStrip
           stats={[
-            {
-              label: "Investor views",
-              value: analytics.totalInvestorViews,
-              hint: analytics.totalInvestorViews === 0 ? "Shown when an investor opens your profile" : "Since your profile went live",
-              href: "/founder/analytics",
-            },
-            {
-              label: "Connect requests sent",
-              value: analytics.connectionRequestsReceived,
-              hint: quotaHint ?? undefined,
-              href: "/founder/investors",
-            },
+            ...(investorsLive
+              ? [
+                  {
+                    label: "Investor views",
+                    value: analytics.totalInvestorViews,
+                    hint: analytics.totalInvestorViews === 0 ? "Shown when an investor opens your profile" : "Since your profile went live",
+                    href: "/founder/analytics",
+                  },
+                  {
+                    label: "Connect requests sent",
+                    value: analytics.connectionRequestsReceived,
+                    hint: quotaHint ?? undefined,
+                    href: "/founder/investors",
+                  },
+                ]
+              : [{ label: "Milestones", value: analytics.milestoneCount, hint: "Progress you have recorded" }]),
             { label: "Followers", value: analytics.followerCount, hint: "People following your updates" },
             {
               label: "Profile strength",
               value: strength ? `${strength.percent}%` : "…",
-              hint: strength && strength.percent < 100 ? "More detail, more investor interest" : "Everything investors look for",
+              hint: strength && strength.percent < 100 ? (investorsLive ? "More detail, more investor interest" : "Get it ready before investors arrive") : "Everything investors look for",
               href: "#profile-strength",
             },
           ]}
@@ -185,44 +202,76 @@ export default function FounderDashboardPage() {
       {/* 1. What moves the startup forward, beside where it stands today. */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          {health ? <NextActionsCard trustScore={health.trustScore} onAddMilestone={openMilestone} /> : <Skeleton className="h-full min-h-64 w-full" />}
+          {health ? <NextActionsCard
+              trustScore={health.trustScore}
+              onAddMilestone={openMilestone}
+              notRegisteredYet={startup.registrationStatus === "NOT_REGISTERED"}
+            /> : <Skeleton className="h-full min-h-64 w-full" />}
         </div>
         {health ? <StandingPanel health={health} /> : <Skeleton className="h-full min-h-64 w-full" />}
       </div>
 
-      {/* 2. The investor side: requests sent, who looked, who fits. */}
-      <section className="flex flex-col gap-4" aria-labelledby="investors-heading">
-        <SectionHeader
-          id="investors-heading"
-          title="Investors"
-          description="Requests you have sent and the investors who match your stage and industry."
-          href="/founder/investors"
-          linkLabel="Find investors"
-        />
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="flex flex-col gap-8 lg:col-span-2">
-            <div className="flex flex-col gap-4">
-              <h3 className="title-4">Your connect requests</h3>
-              <ConnectRequestsList limit={5} emptyHint="Send your first request from the investors page. Each one carries your summary and deck." />
-            </div>
-            {recommendationsLoading ? (
-              <CardGridSkeleton count={2} />
-            ) : recommendations && recommendations.recommendedInvestors.length > 0 ? (
+      {/* 2. The investor side: requests sent, who looked, who fits. Before investors can join: mentorship, and what's coming. */}
+      {investorsLive ? (
+        <section className="flex flex-col gap-4" aria-labelledby="investors-heading">
+          <SectionHeader
+            id="investors-heading"
+            title="Investors"
+            description="Requests you have sent and the investors who match your stage and industry."
+            href="/founder/investors"
+            linkLabel="Find investors"
+          />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <div className="flex flex-col gap-8 lg:col-span-2">
               <div className="flex flex-col gap-4">
-                <h3 className="title-4">Investors who fit your startup</h3>
-                <div className="grid gap-6 sm:grid-cols-2">
-                  {recommendations.recommendedInvestors.slice(0, 2).map((match) => (
-                    <InvestorCard key={match.investorId} investor={match.investor} onConnect={setConnectingTo} />
-                  ))}
-                </div>
+                <h3 className="title-4">Your connect requests</h3>
+                <ConnectRequestsList limit={5} emptyHint="Send your first request from the investors page. Each one carries your summary and deck." />
               </div>
-            ) : null}
+              {recommendationsLoading ? (
+                <CardGridSkeleton count={2} />
+              ) : recommendations && recommendations.recommendedInvestors.length > 0 ? (
+                <div className="flex flex-col gap-4">
+                  <h3 className="title-4">Investors who fit your startup</h3>
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    {recommendations.recommendedInvestors.slice(0, 2).map((match) => (
+                      <InvestorCard key={match.investorId} investor={match.investor} onConnect={setConnectingTo} />
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+            <div className="lg:self-start">
+              <RecentProfileViewsCard />
+            </div>
           </div>
-          <div className="lg:self-start">
-            <RecentProfileViewsCard />
+        </section>
+      ) : (
+        <section className="flex flex-col gap-4" aria-labelledby="support-heading">
+          <SectionHeader id="support-heading" title="Support" description="Help you can get today, and what opens next." />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <Card className="flex flex-col gap-4">
+              <GraduationCap className="h-6 w-6 text-brand-700 dark:text-brand-300" aria-hidden="true" />
+              <h3 className="title-3">Find a mentor</h3>
+              <p className="text-sm text-text-secondary">
+                Email the VittamHub team with what you need help with, and we&apos;ll introduce you to a mentor who fits your stage and sector.
+              </p>
+              <Link href="/founder/mentorship" className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
+                How mentorship works <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </Card>
+            <Card className="flex flex-col gap-4">
+              <Handshake className="h-6 w-6 text-brand-700 dark:text-brand-300" aria-hidden="true" />
+              <h3 className="title-3">Investors join soon</h3>
+              <p className="text-sm text-text-secondary">
+                Investor sign-up opens after founders. When it does, you reach investors with a connect request carrying your summary and deck.
+              </p>
+              <Link href="/founder/investors" className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
+                What&apos;s coming <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </Card>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 3. The startup's own record, then the profile and its settings. */}
       <section className="flex flex-col gap-4" aria-labelledby="record-heading">

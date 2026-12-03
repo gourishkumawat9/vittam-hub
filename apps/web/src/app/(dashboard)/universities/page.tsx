@@ -1,14 +1,15 @@
 "use client";
 
-import { useUniversities } from "@vittamhub/api-client";
-import type { UniversitySearchFilters } from "@vittamhub/types";
-import { Avatar, Badge, Card, EmptyState, Input } from "@vittamhub/ui";
+import { useCurrentUser, useUniversities } from "@vittamhub/api-client";
+import { isSignupOpen, UserRole, type UniversitySearchFilters } from "@vittamhub/types";
+import { Avatar, Badge, Button, Card, EmptyState, Input } from "@vittamhub/ui";
 import { ArrowRight, Lightbulb, School, Search } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { CardGridSkeleton } from "@/components/dashboard/CardGridSkeleton";
+import { ComingSoonPanel, DemoPreviewNote } from "@/components/dashboard/ComingSoonPanel";
 import { PageHeader } from "@/components/dashboard/PageHeader";
 import { INSTITUTION_TYPE_LABEL } from "@/lib/signup-options";
 
@@ -16,7 +17,38 @@ import { INSTITUTION_TYPE_LABEL } from "@/lib/signup-options";
  * Campus startup cells: each card says which cell it is, the departments
  * behind it, and what students can join.
  */
-export default function UniversitiesDirectoryPage() {
+export default function UniversitiesDirectoryPageGate() {
+  const { data: user } = useCurrentUser();
+  if (!user) return <CardGridSkeleton />;
+  const open = isSignupOpen(UserRole.UNIVERSITY);
+  // Founders see what's coming until sign-up opens; the shared demo accounts (and other roles) keep the directory as a preview.
+  if (!open && !user.isDemo && user.role === UserRole.FOUNDER) return <ComingSoon />;
+  return <UniversitiesDirectoryPage preview={!open && !!user.isDemo} />;
+}
+
+function ComingSoon() {
+  return (
+    <div className="flex flex-col gap-12">
+      <PageHeader photo="campus" title="Universities" description="University sign-up opens soon. VittamHub is open to founders first, students included." />
+      <ComingSoonPanel
+        title="Universities and E-cells join VittamHub next"
+        description={<p>When they do, you&apos;ll see campus startup cells and E-cells, the programmes they run for student founders, and the departments behind them.</p>}
+        howItWillWork={[
+          "Each institution lists its startup cell or incubation centre and what students can join.",
+          "Search by university or startup cell.",
+          "Students keep building their own startup profile as founders, as they can today.",
+        ]}
+        actions={
+          <Button variant="secondary" asChild>
+            <Link href="/founder/mentorship">Find a mentor meanwhile</Link>
+          </Button>
+        }
+      />
+    </div>
+  );
+}
+
+function UniversitiesDirectoryPage({ preview }: { preview: boolean }) {
   const [filters, setFilters] = useState<UniversitySearchFilters>({ page: 1, pageSize: 20 });
   const [search, setSearch] = useState("");
   const { data, isLoading } = useUniversities(filters);
@@ -36,6 +68,8 @@ export default function UniversitiesDirectoryPage() {
         title="Universities"
         description="Campus startup cells and E-cells: the programmes they run for student founders, and the departments behind them."
       />
+
+      {preview && <DemoPreviewNote>A preview on a demo account: these are demo institutions, not real ones. Sign-up for real universities opens soon.</DemoPreviewNote>}
 
       <div className="flex flex-col gap-2">
         <div className="relative w-full sm:max-w-md">

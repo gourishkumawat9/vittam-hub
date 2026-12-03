@@ -13,7 +13,7 @@ import { HeroFilm } from "./hero/HeroFilm";
 const REASSURANCES = [
   "Free for founders",
   "No company registration needed",
-  "Connect requests, not cold emails",
+  "Mentor introductions on request",
 ];
 
 const fadeUp = {
@@ -64,8 +64,8 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.16 }}
             className="max-w-lg text-lg text-text-secondary"
           >
-            Build your startup&apos;s profile before you&apos;ve registered a company. Learn from mentors, find
-            incubators that fit your stage, and reach investors through connect requests when you&apos;re ready.
+            Build your startup&apos;s profile before you&apos;ve registered a company. Get introduced to a mentor who fits,
+            share your progress with other founders, and be ready for investors as they join.
           </motion.p>
 
           <motion.div

@@ -1,15 +1,16 @@
 "use client";
 
-import { useIncubators } from "@vittamhub/api-client";
-import { IncubatorKind } from "@vittamhub/types";
+import { useCurrentUser, useIncubators } from "@vittamhub/api-client";
+import { IncubatorKind, isSignupOpen, UserRole } from "@vittamhub/types";
 import type { IncubatorSearchFilters } from "@vittamhub/types";
-import { Avatar, Badge, Card, EmptyState, Input } from "@vittamhub/ui";
+import { Avatar, Badge, Button, Card, EmptyState, Input } from "@vittamhub/ui";
 import { ArrowRight, Building2, CalendarRange, Search } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { CardGridSkeleton } from "@/components/dashboard/CardGridSkeleton";
+import { ComingSoonPanel, DemoPreviewNote } from "@/components/dashboard/ComingSoonPanel";
 import { PageHeader } from "@/components/dashboard/PageHeader";
 import { KIND_LABEL, industryLabel, programmeStatus, sortProgrammes } from "@/components/dashboard/incubator/programmes";
 import { cn } from "@/lib/utils";
@@ -24,7 +25,38 @@ const KIND_TABS: { label: string; value: IncubatorKind[] | undefined }[] = [
  * Incubators and accelerators, each card leading with what a founder looks
  * for first: whether a programme is taking applications, and until when.
  */
-export default function IncubatorsDirectoryPage() {
+export default function IncubatorsDirectoryPageGate() {
+  const { data: user } = useCurrentUser();
+  if (!user) return <CardGridSkeleton />;
+  const open = isSignupOpen(UserRole.INCUBATOR);
+  // Founders see what's coming until sign-up opens; the shared demo accounts (and other roles) keep the directory as a preview.
+  if (!open && !user.isDemo && user.role === UserRole.FOUNDER) return <ComingSoon />;
+  return <IncubatorsDirectoryPage preview={!open && !!user.isDemo} />;
+}
+
+function ComingSoon() {
+  return (
+    <div className="flex flex-col gap-12">
+      <PageHeader photo="planningWall" title="Incubators and accelerators" description="Incubator and accelerator sign-up opens soon. VittamHub is open to founders first." />
+      <ComingSoonPanel
+        title="Programmes join VittamHub next"
+        description={<p>When they do, you&apos;ll see which incubators and accelerators are taking applications, who can apply and until when, and apply through their own form.</p>}
+        howItWillWork={[
+          "Each programme lists its focus, eligibility, duration and application window.",
+          "You can filter by incubator or accelerator, and by what they focus on.",
+          "You apply on the programme's own form, so nothing changes in how they select startups.",
+        ]}
+        actions={
+          <Button variant="secondary" asChild>
+            <Link href="/founder/mentorship">Find a mentor meanwhile</Link>
+          </Button>
+        }
+      />
+    </div>
+  );
+}
+
+function IncubatorsDirectoryPage({ preview }: { preview: boolean }) {
   const [filters, setFilters] = useState<IncubatorSearchFilters>({ page: 1, pageSize: 20 });
   const [search, setSearch] = useState("");
   const { data, isLoading } = useIncubators(filters);
@@ -44,6 +76,8 @@ export default function IncubatorsDirectoryPage() {
         title="Incubators and accelerators"
         description="Programmes that take startups in. Each page shows when applications open, how long the programme runs and who can apply."
       />
+
+      {preview && <DemoPreviewNote>A preview on a demo account: these are demo programmes, not real ones. Sign-up for real incubators and accelerators opens soon.</DemoPreviewNote>}
 
       <Card className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-sm">

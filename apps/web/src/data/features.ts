@@ -15,13 +15,17 @@ export interface PlatformFeature {
   link: { label: string; href: string };
   /** The real screen shown beside it on the home page. */
   image: ProductShotImage;
+  /** Set while the feature waits on a role whose sign-up hasn't opened (SIGNUP_OPEN_ROLES): shown as a label beside the title. */
+  soon?: string;
 }
 
 /**
- * What the platform does today, in the four areas it is focused on first
- * (the owner's call, November 2026): startups, investors, mentors and the
- * founder community. Paused or not yet live work (Startup Passport, the
- * timeline, incubator and university tools) is left out until it ships.
+ * What the platform does, in the four areas it is focused on first (the
+ * owner's call, November 2026): startups, investors, mentors and the founder
+ * community. Paused or not yet live work (Startup Passport, the timeline,
+ * incubator and university tools) is left out until it ships. Investor
+ * connect is built but waits for investor sign-up, so it says so; mentorship
+ * runs by email introductions until mentors can sign up (December 2026).
  */
 export const PLATFORM_FEATURES: PlatformFeature[] = [
   {
@@ -40,8 +44,9 @@ export const PLATFORM_FEATURES: PlatformFeature[] = [
   {
     id: "investors",
     title: "Investor connect",
-    description: "Find investors by stage, industry and cheque size, then reach them with a connect request, not a cold email.",
+    description: "Investor sign-up opens after founders. Then you find investors by stage, industry and cheque size, and reach them with a connect request, not a cold email.",
     icon: Handshake,
+    soon: "Opening soon",
     points: [
       "Investors ranked by how well their stage, industry and ticket size fit you",
       "A connect request carries your summary, your raise and, if you like, your deck",
@@ -53,15 +58,15 @@ export const PLATFORM_FEATURES: PlatformFeature[] = [
   {
     id: "mentorship",
     title: "Mentorship",
-    description: "Request a session with mentors who have built and scaled in your space, and keep every conversation in one place.",
+    description: "Tell the VittamHub team what you need help with, and we introduce you to a mentor who has built in your space.",
     icon: GraduationCap,
     points: [
-      "Search mentors by expertise and send a request with your question",
-      "The mentor accepts, sets the time and shares a meeting link",
-      "After the session, both sides mark it done and leave a short review",
+      "Write to us from your dashboard: your stage and sector are filled in, you add the question",
+      "We find a mentor who fits and introduce you both by email",
+      "You agree on a time and meet. There's no limit on how often you ask",
     ],
-    link: { label: "Mentoring on VittamHub", href: "/for/mentors" },
-    image: PRODUCT_SHOTS.mentorSessions,
+    link: { label: "How it works for founders", href: "/for/founders" },
+    image: PRODUCT_SHOTS.founderMentorship,
   },
   {
     id: "community",

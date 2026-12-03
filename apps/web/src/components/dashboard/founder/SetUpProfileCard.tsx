@@ -1,7 +1,7 @@
 "use client";
 
-import { useOnboardingState, useProfileStrength } from "@vittamhub/api-client";
-import { personalDetailsInputSchema, SIGNUP_SHARE_PERCENT, startupInfoStepSchema } from "@vittamhub/types";
+import { useCurrentUser, useOnboardingState, useProfileStrength } from "@vittamhub/api-client";
+import { isSignupOpen, personalDetailsInputSchema, SIGNUP_SHARE_PERCENT, startupInfoStepSchema, UserRole } from "@vittamhub/types";
 import { Button, Card, Skeleton } from "@vittamhub/ui";
 import { CheckCircle2, Circle, Rocket } from "@vittamhub/ui/icons";
 import Link from "next/link";
@@ -16,6 +16,13 @@ const UNLOCKS = [
   "Get investor matches, a Trust Score and profile analytics",
 ];
 
+/** The same, while investor sign-up hasn't opened (SIGNUP_OPEN_ROLES): nothing here promises an investor who isn't on the platform yet. */
+const UNLOCKS_BEFORE_INVESTORS = [
+  "A public startup page you can share with anyone",
+  "Your Trust Score and profile analytics",
+  "A profile that's ready the day investors join",
+];
+
 /**
  * Shown on the founder dashboard until the startup profile is published.
  *
@@ -28,6 +35,8 @@ const UNLOCKS = [
  */
 export function SetUpProfileCard() {
   const { data: onboarding, isLoading } = useOnboardingState();
+  const { data: user } = useCurrentUser();
+  const unlocks = isSignupOpen(UserRole.INVESTOR) || user?.isDemo ? UNLOCKS : UNLOCKS_BEFORE_INVESTORS;
   const { data: strength } = useProfileStrength();
   const draft = onboarding?.draft ?? {};
 
@@ -106,7 +115,7 @@ export function SetUpProfileCard() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">Publishing unlocks</p>
           <ul className="mt-2 flex flex-col gap-1.5">
-            {UNLOCKS.map((line) => (
+            {unlocks.map((line) => (
               <li key={line} className="flex items-start gap-2 text-xs text-text-primary">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" aria-hidden="true" />
                 {line}

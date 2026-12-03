@@ -13,7 +13,7 @@ import { externalHref } from "@/lib/safe-url";
 import { INSTITUTION_TYPE_LABEL } from "@/lib/signup-options";
 
 const NEXT_STEPS = [
-  { href: "/mentors", label: "Find a mentor", hint: "Request a session with your question" },
+  { href: "/mentors", label: "Find a mentor", hint: "Tell us what you need help with" },
   { href: "/incubators", label: "Browse incubators", hint: "Programmes with open calls and dates" },
   { href: "/community", label: "Join the community", hint: "Updates, events and polls from founders" },
 ];

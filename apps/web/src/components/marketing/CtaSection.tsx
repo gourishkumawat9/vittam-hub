@@ -48,7 +48,7 @@ export function CtaSection() {
         </motion.div>
         <h2 className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">Ready to build tomorrow&apos;s unicorn?</h2>
         <p className="mx-auto mt-4 max-w-xl text-white">
-          Join VittamHub and build the verified digital identity your startup, or your next investment, deserves.
+          Join VittamHub and build the verified digital identity your startup deserves. Investors, mentors, incubators and universities join next.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
@@ -62,7 +62,7 @@ export function CtaSection() {
             href="/register?role=investor"
             className="inline-flex items-center justify-center rounded-button border border-white/50 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
           >
-            Register as investor
+            Investors: get early access
           </Link>
         </div>
       </motion.div>

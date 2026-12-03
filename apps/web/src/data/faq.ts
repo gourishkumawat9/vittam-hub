@@ -12,7 +12,12 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: "Is VittamHub free for founders?",
     answer:
-      "Yes. Creating your startup profile, being listed in discovery, finding mentors and joining the community cost nothing. The free plan includes a set number of investor connect requests each month, and your dashboard shows how many you have left. Paid plans aren't live yet.",
+      "Yes. Creating your startup profile, being listed in discovery, mentor introductions and the community cost nothing. Once investors join, the free plan includes a set number of investor connect requests each month, and your dashboard shows how many you have left. Paid plans aren't live yet.",
+  },
+  {
+    question: "Who can join right now?",
+    answer:
+      "Founders, at any stage, including ideas that aren't registered as a company yet. Investors, mentors, incubators, accelerators and universities join next: pick yours on the sign-up page to email us for early access.",
   },
   {
     question: "Can I message an investor directly?",
@@ -30,9 +35,9 @@ export const HOME_FAQ: FaqItem[] = [
       "Verification documents are kept in private storage, never on your public profile. A pitch deck you attach to a connect request opens only for you and that investor, through a link that expires.",
   },
   {
-    question: "How do mentor sessions work?",
+    question: "How do I find a mentor?",
     answer:
-      "You send a mentor a request with what you want to talk about and when you're free. If they accept, they set the time and share a meeting link. After the session either of you marks it done, and both of you can leave a short review.",
+      "For now, by email, and it's free to ask. Open Mentorship in your dashboard: it writes most of the email for you, with your stage and sector filled in. The VittamHub team reads every request and introduces you to a mentor who fits your needs.",
   },
   {
     question: "Do I need a finished profile to start?",

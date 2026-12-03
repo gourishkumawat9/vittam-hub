@@ -18,8 +18,8 @@ const AUDIENCES = [
     description: "One verified profile that showcases your journey. No more cold emails and scattered decks.",
     points: [
       "Verified startup profile with your full story",
-      "Get discovered by investors matched to your stage and industry",
-      "Track interest and manage connection requests in one inbox",
+      "Mentor introductions from the VittamHub team, on request",
+      "Ready for investors: discovery and connect requests open as they join",
     ],
     cta: { label: "Create your founder profile", href: "/register?role=founder" },
     more: "/for/founders",
@@ -28,7 +28,7 @@ const AUDIENCES = [
   },
   {
     id: "investors-audience",
-    eyebrow: "For investors",
+    eyebrow: "For investors · Opening soon",
     title: "Discover deal flow through transparency",
     description: "Browse verified startups filtered by stage, industry, and traction, not cold inbound.",
     points: [
@@ -36,7 +36,8 @@ const AUDIENCES = [
       "Verified founders and startup data you can trust",
       "Every introduction arrives as a connect request with context",
     ],
-    cta: { label: "Create your investor profile", href: "/register?role=investor" },
+    // Investor sign-up opens after founders; this page explains it and offers an early-access email.
+    cta: { label: "Get early access", href: "/register?role=investor" },
     more: "/for/investors",
     image: PRODUCT_SHOTS.investors,
     photo: "reviewNotes" as PhotoName,
