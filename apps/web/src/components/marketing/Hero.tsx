@@ -9,8 +9,12 @@ import { useParallax } from "@/hooks/useParallax";
 import { GradientOrbs } from "./hero/GradientOrbs";
 import { HeroFilm } from "./hero/HeroFilm";
 
-/** True today, and the three things a founder weighs before signing up. */
-const REASSURANCES = ["Free for founders", "Connect requests, not cold emails", "Set up in about five minutes"];
+/** True today, and the things a founder weighs before signing up. */
+const REASSURANCES = [
+  "Free for founders",
+  "No company registration needed",
+  "Connect requests, not cold emails",
+];
 
 const fadeUp = {
   initial: { opacity: 0, y: 16 },
@@ -40,7 +44,7 @@ export function Hero() {
             className="flex flex-col items-center gap-2 lg:items-start"
           >
             <p className="rounded-full border border-border bg-surface px-4 py-1 text-sm font-semibold text-brand-700 shadow-xs dark:text-brand-300">
-              Nurturing future startups
+              Just an idea? Not registered yet? Start here.
             </p>
             <p className="text-sm font-medium text-text-secondary">Visibility for tomorrow&apos;s unicorns</p>
           </motion.div>
@@ -51,7 +55,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.08 }}
             className="max-w-xl font-display text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
           >
-            The digital identity for every startup.
+            From first idea to first investor.
           </motion.h1>
 
           <motion.p
@@ -60,8 +64,8 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.16 }}
             className="max-w-lg text-lg text-text-secondary"
           >
-            Build trust, showcase your journey, and connect with investors, mentors and other founders on one verified
-            platform.
+            Build your startup&apos;s profile before you&apos;ve registered a company. Learn from mentors, find
+            incubators that fit your stage, and reach investors through connect requests when you&apos;re ready.
           </motion.p>
 
           <motion.div
