@@ -88,9 +88,9 @@ interface Palette {
   glowMode: GlobalCompositeOperation;
 }
 
-// Brand blues from @vittamhub/tokens, centred on the logo's own #7CB2E3.
+// Brand blues from @vittamhub/tokens (200, 400, 500, 700), centred on the logo's own #5F89C8.
 const LIGHT: Palette = {
-  pillar: ["#C6DDF4", "#8EBCE8", "#76A8DD", "#5A86C2"],
+  pillar: ["#CEE0F3", "#7EA7D8", "#6C97CE", "#4D71A8"],
   pillarLine: "rgb(77 113 168 / 0.5)",
   shine: "rgb(255 255 255 / 0.8)",
   shadow: "15 23 42",

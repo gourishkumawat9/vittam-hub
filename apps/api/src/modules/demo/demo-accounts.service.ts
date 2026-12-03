@@ -21,7 +21,8 @@ type DemoAccount = {
 const now = () => new Date();
 
 /**
- * The demo startups' made-up logos, covers and product pictures, served by the
+ * The demo accounts' made-up logos (startups, investor fund, incubator,
+ * university) and the startups' covers and product pictures, served by the
  * website from public/images/demo. They show what a startup profile looks
  * like once a founder adds pictures; each product picture says it is a demo
  * startup made up for VittamHub (CLAUDE.md §2).
@@ -219,6 +220,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     profile: (tx, ownerId) => {
       const data = {
         firmName: "Demo Angel Fund",
+        logoUrl: demoImage("demo-angel-fund-logo.svg"),
         investorType: "ANGEL" as const,
         bio: "Demo investor profile for trying VittamHub. Backs early student and consumer startups.",
         checkSizeMinAmount: new Prisma.Decimal(500000),
@@ -266,6 +268,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     profile: async (tx, ownerId) => {
       const data = {
         organizationName: "Demo Incubator",
+        logoUrl: demoImage("demo-incubator-logo.svg"),
         description:
           "Demo incubator profile for trying VittamHub. Takes student and first-time founders in edtech and fintech from idea to a working MVP.",
         industries: ["EDTECH", "FINTECH"],
@@ -312,6 +315,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     profile: async (tx, ownerId) => {
       const data = {
         institutionName: "Demo University",
+        logoUrl: demoImage("demo-university-logo.svg"),
         affiliationType: "STATE_PRIVATE_UNIVERSITY",
         city: "Jaipur",
         state: "Rajasthan",
