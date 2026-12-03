@@ -1,28 +1,12 @@
 import Image from "next/image";
 
-import { PHOTOS, UNSPLASH_LICENSE_URL, type PhotoName } from "@/data/photos";
+import { PHOTOS, type PhotoName } from "@/data/photos";
 import { cn } from "@/lib/utils";
-
-/** "Photo: Unsplash", linked to the licence. Sits on the photo's corner. */
-export function PhotoCredit({ className, label = "Photo: Unsplash" }: { className?: string; label?: string }) {
-  return (
-    <a
-      href={UNSPLASH_LICENSE_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        "rounded-sm bg-black/40 px-2 py-0.5 text-xs font-medium text-white/90 backdrop-blur-sm transition-colors hover:bg-black/60",
-        className,
-      )}
-    >
-      {label}
-    </a>
-  );
-}
 
 /**
  * A site photograph (data/photos.ts) filling its box, cropped with
- * object-cover around the photo's focus point, with its credit in the corner.
+ * object-cover around the photo's focus point. Photos are credited on the
+ * About page, not on the photo (owner's request, December 2026).
  * The box decides the size: give it a height or an aspect ratio.
  */
 export function Photo({
@@ -31,7 +15,6 @@ export function Photo({
   imageClassName,
   priority = false,
   sizes = "(min-width: 1024px) 50vw, 100vw",
-  credit = true,
   decorative = false,
 }: {
   name: PhotoName;
@@ -39,7 +22,6 @@ export function Photo({
   imageClassName?: string;
   priority?: boolean;
   sizes?: string;
-  credit?: boolean;
   /** Purely atmospheric: hidden from screen readers. */
   decorative?: boolean;
 }) {
@@ -56,7 +38,6 @@ export function Photo({
         className={cn("object-cover", imageClassName)}
         style={photo.focus ? { objectPosition: photo.focus } : undefined}
       />
-      {credit && <PhotoCredit className="absolute bottom-2 right-2" />}
     </div>
   );
 }

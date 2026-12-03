@@ -3,8 +3,8 @@
  *
  * Every one is from Unsplash, under the Unsplash License
  * (https://unsplash.com/license): free for commercial use, no permission
- * needed, credit appreciated but not required. We credit each photo anyway,
- * on the photo itself (`PhotoCredit`) and on the About page.
+ * needed, credit appreciated but not required. We credit them on the About
+ * page only; the owner asked for no credit badge on the photos (Dec 2026).
  *
  * Every photo shows what its page is for (an idea, a mentor's conversation,
  * a programme, a campus, a deal), never a landmark or a generic skyline.
