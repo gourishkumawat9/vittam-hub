@@ -8,7 +8,7 @@ VittamHub has one official logo (mark + "VITTAMHUB" wordmark + "Visibility for T
 
 - Use it exactly as provided everywhere a brand mark appears: landing page, nav bar, footer, auth pages, registration, dashboards, loading screens, favicon, mobile app icon, email templates, reports, PDF exports.
 - Never redesign, recreate, restyle, recolor, re-typeset, crop, stretch, or distort it. Never substitute placeholder text for it.
-- **Current state**: `apps/web/src/components/Logo.tsx` (`LogoMark` + `Logo`) is a hand-built placeholder SVG created before the official asset was available — it is not the official logo and must be swapped out once the real asset file is placed in the repo (e.g. `apps/web/public/logo.svg` + favicon/app-icon variants), updating every call site listed above.
+- **Current state (December 2026)**: the official files are `apps/web/public/brand/vittamhub-logo.svg` (mark + wordmark), `vittamhub-icon.svg` / `vittamhub-icon-white.svg` (the H alone), with PNG copies, `src/app/icon.png` (favicon) and `src/app/apple-icon.png` (app icon). They are clean vector redraws of the original PNGs (kept in `brand/sources/`), in brand blue `#5F89C8`, approved by the owner. `Logo` / `LogoMark` in `apps/web/src/components/Logo.tsx` render them; use those components, not new copies.
 
 ## 2. No fabricated platform content
 
