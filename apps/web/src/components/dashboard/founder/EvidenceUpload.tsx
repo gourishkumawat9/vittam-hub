@@ -79,7 +79,7 @@ export function EvidenceUpload({ value, onChange }: EvidenceUploadProps) {
               ) : (
                 <FileText className="h-3.5 w-3.5 shrink-0 text-text-secondary" />
               )}
-              <a href={externalHref(url)} target="_blank" rel="noreferrer" className="flex-1 truncate text-brand-primary hover:underline">
+              <a href={externalHref(url)} target="_blank" rel="noreferrer" className="flex-1 truncate text-action-ink hover:underline">
                 {url}
               </a>
               <button type="button" onClick={() => removeUrl(url)} aria-label="Remove evidence">

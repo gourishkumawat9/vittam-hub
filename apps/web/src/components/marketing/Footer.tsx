@@ -45,7 +45,7 @@ export function Footer() {
         {FOOTER_COLUMNS.map((column) => (
           <div key={column.title}>
             <h2 className="text-sm font-semibold text-text-primary">{column.title}</h2>
-            <ul className="mt-4 flex flex-col gap-3">
+            <ul className="mt-4 flex flex-col gap-4">
               {column.links.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="text-sm text-text-secondary transition-colors hover:text-text-primary">
@@ -59,8 +59,11 @@ export function Footer() {
       </div>
 
       <div className="border-t border-border">
-        <div className="mx-auto max-w-content px-6 py-6 text-sm text-text-secondary">
-          © {new Date().getFullYear()} VittamHub. All rights reserved.
+        <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-4 px-6 py-6 text-sm text-text-secondary">
+          <span>© {new Date().getFullYear()} VittamHub. All rights reserved.</span>
+          <Link href="/about#photo-credits" className="hover:text-action-ink hover:underline">
+            Photo credits
+          </Link>
         </div>
       </div>
     </footer>

@@ -21,15 +21,15 @@ export default function ForgotPasswordPage() {
   if (mutation.isSuccess) {
     return (
       <AuthShell>
-        <div className="flex flex-col items-center gap-3 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-success-50">
-            <CheckCircle2 className="h-6 w-6 text-success-600" />
+        <div className="flex flex-col items-center gap-4 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50">
+            <CheckCircle2 className="h-6 w-6 text-brand-700 dark:text-brand-300" />
           </span>
-          <h1 className="font-heading text-xl font-semibold text-text-primary">Check your email</h1>
+          <h1 className="heading-4">Check your email</h1>
           <p className="text-sm text-text-secondary">
             If an account exists for that address, we&apos;ve sent a link to reset your password.
           </p>
-          <Link href="/login" className="mt-2 text-sm font-medium text-brand-primary hover:underline">
+          <Link href="/login" className="mt-2 text-sm font-medium text-action-ink hover:underline">
             Back to login
           </Link>
         </div>
@@ -41,7 +41,7 @@ export default function ForgotPasswordPage() {
     <AuthShell>
       <div className="flex flex-col gap-6">
         <div>
-          <h1 className="font-heading text-xl font-semibold text-text-primary">Reset your password</h1>
+          <h1 className="heading-4">Reset your password</h1>
           <p className="mt-1.5 text-sm text-text-secondary">
             Enter your email and we&apos;ll send you a link to reset your password.
           </p>

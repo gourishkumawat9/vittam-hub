@@ -146,7 +146,7 @@ export function MoreDetails({
         </span>
         <ChevronDown className="h-4 w-4 shrink-0 text-text-secondary transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
       </summary>
-      <div className="flex flex-col gap-4 border-t border-border px-4 py-5">{children}</div>
+      <div className="flex flex-col gap-4 border-t border-border px-4 py-6">{children}</div>
     </details>
   );
 }

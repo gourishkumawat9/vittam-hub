@@ -4,7 +4,7 @@ import { Skeleton } from "@vittamhub/ui";
 export function SectionSkeleton({ className = "py-24" }: { className?: string }) {
   return (
     <div className={`mx-auto max-w-content px-6 ${className}`}>
-      <div className="mx-auto flex max-w-2xl flex-col items-center gap-3">
+      <div className="mx-auto flex max-w-2xl flex-col items-center gap-4">
         <Skeleton className="h-3 w-24" />
         <Skeleton className="h-8 w-80 max-w-full" />
         <Skeleton className="h-4 w-96 max-w-full" />

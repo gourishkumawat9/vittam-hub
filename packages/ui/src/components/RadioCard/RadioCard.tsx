@@ -46,7 +46,7 @@ export function RadioCardGroup({ options, value, onChange, multiple = false, col
             name={name}
             onClick={() => onChange(option.value)}
             className={cn(
-              "flex flex-col items-start gap-3 rounded-card border-2 bg-surface p-5 text-left shadow-sm transition-all hover:shadow-md",
+              "flex flex-col items-start gap-4 rounded-card border-2 bg-surface p-6 text-left shadow-sm transition-all hover:shadow-md",
               isSelected ? "border-brand-primary ring-2 ring-brand-primary/20" : "border-border",
             )}
           >
@@ -67,10 +67,10 @@ export function RadioCardGroup({ options, value, onChange, multiple = false, col
             </div>
 
             {option.benefits && option.benefits.length > 0 && (
-              <ul className="flex flex-col gap-1.5 border-t border-border pt-3">
+              <ul className="flex flex-col gap-1.5 border-t border-border pt-4">
                 {option.benefits.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-2 text-xs text-text-secondary">
-                    <Check className="mt-0.5 h-3 w-3 shrink-0 text-success-600" aria-hidden="true" />
+                    <Check className="mt-0.5 h-3 w-3 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                     {benefit}
                   </li>
                 ))}

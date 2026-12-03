@@ -98,7 +98,7 @@ export function GlobalSearch() {
       {open && debouncedQuery.trim().length > 0 && (
         <div className="absolute left-0 top-11 z-dropdown w-full min-w-[22rem] rounded-card border border-border bg-surface shadow-lg">
           {isFetching ? (
-            <p className="px-4 py-3 text-xs text-text-secondary">Searching…</p>
+            <p className="px-4 py-4 text-xs text-text-secondary">Searching…</p>
           ) : hasResults ? (
             <div className="flex max-h-96 flex-col gap-1 overflow-y-auto py-2">
               {data!.startups.length > 0 && (
@@ -155,7 +155,7 @@ export function GlobalSearch() {
               </button>
             </div>
           ) : (
-            <p className="px-4 py-3 text-xs text-text-secondary">No results for &ldquo;{debouncedQuery}&rdquo;.</p>
+            <p className="px-4 py-4 text-xs text-text-secondary">No results for &ldquo;{debouncedQuery}&rdquo;.</p>
           )}
         </div>
       )}

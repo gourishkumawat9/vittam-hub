@@ -25,7 +25,7 @@ export default function MessagesPage() {
             <Link
               key={connection.id}
               href={`/connections/${connection.id}`}
-              className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-background-secondary"
+              className="flex items-center gap-4 px-4 py-4 transition-colors hover:bg-background-secondary"
             >
               <Avatar name={connection.requester.fullName} src={connection.requester.avatarUrl} size="md" />
               <div className="min-w-0 flex-1">

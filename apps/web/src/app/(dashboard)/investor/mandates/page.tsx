@@ -112,7 +112,7 @@ function CreateMandateDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         </>
       }
     >
-      <form onSubmit={onSubmit} className="flex flex-col gap-5">
+      <form onSubmit={onSubmit} className="flex flex-col gap-6">
         <Input label="Name" placeholder="e.g. Seed fintech, India" error={errors.name?.message} {...register("name")} />
 
         <ChipGroup label="Industries" options={INDUSTRY_OPTIONS} selected={industries} labelOf={(v) => INDUSTRY_LABEL[v] ?? v} onToggle={(v) => toggle(industries, v, "industries")} />
@@ -164,7 +164,7 @@ function criteriaOf(mandate: InvestmentMandate) {
 }
 
 function scoreTone(score: number) {
-  if (score >= 75) return "bg-success-500";
+  if (score >= 75) return "bg-brand-500";
   if (score >= 50) return "bg-brand-primary";
   return "bg-brand-200";
 }
@@ -178,8 +178,8 @@ function MandateCard({ mandate }: { mandate: InvestmentMandate }) {
   const shown = showAll ? (matches ?? []) : (matches ?? []).slice(0, 3);
 
   return (
-    <Card className={cn("flex flex-col gap-5", !mandate.isActive && "opacity-80")}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <Card className={cn("flex flex-col gap-6", !mandate.isActive && "opacity-80")}>
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="title-2">{mandate.name}</h2>
@@ -218,11 +218,11 @@ function MandateCard({ mandate }: { mandate: InvestmentMandate }) {
         ) : shown.length > 0 ? (
           <ul className="flex flex-col divide-y divide-border rounded-button border border-border">
             {shown.map((match) => (
-              <li key={match.startupId} className="flex flex-col gap-2 px-3 py-3 sm:flex-row sm:items-center sm:gap-4">
-                <div className="flex min-w-0 flex-1 items-center gap-3">
+              <li key={match.startupId} className="flex flex-col gap-2 px-3 py-4 sm:flex-row sm:items-center sm:gap-4">
+                <div className="flex min-w-0 flex-1 items-center gap-4">
                   <Avatar name={match.startup.name} src={match.startup.logoUrl} size="sm" className="rounded-button" />
                   <div className="min-w-0">
-                    <Link href={`/startups/${match.startup.slug}`} className="body-5 block truncate text-text-primary hover:text-brand-primary">
+                    <Link href={`/startups/${match.startup.slug}`} className="body-5 block truncate text-text-primary hover:text-action-hover">
                       {match.startup.name}
                     </Link>
                     <p className="caption-5 truncate">
@@ -235,7 +235,7 @@ function MandateCard({ mandate }: { mandate: InvestmentMandate }) {
                     .filter((reason) => reason.matched)
                     .slice(0, 3)
                     .map((reason) => (
-                      <span key={reason.key} className="inline-flex items-center gap-1 rounded-full bg-success-50 px-2 py-0.5 text-[11px] text-success-700">
+                      <span key={reason.key} className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] text-brand-800">
                         <Check className="h-3 w-3" aria-hidden="true" /> {reason.label}
                       </span>
                     ))}
@@ -250,13 +250,13 @@ function MandateCard({ mandate }: { mandate: InvestmentMandate }) {
             ))}
           </ul>
         ) : (
-          <p className="caption-5 rounded-button bg-background-secondary px-3 py-3">No listed startup fits this mandate yet. As founders publish profiles, fits show up here.</p>
+          <p className="caption-5 rounded-button bg-background-secondary px-3 py-4">No listed startup fits this mandate yet. As founders publish profiles, fits show up here.</p>
         )}
         {(matches?.length ?? 0) > 3 && (
           <button
             type="button"
             onClick={() => setShowAll((v) => !v)}
-            className="flex items-center gap-1 self-start text-sm font-medium text-brand-primary hover:underline"
+            className="flex items-center gap-1 self-start text-sm font-medium text-action-ink hover:underline"
             aria-expanded={showAll}
           >
             {showAll ? "Show the top three" : `Show all ${matches!.length}`}

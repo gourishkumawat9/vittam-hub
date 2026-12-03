@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-import { brand, neutral, slate, success, warning, danger, info, trustTier } from "./colors";
+import { action, brand, neutral, slate, success, warning, danger, info, trustTier } from "./colors";
 import { shadow } from "./shadows";
 import { spacing, radius, breakpoints } from "./spacing";
 import { fontFamily, fontSize, letterSpacing } from "./typography";
@@ -37,6 +37,15 @@ const preset: Partial<Config> = {
         "text-secondary": "rgb(var(--color-text-secondary) / <alpha-value>)",
         "brand-primary": "rgb(var(--color-brand-primary) / <alpha-value>)",
         "brand-secondary": "rgb(var(--color-brand-secondary) / <alpha-value>)",
+        // Only for things a person can click (see `action` in colors.ts):
+        // `bg-action` solid buttons, `text-action-ink` links, `bg-action-soft` hover tints.
+        action: {
+          ...action,
+          DEFAULT: "rgb(var(--color-action) / <alpha-value>)",
+          hover: "rgb(var(--color-action-hover) / <alpha-value>)",
+          ink: "rgb(var(--color-action-ink) / <alpha-value>)",
+          soft: "rgb(var(--color-action-soft) / <alpha-value>)",
+        },
       },
       // Tailwind's Config type wants mutable string[]; fontFamily's `as const`
       // tuples are readonly, so spread each into a fresh mutable array.

@@ -32,7 +32,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-invalid={!!error}
           aria-describedby={error ? `${textareaId}-error` : hint ? `${textareaId}-hint` : undefined}
           className={cn(
-            "w-full resize-y rounded-input border border-border bg-surface px-4 py-3 text-sm text-text-primary placeholder:text-text-secondary transition-colors",
+            "w-full resize-y rounded-input border border-border bg-surface px-4 py-4 text-sm text-text-primary placeholder:text-text-secondary transition-colors",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:border-brand-primary",
             "disabled:cursor-not-allowed disabled:opacity-50",
             error && "border-danger-600 focus-visible:ring-danger-600",

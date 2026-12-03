@@ -35,7 +35,7 @@ export function VerificationSection({ user }: { user: User }) {
 
   if (isLoading) {
     return (
-      <Card className="flex flex-col gap-3">
+      <Card className="flex flex-col gap-4">
         <Skeleton className="h-5 w-40" />
         <Skeleton className="h-16 w-full" />
       </Card>
@@ -79,10 +79,10 @@ export function VerificationSection({ user }: { user: User }) {
 
       <ul className="flex flex-col divide-y divide-border border-y border-border">
         {progress.requirements.map((requirement) => (
-          <li key={requirement.key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 text-sm">
+          <li key={requirement.key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 text-sm">
             <span className="flex min-w-0 items-start gap-2">
               {requirement.met ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden />
               ) : (
                 <Circle className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary" aria-hidden />
               )}
@@ -114,7 +114,7 @@ export function VerificationSection({ user }: { user: User }) {
               </label>
             )}
             {!requirement.met && !requirement.documentType && editProfile && (
-              <Link href={editProfile.href} className="font-medium text-brand-700 underline-offset-2 hover:underline">
+              <Link href={editProfile.href} className="font-medium text-action-ink underline-offset-2 hover:underline">
                 {editProfile.label}
               </Link>
             )}

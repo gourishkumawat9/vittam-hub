@@ -44,7 +44,7 @@ function ResultRow({
     <>
       <Avatar name={name} src={image} size="md" className={square ? "rounded-button" : undefined} />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="body-5 truncate text-text-primary group-hover:text-brand-primary">{name}</span>
+        <span className="body-5 truncate text-text-primary group-hover:text-action-ink">{name}</span>
         {subtitle && <span className="caption-5 line-clamp-1">{subtitle}</span>}
       </span>
       {badges && <span className="hidden shrink-0 flex-wrap items-center gap-1.5 sm:flex">{badges}</span>}
@@ -54,11 +54,11 @@ function ResultRow({
   return (
     <li>
       {href ? (
-        <Link href={href} className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-background-secondary sm:px-5">
+        <Link href={href} className="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-background-secondary sm:px-6">
           {body}
         </Link>
       ) : (
-        <div className="flex items-center gap-3 px-4 py-3 sm:px-5">{body}</div>
+        <div className="flex items-center gap-4 px-4 py-4 sm:px-6">{body}</div>
       )}
     </li>
   );
@@ -66,8 +66,8 @@ function ResultRow({
 
 function ResultSection({ id, title, icon: Icon, seeAll, children }: { id: string; title: string; icon: typeof Search; seeAll?: { href: string; label: string }; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={`${id}-heading`} className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-3">
+    <section aria-labelledby={`${id}-heading`} className="flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-4">
         <h2 id={`${id}-heading`} className="title-3 flex items-center gap-2">
           <Icon className="h-4 w-4 text-text-secondary" aria-hidden="true" /> {title}
         </h2>

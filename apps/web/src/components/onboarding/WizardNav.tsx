@@ -34,7 +34,7 @@ export function WizardNav({
         type="button"
         onClick={onNext}
         disabled={isSubmitting}
-        className="inline-flex items-center gap-1.5 rounded-button bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-200 ease-base hover:bg-brand-800 disabled:pointer-events-none disabled:opacity-60"
+        className="inline-flex items-center gap-1.5 rounded-button bg-action px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-200 ease-base hover:bg-action-hover disabled:pointer-events-none disabled:opacity-60"
       >
         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
         {nextLabel}

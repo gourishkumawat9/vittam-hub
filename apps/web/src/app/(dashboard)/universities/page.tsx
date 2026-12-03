@@ -32,6 +32,7 @@ export default function UniversitiesDirectoryPage() {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
+        photo="campus"
         title="Universities"
         description="Campus startup cells and E-cells: the programmes they run for student founders, and the departments behind them."
       />
@@ -66,7 +67,7 @@ export default function UniversitiesDirectoryPage() {
               className="group rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <Card interactive className="flex h-full flex-col gap-4">
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-4">
                   <Avatar name={university.institutionName} src={university.logoUrl} size="md" className="rounded-button" />
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -93,7 +94,7 @@ export default function UniversitiesDirectoryPage() {
                 )}
 
                 {university.programsOffered.length > 0 && (
-                  <ul className="flex flex-col gap-1.5 rounded-button bg-background-secondary p-3">
+                  <ul className="flex flex-col gap-1.5 rounded-button bg-background-secondary p-4">
                     {university.programsOffered.slice(0, 2).map((programme) => (
                       <li key={programme} className="flex items-center gap-2 body-6 text-text-primary">
                         <Lightbulb className="h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
@@ -101,7 +102,7 @@ export default function UniversitiesDirectoryPage() {
                       </li>
                     ))}
                     {university.programsOffered.length > 2 && (
-                      <li className="caption-5 pl-5">+{university.programsOffered.length - 2} more</li>
+                      <li className="caption-5 pl-6">+{university.programsOffered.length - 2} more</li>
                     )}
                   </ul>
                 )}

@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 
 import { StatusScreen } from "@/components/StatusScreen";
 import { WakingProgress } from "@/components/WakingProgress";
-import { CinematicLoader } from "@/components/loader/CinematicLoader";
 import { cn } from "@/lib/utils";
 
 /** Pages that render fully without the API, so a slow API is no reason to cover them. */
@@ -53,7 +52,6 @@ export function ApiStatusOverlay() {
         <StatusScreen
           title="Waking up VittamHub"
           description="Our servers rest when things are quiet. We're starting them up for you now."
-          illustration={<CinematicLoader framing="landscape" />}
         >
           <WakingProgress />
         </StatusScreen>

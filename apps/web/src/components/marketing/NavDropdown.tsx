@@ -54,7 +54,7 @@ export function NavDropdown({ label, items }: { label: string; items: NavDropdow
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.16 }}
-            className="absolute left-1/2 top-full z-dropdown w-64 -translate-x-1/2 pt-3"
+            className="absolute left-1/2 top-full z-dropdown w-64 -translate-x-1/2 pt-4"
           >
             <div className="flex flex-col gap-1 rounded-card border border-border bg-surface p-2 shadow-lg">
               {items.map((item) => (

@@ -66,23 +66,23 @@ function StageDetail({ stage, index, onStep }: { stage: JourneyStage; index: num
             <span className="font-numeric text-xs font-semibold uppercase tracking-wider text-brand-primary">
               Stage {index + 1} of {total}
             </span>
-            <h3 className="font-heading text-3xl font-bold tracking-tight text-text-primary">{stage.label}</h3>
+            <h3 className="font-display text-3xl font-medium tracking-tight text-text-primary">{stage.label}</h3>
             <p className="text-text-secondary">{stage.description}</p>
           </div>
 
-          <div className="rounded-button bg-background-secondary p-5">
+          <div className="rounded-button bg-background-secondary p-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">How VittamHub helps</p>
             <p className="mt-2 text-base text-text-primary">{stage.howVittamHelps}</p>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">What you&apos;ll use most</p>
             <UsesChips stage={stage} />
           </div>
         </motion.div>
       </AnimatePresence>
 
-      <div className="mt-8 flex items-center justify-between border-t border-border pt-5">
+      <div className="mt-8 flex items-center justify-between border-t border-border pt-6">
         <button
           type="button"
           onClick={() => onStep(index - 1)}
@@ -96,7 +96,7 @@ function StageDetail({ stage, index, onStep }: { stage: JourneyStage; index: num
           type="button"
           onClick={() => onStep(index + 1)}
           disabled={index === total - 1}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary transition-colors hover:text-brand-700 disabled:pointer-events-none disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-action-ink transition-colors hover:text-action-hover disabled:pointer-events-none disabled:opacity-40"
         >
           {index < total - 1 ? JOURNEY_STAGES[index + 1]!.label : "Next"}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -141,7 +141,7 @@ export function StartupJourney() {
                       aria-expanded={isActive}
                       aria-current={isActive ? "step" : undefined}
                       className={cn(
-                        "group flex w-full items-center justify-between gap-3 rounded-button py-3 pr-3 text-left transition-colors lg:px-3",
+                        "group flex w-full items-center justify-between gap-4 rounded-button py-4 pr-3 text-left transition-colors lg:px-3",
                         isActive ? "lg:bg-surface lg:shadow-sm" : "hover:lg:bg-surface/60",
                       )}
                     >
@@ -185,7 +185,7 @@ export function StartupJourney() {
                           transition={{ duration: 0.25, ease: "easeInOut" }}
                           className="overflow-hidden lg:hidden"
                         >
-                          <div className="mb-4 flex flex-col gap-3 rounded-card border border-border bg-surface p-4 shadow-sm">
+                          <div className="mb-4 flex flex-col gap-4 rounded-card border border-border bg-surface p-4 shadow-sm">
                             <p className="text-sm text-text-secondary">{stage.description}</p>
                             <p className="text-sm text-text-primary">
                               <span className="font-semibold text-brand-primary">How VittamHub helps: </span>

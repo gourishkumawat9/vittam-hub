@@ -60,19 +60,19 @@ export default function IncubatorDetailPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-4">
           <Avatar name={incubator.organizationName} src={incubator.logoUrl} size="lg" className="rounded-card" />
           <div className="flex min-w-0 flex-col gap-1">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <h1 className="heading-5">{incubator.organizationName}</h1>
               <VerifiedBadge status={incubator.verificationStatus} />
             </div>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 caption-2">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 caption-2">
               <span>{KIND_LABEL[incubator.kind] ?? "Incubator"}</span>
               {openCalls > 0 && <Badge variant="success">Applications open</Badge>}
               {website && (
-                <a href={website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-primary hover:underline">
+                <a href={website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-action-ink hover:underline">
                   <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                   {new URL(website).hostname.replace(/^www\./, "")}
                 </a>
@@ -150,7 +150,7 @@ export default function IncubatorDetailPage() {
           <Card className="flex flex-col gap-4">
             <h2 className="title-2">How to apply</h2>
             {featured && featuredStatus ? (
-              <div className="flex flex-col gap-1 rounded-button bg-background-secondary p-3">
+              <div className="flex flex-col gap-1 rounded-button bg-background-secondary p-4">
                 <p className="caption-4">{featuredStatus.state === "open" ? "Open now" : "Next programme"}</p>
                 <p className="body-5 text-text-primary">{featured.name}</p>
                 <p className="caption-5">{featuredStatus.hint ?? featuredStatus.label}</p>
@@ -169,7 +169,7 @@ export default function IncubatorDetailPage() {
               <ol className="flex flex-col gap-2">
                 {HOW_TO_APPLY.map((step) => (
                   <li key={step} className="flex items-start gap-2 caption-5">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success-600" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                     {step}
                   </li>
                 ))}

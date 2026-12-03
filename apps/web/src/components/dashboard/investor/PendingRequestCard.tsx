@@ -66,8 +66,8 @@ export function PendingRequestCard({ connection }: { connection: ConnectionWithR
 
   return (
     <Card className="flex h-full flex-col gap-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-start gap-3">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-start gap-4">
           <Avatar
             size="md"
             src={connection.startup?.logoUrl ?? connection.requester.avatarUrl ?? undefined}
@@ -87,22 +87,22 @@ export function PendingRequestCard({ connection }: { connection: ConnectionWithR
 
       {connection.introduction && <p className="body-5 line-clamp-4 text-text-primary">{connection.introduction}</p>}
 
-      <div className="flex flex-wrap items-center gap-3 text-xs text-text-secondary">
+      <div className="flex flex-wrap items-center gap-4 text-xs text-text-secondary">
         {connection.fundingRequirementAmount != null && (
           <span className="font-medium text-text-primary">Raising {formatMoney(connection.fundingRequirementAmount, connection.currency)}</span>
         )}
         {connection.pitchDeckUrl && (
-          <button type="button" onClick={() => void viewAttachment("pitch-deck")} className="flex items-center gap-1 font-medium text-brand-700 hover:underline dark:text-brand-300">
+          <button type="button" onClick={() => void viewAttachment("pitch-deck")} className="flex items-center gap-1 font-medium text-action-ink hover:underline">
             <FileText className="h-3.5 w-3.5" aria-hidden /> Pitch deck
           </button>
         )}
         {connection.executiveSummaryUrl && (
-          <button type="button" onClick={() => void viewAttachment("executive-summary")} className="flex items-center gap-1 font-medium text-brand-700 hover:underline dark:text-brand-300">
+          <button type="button" onClick={() => void viewAttachment("executive-summary")} className="flex items-center gap-1 font-medium text-action-ink hover:underline">
             <FileText className="h-3.5 w-3.5" aria-hidden /> One-pager
           </button>
         )}
         {connection.demoLinkUrl && (
-          <a href={externalHref(connection.demoLinkUrl)} target="_blank" rel="noreferrer" className="flex items-center gap-1 font-medium text-brand-700 hover:underline dark:text-brand-300">
+          <a href={externalHref(connection.demoLinkUrl)} target="_blank" rel="noreferrer" className="flex items-center gap-1 font-medium text-action-ink hover:underline">
             <PlayCircle className="h-3.5 w-3.5" aria-hidden /> Demo
           </a>
         )}
@@ -110,7 +110,7 @@ export function PendingRequestCard({ connection }: { connection: ConnectionWithR
 
       {connection.infoRequestedAt && <p className="text-xs font-medium text-warning-700">You asked for more information on this request.</p>}
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-border pt-4">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-4 border-t border-border pt-4">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {connection.startup && (
             <button

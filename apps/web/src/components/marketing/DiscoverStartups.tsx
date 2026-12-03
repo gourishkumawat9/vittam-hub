@@ -19,9 +19,9 @@ const STAGE_BADGE_VARIANT: Record<StartupCard["stage"], "neutral" | "brand" | "s
 
 function StartupTile({ startup }: { startup: StartupCard }) {
   return (
-    <div className="flex w-80 shrink-0 flex-col rounded-card border border-border bg-surface p-5 shadow-sm transition-shadow hover:shadow-lg">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
+    <div className="flex w-80 shrink-0 flex-col rounded-card border border-border bg-surface p-6 shadow-sm transition-shadow hover:shadow-lg">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex items-center gap-4">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-100 font-heading text-sm font-bold text-brand-700">
             {startup.initials}
           </div>
@@ -47,7 +47,7 @@ function StartupTile({ startup }: { startup: StartupCard }) {
       </div>
 
       <div className="mt-4 flex items-center justify-end border-t border-border pt-4">
-        <Link href="/login" className="flex items-center gap-1 text-xs font-semibold text-brand-primary hover:underline">
+        <Link href="/login" className="flex items-center gap-1 text-xs font-semibold text-action-ink hover:underline">
           View profile
           <ArrowRight className="h-3 w-3" />
         </Link>
@@ -69,7 +69,7 @@ export function DiscoverStartups() {
       </div>
 
       <div className="pause-on-hover relative mt-16 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-        <div className="animate-marquee-slow flex w-max gap-5">
+        <div className="animate-marquee-slow flex w-max gap-6">
           {LOOPED_STARTUPS.map((startup, index) => (
             <StartupTile key={`${startup.id}-${index}`} startup={startup} />
           ))}

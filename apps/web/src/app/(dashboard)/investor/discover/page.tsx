@@ -34,12 +34,13 @@ export default function DiscoverStartupsPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
+        photo="startupOffice"
         title="Discover startups"
         description="Startups that fit your thesis come first, and verified profiles lead. Tick Compare on up to three to see them side by side."
         meta={!isLoading && <Badge variant="neutral">{(data?.totalItems ?? items.length) === 1 ? "1 startup" : `${data?.totalItems ?? items.length} startups`}</Badge>}
         actions={
           compareIds.length > 1 && (
-            <Button size="sm" onClick={() => setCompareOpen(true)}>
+            <Button onClick={() => setCompareOpen(true)}>
               <Layers className="h-3.5 w-3.5" aria-hidden="true" /> Compare ({compareIds.length})
             </Button>
           )

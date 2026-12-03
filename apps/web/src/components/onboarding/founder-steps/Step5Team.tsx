@@ -54,7 +54,7 @@ export function Step5Team({ defaultValues, onNext, onBack }: StepProps) {
     <form onSubmit={onSubmit} className="flex flex-col gap-8">
       <StepHeader optional title="Team" description="Who is building this with you. Investors back teams, so even one cofounder is worth adding." />
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <span className="text-sm font-medium text-text-primary">Team members</span>
           <button
@@ -66,7 +66,7 @@ export function Step5Team({ defaultValues, onNext, onBack }: StepProps) {
           </button>
         </div>
         {members.fields.map((field, index) => (
-          <div key={field.id} className="flex flex-col gap-2 rounded-card border border-border p-3">
+          <div key={field.id} className="flex flex-col gap-2 rounded-card border border-border p-4">
             <div className="flex items-start gap-2">
               <div className="grid flex-1 gap-2 sm:grid-cols-2">
                 <Input placeholder="Full name" {...register(`members.${index}.fullName`)} />

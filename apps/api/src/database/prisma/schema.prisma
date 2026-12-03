@@ -795,6 +795,7 @@ model Startup {
   tagline               String
   description           String
   logoUrl               String?
+  coverImageUrl         String? // the founder's own wide picture across the top of the public profile; set from the profile page, not the wizard
   website               String?
   industry              Industry
   subIndustry           String? // free-text within the chosen Industry; a full sub-industry crosswalk is future work

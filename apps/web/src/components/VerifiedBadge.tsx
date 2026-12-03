@@ -9,7 +9,7 @@ import { BadgeCheck } from "@vittamhub/ui/icons";
 export function VerifiedBadge({ status, className }: { status?: string | null; className?: string }) {
   if (status !== "VERIFIED") return null;
   return (
-    <Badge variant="success" className={className}>
+    <Badge variant="verified" className={className}>
       <BadgeCheck className="h-3 w-3" aria-hidden />
       Verified
     </Badge>

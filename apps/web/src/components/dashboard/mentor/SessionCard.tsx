@@ -64,8 +64,8 @@ export function SessionCard({
 
   return (
     <Card className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-4">
           <Avatar name={other.fullName} src={other.avatarUrl} size="md" />
           <div className="min-w-0">
             <p className="title-3 truncate">{other.fullName}</p>

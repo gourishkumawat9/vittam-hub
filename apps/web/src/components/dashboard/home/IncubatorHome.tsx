@@ -76,8 +76,9 @@ export function IncubatorHome() {
         : { label: "Directory listing", value: "Listed", hint: "Verified profiles are shown first", href: "/settings#verification" };
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-12">
       <PageHeader
+        photo="planningWall"
         title={incubator?.organizationName ?? "Incubator home"}
         meta={
           incubator && (
@@ -97,11 +98,11 @@ export function IncubatorHome() {
         actions={
           <>
             {incubator && (
-              <Button variant="secondary" size="sm" asChild>
+              <Button variant="secondary" asChild>
                 <Link href={`/incubators/${incubator.id}`}>View public page</Link>
               </Button>
             )}
-            <Button size="sm" asChild>
+            <Button asChild>
               <Link href={incubator ? "/community?compose=post" : "/onboarding/incubator"}>
                 {incubator ? "Announce an open call" : "Finish your profile"}
               </Link>
@@ -166,7 +167,7 @@ export function IncubatorHome() {
             {programmes.length > 0 ? (
               <ProgrammeList programmes={programmes} viewer="owner" />
             ) : (
-              <div className="flex flex-col items-start gap-3 rounded-button border border-dashed border-border p-5">
+              <div className="flex flex-col items-start gap-4 rounded-button border border-dashed border-border p-6">
                 <div>
                   <p className="body-5 text-text-primary">No programmes listed</p>
                   <p className="caption-5">Add one with its dates and who can apply, and founders see it on your page.</p>
@@ -182,13 +183,13 @@ export function IncubatorHome() {
             <PanelTitle icon={Megaphone} title="Reach founders" />
             <ul className="flex flex-col divide-y divide-border">
               {REACH_FOUNDERS.map((item) => (
-                <li key={item.label} className="py-3 first:pt-0 last:pb-0">
-                  <Link href={item.href} className="group flex items-center gap-3">
+                <li key={item.label} className="py-4 first:pt-0 last:pb-0">
+                  <Link href={item.href} className="group flex items-center gap-4">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-button bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200">
                       <item.icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="body-5 text-text-primary group-hover:text-brand-primary">{item.label}</span>
+                      <span className="body-5 text-text-primary group-hover:text-action-ink">{item.label}</span>
                       <span className="caption-5">{item.hint}</span>
                     </span>
                     <ArrowRight className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

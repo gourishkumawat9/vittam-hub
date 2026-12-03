@@ -36,8 +36,8 @@ export function DiscoverStartupCard({ startup, selectedForCompare, onToggleCompa
 
   return (
     <Card className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex items-center gap-4">
           {startup.logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- external, user-uploaded logo URL
             <img src={startup.logoUrl} alt="" className="h-10 w-10 rounded-card object-cover" />
@@ -64,7 +64,7 @@ export function DiscoverStartupCard({ startup, selectedForCompare, onToggleCompa
         <Badge variant="neutral">{startup.headquarters ?? startup.location}</Badge>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 rounded-card bg-background-secondary p-3 text-xs">
+      <div className="grid grid-cols-2 gap-4 rounded-card bg-background-secondary p-4 text-xs">
         <div className="flex items-center gap-1.5">
           <ShieldCheck className="h-3.5 w-3.5 text-brand-primary" />
           <span className="text-text-secondary">Trust</span>

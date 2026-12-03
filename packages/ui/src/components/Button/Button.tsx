@@ -9,22 +9,25 @@ import { Loader2 } from "../../icons";
 import { cn } from "../../lib/cn";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-button font-semibold transition-colors duration-300 ease-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-button font-semibold transition-colors duration-300 ease-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        // One step deeper than the brand blue so the white label passes 4.5:1 contrast (brand-600 is 3.6:1).
-        primary: "bg-brand-700 text-white hover:bg-brand-800",
-        secondary: "bg-surface text-text-primary border border-border hover:bg-background-secondary",
-        outline: "border border-brand-primary text-brand-primary hover:bg-brand-50",
-        ghost: "text-text-primary hover:bg-background-secondary",
+        // Everything clickable wears the action colour (cobalt), never the soft
+        // brand blue, so a glance shows where to act. White on action is 6.6:1.
+        primary: "bg-action text-white shadow-xs hover:bg-action-hover",
+        secondary:
+          "bg-surface text-action-ink border border-border hover:border-action-300 hover:bg-action-soft dark:hover:border-action-700",
+        outline: "border border-action text-action-ink hover:bg-action-soft",
+        ghost: "text-text-primary hover:bg-action-soft hover:text-action-ink",
         danger: "bg-danger-600 text-white hover:bg-danger-700",
-        link: "text-brand-primary underline-offset-4 hover:underline p-0 h-auto",
+        link: "text-action-ink underline-offset-4 hover:underline hover:text-action-hover p-0 h-auto",
       },
+      // Heights and paddings sit on the 8px grid.
       size: {
-        sm: "h-9 px-3 text-sm",
-        md: "h-11 px-5 text-sm",
-        lg: "h-12 px-6 text-base",
+        sm: "h-8 px-4 text-sm",
+        md: "h-10 px-6 text-sm",
+        lg: "h-12 px-8 text-base",
         icon: "h-10 w-10",
       },
     },

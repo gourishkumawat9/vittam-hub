@@ -13,6 +13,15 @@ export function useCurrentUser() {
   return useQuery({ queryKey: meKey, queryFn: authApi.me, retry: false, staleTime: 60_000 });
 }
 
+/**
+ * The signed-in user if this tab already knows who it is, without asking the
+ * API: for chrome shown to everyone (the website's top bar), which shouldn't
+ * add a request, and a 401, to every visit by someone signed out.
+ */
+export function useKnownCurrentUser() {
+  return useQuery({ queryKey: meKey, queryFn: authApi.me, enabled: false, staleTime: Infinity });
+}
+
 /** The few cached answers that are the same for everyone, signed in or not. */
 const PUBLIC_AUTH_KEYS = new Set(["captcha-site-key", "oauth-providers"]);
 

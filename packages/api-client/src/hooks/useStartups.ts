@@ -1,6 +1,6 @@
 "use client";
 
-import type { StartupSearchFilters, UpdateStartupVisibilityInput } from "@vittamhub/types";
+import type { StartupSearchFilters, UpdateStartupPicturesInput, UpdateStartupVisibilityInput } from "@vittamhub/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { startupsApi } from "../endpoints/startups";
@@ -64,6 +64,22 @@ export function useUpdateMyVisibility() {
   return useMutation({
     mutationFn: (input: UpdateStartupVisibilityInput) => startupsApi.updateMyVisibility(input),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: startupKeys.mine }),
+  });
+}
+
+/**
+ * The founder's logo, cover or product pictures, changed from their public
+ * profile. Everything that shows them is refreshed, the wizard included.
+ */
+export function useUpdateMyStartupPictures() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: UpdateStartupPicturesInput) => startupsApi.updateMyPictures(input),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: startupKeys.all }),
+        queryClient.invalidateQueries({ queryKey: ["onboarding"] }),
+      ]),
   });
 }
 

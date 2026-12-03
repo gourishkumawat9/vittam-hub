@@ -73,7 +73,7 @@ export function DeleteAccountSection({ hasPassword }: { hasPassword: boolean }) 
         description="This is permanent. You'll be signed out on every device straight away."
       >
         <form onSubmit={handleDelete} className="flex flex-col gap-4" noValidate>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-text-secondary">
+          <ul className="list-disc space-y-1 pl-6 text-sm text-text-secondary">
             <li>Your public profile and, for founders, your startup page are removed.</li>
             <li>Your documents, posts, comments and saved lists are deleted.</li>
             <li>Connect requests nobody has answered yet are withdrawn.</li>
@@ -98,7 +98,7 @@ export function DeleteAccountSection({ hasPassword }: { hasPassword: boolean }) 
             />
           )}
 
-          <div className="flex flex-wrap justify-end gap-3">
+          <div className="flex flex-wrap justify-end gap-4">
             <Button type="button" variant="secondary" onClick={() => handleOpenChange(false)} disabled={deleteAccount.isPending}>
               Keep my account
             </Button>

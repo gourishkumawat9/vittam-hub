@@ -39,8 +39,9 @@ export default function FounderInvestorsPage() {
   const others = investors.filter((investor) => !recommendedIds.has(investor.id));
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-12">
       <PageHeader
+        photo="signing"
         title="Investors"
         description={
           noStartupYet

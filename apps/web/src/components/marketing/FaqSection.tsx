@@ -23,9 +23,9 @@ export function FaqSection() {
           className="flex flex-col gap-4 lg:col-span-4"
         >
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-primary">FAQ</span>
-          <h2 className="font-heading text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">Questions founders ask</h2>
+          <h2 className="font-display text-3xl font-medium tracking-tight text-text-primary sm:text-4xl">Questions founders ask</h2>
           <p className="text-text-secondary">How VittamHub works today, in plain words. Anything else is easier to see from the inside.</p>
-          <Link href="/register" className="mt-2 w-fit text-sm font-semibold text-brand-primary hover:underline">
+          <Link href="/register" className="mt-2 w-fit text-sm font-semibold text-action-ink hover:underline">
             Create a free account →
           </Link>
         </motion.div>
@@ -42,7 +42,7 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-6 py-5 text-left font-heading text-base font-semibold text-text-primary transition-colors hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:text-lg"
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left font-heading text-base font-semibold text-text-primary transition-colors hover:text-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:text-lg"
                   >
                     {item.question}
                     <span

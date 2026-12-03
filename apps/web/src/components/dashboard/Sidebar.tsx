@@ -109,7 +109,7 @@ function NavLink({ item, active, onNavigate }: { item: NavItem; active: boolean;
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex items-center gap-3 rounded-button px-3 py-2 text-sm transition-colors duration-300 ease-base",
+        "flex items-center gap-4 rounded-button px-3 py-2 text-sm transition-colors duration-300 ease-base",
         active
           ? "bg-brand-100 font-semibold text-brand-800 dark:bg-brand-primary/15 dark:text-brand-200"
           : "font-medium text-text-secondary hover:bg-text-primary/5 hover:text-text-primary",

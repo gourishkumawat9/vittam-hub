@@ -98,7 +98,7 @@ export function Step2StartupInfo({ defaultValues, onNext, onBack }: StepProps) {
   const numberLabel = (values.companyType && REGISTRATION_NUMBER_LABEL[values.companyType]) ?? "Registration number";
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-10">
+    <form onSubmit={onSubmit} className="flex flex-col gap-12">
       <StepHeader
         title={isIdeaStage ? "Your idea" : "Your startup"}
         minutes={2}

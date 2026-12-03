@@ -139,11 +139,11 @@ export default function MentorDetailPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-4">
           <Avatar name={mentor.owner.fullName} src={mentor.owner.avatarUrl} size="lg" />
           <div className="flex min-w-0 flex-col gap-1">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <h1 className="heading-5">{mentor.owner.fullName}</h1>
               <VerifiedBadge status={mentor.verificationStatus} />
               {mentor.mentorType && <Badge variant="neutral">{MENTOR_TYPE_LABEL[mentor.mentorType] ?? mentor.mentorType}</Badge>}
@@ -183,7 +183,7 @@ export default function MentorDetailPage() {
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
         <div className="flex flex-col gap-6 lg:col-span-2">
-          <Card className="flex flex-col gap-5">
+          <Card className="flex flex-col gap-6">
             <PanelTitle icon={Briefcase} title="Can help with" />
             <div className="flex flex-wrap gap-2">
               {mentor.expertise.map((skill) => (
@@ -221,9 +221,9 @@ export default function MentorDetailPage() {
           {mentor.sessionTypes.length > 0 && (
             <Card className="flex flex-col gap-4">
               <PanelTitle icon={CalendarClock} title="Session formats" />
-              <ul className="grid gap-3 sm:grid-cols-2">
+              <ul className="grid gap-4 sm:grid-cols-2">
                 {mentor.sessionTypes.map((type) => (
-                  <li key={type} className="flex flex-col gap-0.5 rounded-button border border-border p-3">
+                  <li key={type} className="flex flex-col gap-0.5 rounded-button border border-border p-4">
                     <span className="body-5 text-text-primary">{SESSION_TYPE_LABEL[type] ?? type}</span>
                     {SESSION_TYPE_HINT[type] && <span className="caption-5">{SESSION_TYPE_HINT[type]}</span>}
                   </li>
@@ -249,15 +249,15 @@ export default function MentorDetailPage() {
         <aside className="flex flex-col gap-6 lg:sticky lg:top-24">
           <Card className="flex flex-col gap-4">
             <h2 className="title-2">Book a session</h2>
-            <dl className="flex flex-col gap-3">
-              <div className="flex items-start gap-3">
+            <dl className="flex flex-col gap-4">
+              <div className="flex items-start gap-4">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
                 <div>
                   <dt className="caption-4">Available</dt>
                   <dd className="body-5 text-text-primary">{mentor.availability ?? "Ask in your request"}</dd>
                 </div>
               </div>
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-4">
                 <Wallet className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
                 <div>
                   <dt className="caption-4">Fee</dt>
@@ -265,7 +265,7 @@ export default function MentorDetailPage() {
                 </div>
               </div>
               {mentor.meetingMode && (
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-4">
                   <MonitorSmartphone className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
                   <div>
                     <dt className="caption-4">Meets</dt>
@@ -274,7 +274,7 @@ export default function MentorDetailPage() {
                 </div>
               )}
               {mentor.languages.length > 0 && (
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-4">
                   <Languages className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
                   <div>
                     <dt className="caption-4">Languages</dt>
@@ -291,7 +291,7 @@ export default function MentorDetailPage() {
               <ol className="flex flex-col gap-2">
                 {HOW_IT_WORKS.map((step) => (
                   <li key={step} className="flex items-start gap-2 caption-5">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success-600" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                     {step}
                   </li>
                 ))}

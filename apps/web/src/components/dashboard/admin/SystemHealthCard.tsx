@@ -33,7 +33,7 @@ export function SystemHealthCard() {
 
   if (isLoading) {
     return (
-      <Card className="flex flex-col gap-3">
+      <Card className="flex flex-col gap-4">
         <Skeleton className="h-5 w-48" />
         <Skeleton className="h-24 w-full" />
       </Card>
@@ -70,7 +70,7 @@ export function SystemHealthCard() {
       </div>
 
       {blocking.length > 0 && (
-        <div className="rounded-card border border-danger-600/30 bg-danger-50 p-3">
+        <div className="rounded-card border border-danger-600/30 bg-danger-50 p-4">
           <p className="text-sm font-medium text-text-primary">
             {blocking.length} {blocking.length === 1 ? "dependency is" : "dependencies are"} blocking a user-facing feature
           </p>
@@ -89,8 +89,8 @@ export function SystemHealthCard() {
           const meta = STATE_META[dependency.state];
           const Icon = meta.icon;
           return (
-            <li key={dependency.name} className="flex items-start justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
-              <div className="flex min-w-0 items-start gap-2.5">
+            <li key={dependency.name} className="flex items-start justify-between gap-4 py-2.5 first:pt-0 last:pb-0">
+              <div className="flex min-w-0 items-start gap-2">
                 <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${meta.tone}`} aria-hidden="true" />
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-text-primary">{dependency.name}</p>

@@ -4,6 +4,8 @@ import { ArrowRight, Check } from "@vittamhub/ui/icons";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
+import { Photo } from "@/components/Photo";
+import type { PhotoName } from "@/data/photos";
 import { PRODUCT_SHOTS } from "@/data/product-shots";
 
 import { ProductShot } from "./ProductShot";
@@ -22,6 +24,7 @@ const AUDIENCES = [
     cta: { label: "Create your founder profile", href: "/register?role=founder" },
     more: "/for/founders",
     image: PRODUCT_SHOTS.founders,
+    photo: "ideaSketch" as PhotoName,
   },
   {
     id: "investors-audience",
@@ -36,6 +39,7 @@ const AUDIENCES = [
     cta: { label: "Create your investor profile", href: "/register?role=investor" },
     more: "/for/investors",
     image: PRODUCT_SHOTS.investors,
+    photo: "reviewNotes" as PhotoName,
   },
 ];
 
@@ -58,30 +62,31 @@ export function AudienceSection() {
             transition={{ duration: 0.45, delay: index * 0.08 }}
             className="group flex scroll-mt-20 flex-col overflow-hidden rounded-card border border-border bg-surface shadow-sm transition-shadow duration-300 hover:shadow-lg"
           >
-            <div className="flex flex-1 flex-col p-8 lg:p-10">
-              <span className="text-xs font-semibold uppercase tracking-wider text-brand-primary">{audience.eyebrow}</span>
-              <h3 className="mt-3 font-heading text-2xl font-bold tracking-tight text-text-primary">{audience.title}</h3>
-              <p className="mt-3 text-text-secondary">{audience.description}</p>
+            <Photo name={audience.photo} decorative sizes="(min-width: 1024px) 45vw, 100vw" className="h-48 lg:h-56" />
+            <div className="flex flex-1 flex-col p-8 lg:p-12">
+              <span className="text-sm font-semibold text-brand-700 dark:text-brand-300">{audience.eyebrow}</span>
+              <h3 className="mt-4 font-display text-3xl font-medium tracking-tight text-text-primary">{audience.title}</h3>
+              <p className="body-2 mt-4 text-text-secondary">{audience.description}</p>
 
-              <ul className="mt-6 flex flex-col gap-3">
+              <ul className="mt-6 flex flex-col gap-4">
                 {audience.points.map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-sm text-text-primary">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden="true" />
+                  <li key={point} className="flex items-start gap-4 text-sm text-text-primary">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                     {point}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Link
                   href={audience.cta.href}
-                  className="inline-flex w-fit items-center gap-2 rounded-button bg-brand-primary px-5 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="inline-flex w-fit items-center gap-2 rounded-button bg-action px-6 py-4 text-sm font-semibold text-white hover:bg-action-hover transition-transform hover:scale-[1.02] active:scale-[0.98]"
                 >
                   {audience.cta.label}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link href={audience.more} className="text-sm font-semibold text-brand-primary hover:underline">
-                  Learn more →
+                <Link href={audience.more} className="text-sm font-semibold text-action-ink hover:underline">
+                  Learn more
                 </Link>
               </div>
             </div>

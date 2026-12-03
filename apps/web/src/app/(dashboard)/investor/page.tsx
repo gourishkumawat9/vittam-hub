@@ -60,8 +60,9 @@ export default function InvestorDashboardPage() {
   const firstName = user?.fullName.split(" ")[0] ?? "";
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-12">
       <PageHeader
+        photo="reviewNotes"
         title={firstName ? `Welcome back, ${firstName}` : "Deal flow"}
         description={
           pendingLoading
@@ -79,10 +80,10 @@ export default function InvestorDashboardPage() {
         }
         actions={
           <>
-            <Button variant="secondary" size="sm" asChild>
+            <Button variant="secondary" asChild>
               <Link href="/investor/profile">Edit thesis</Link>
             </Button>
-            <Button size="sm" asChild>
+            <Button asChild>
               <Link href="/investor/discover">Discover startups</Link>
             </Button>
           </>
@@ -162,7 +163,7 @@ export default function InvestorDashboardPage() {
             ))}
           </div>
         ) : (
-          <Card className="flex flex-col items-start gap-3">
+          <Card className="flex flex-col items-start gap-4">
             <p className="body-5 text-text-primary">No matches yet</p>
             <p className="caption-5 max-w-xl">
               Matches come from your mandates. Add one with the stages, industries and ticket size you invest in, and the best fits
@@ -183,7 +184,7 @@ export default function InvestorDashboardPage() {
                   <p className="caption-5 font-semibold">{day}</p>
                   <ul className="flex flex-col divide-y divide-border rounded-button border border-border">
                     {dayMeetings.map((meeting) => (
-                      <li key={meeting.id} className="flex items-center justify-between gap-3 px-3 py-2.5">
+                      <li key={meeting.id} className="flex items-center justify-between gap-4 px-3 py-2.5">
                         <span className="body-6 truncate text-text-primary">
                           {meeting.connection.startup?.name ?? meeting.connection.requester.fullName}
                         </span>
@@ -199,7 +200,7 @@ export default function InvestorDashboardPage() {
           )}
         </Card>
 
-        <Card className="flex flex-col gap-5">
+        <Card className="flex flex-col gap-6">
           <PanelTitle icon={Gauge} title="Your standing" />
           <dl className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-1">
@@ -245,7 +246,7 @@ export default function InvestorDashboardPage() {
             {recommendations && recommendations.trendingIndustries.length > 0 ? (
               <ul className="flex flex-col gap-2">
                 {recommendations.trendingIndustries.slice(0, 6).map((entry) => (
-                  <li key={entry.industry} className="flex items-center justify-between gap-3">
+                  <li key={entry.industry} className="flex items-center justify-between gap-4">
                     <span className="body-6 text-text-primary">{labelFor(INDUSTRY_LABEL, entry.industry)}</span>
                     <span className="font-numeric caption-5">{entry.count}</span>
                   </li>
@@ -288,10 +289,10 @@ function StartupList({
     <Card className="flex flex-col gap-4">
       <PanelTitle icon={icon} title={title} />
       {startups && startups.length > 0 ? (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-4">
           {startups.slice(0, 5).map((startup) => (
             <li key={startup.id} className="flex flex-col gap-0.5">
-              <Link href={`/startups/${startup.slug}`} className="body-6 font-semibold text-text-primary hover:text-brand-700 hover:underline">
+              <Link href={`/startups/${startup.slug}`} className="body-6 font-semibold text-text-primary hover:text-action-hover hover:underline">
                 {startup.name}
               </Link>
               <span className="caption-5">{labelFor(INDUSTRY_LABEL, startup.industry)}</span>

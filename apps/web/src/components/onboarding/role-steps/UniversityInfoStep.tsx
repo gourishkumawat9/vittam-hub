@@ -57,7 +57,7 @@ export function UniversityInfoStep({ defaultValues, onBack, isEditing = false }:
   const moreFilled = hasAny([values.aisheCode, values.departments, values.programsOffered]);
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-10">
+    <form onSubmit={onSubmit} className="flex flex-col gap-12">
       <StepHeader
         title="Your institution"
         minutes={2}

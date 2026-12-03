@@ -87,7 +87,7 @@ export function Step3Product({ defaultValues, onNext, onBack }: StepProps) {
 
       <div className="flex flex-col gap-2">
         <span className="text-sm font-medium text-text-primary">Screenshots</span>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-4">
           {(values.screenshots ?? []).map((url) => (
             <div key={url} className="relative h-20 w-32 overflow-hidden rounded-card border border-border">
               {/* eslint-disable-next-line @next/next/no-img-element -- user-uploaded remote URL */}

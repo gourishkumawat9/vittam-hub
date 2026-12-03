@@ -40,6 +40,7 @@ export default function IncubatorsDirectoryPage() {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
+        photo="planningWall"
         title="Incubators and accelerators"
         description="Programmes that take startups in. Each page shows when applications open, how long the programme runs and who can apply."
       />
@@ -98,7 +99,7 @@ export default function IncubatorsDirectoryPage() {
                 className="group rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
                 <Card interactive className="flex h-full flex-col gap-4">
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-start gap-4">
                     <Avatar name={incubator.organizationName} src={incubator.logoUrl} size="md" className="rounded-button" />
                     <div className="flex min-w-0 flex-col gap-0.5">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -126,7 +127,7 @@ export default function IncubatorsDirectoryPage() {
                   )}
 
                   {next && status && (
-                    <div className="flex flex-col gap-1 rounded-button bg-background-secondary p-3">
+                    <div className="flex flex-col gap-1 rounded-button bg-background-secondary p-4">
                       <div className="flex items-center justify-between gap-2">
                         <span className="body-5 truncate text-text-primary">{next.name}</span>
                         {status.state === "open" && <Badge variant="success">Open</Badge>}
