@@ -4,6 +4,8 @@ import { apiRequest } from "../http";
 export type UploadFolder = "logos" | "avatars" | "pictures" | "documents" | "resumes";
 
 export const mediaApi = {
+  /** Whether this server can take uploads at all (object storage configured). */
+  status: () => apiRequest<{ uploadsEnabled: boolean }>("/v1/media/status"),
   createUploadUrl: (mimeType: string, folder: UploadFolder, sizeBytes: number) =>
     apiRequest<{ uploadUrl: string; uploadHeaders: Record<string, string>; publicUrl: string }>("/v1/media/upload-url", {
       method: "POST",

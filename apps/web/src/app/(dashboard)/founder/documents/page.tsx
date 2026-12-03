@@ -11,6 +11,7 @@ import { ListRowsSkeleton } from "@/components/dashboard/ListRowsSkeleton";
 import { PageHeader, PanelTitle } from "@/components/dashboard/PageHeader";
 import { DocumentAccessPanel } from "@/components/dashboard/founder/DocumentAccessPanel";
 import { UploadButton } from "@/components/documents/UploadButton";
+import { UploadsOffNotice } from "@/components/documents/UploadsOffNotice";
 import { openFetchedLink } from "@/lib/open-link";
 import { cn } from "@/lib/utils";
 
@@ -132,6 +133,8 @@ export default function FounderDocumentsPage() {
           )
         }
       />
+
+      <UploadsOffNotice what="documents" />
 
       {/* 1. The documents investors ask for first. */}
       <section className="flex flex-col gap-4" aria-labelledby="data-room-heading">

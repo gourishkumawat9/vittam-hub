@@ -1,12 +1,13 @@
 "use client";
 
-import { uploadFile, useMyVerification, useUploadDocument } from "@vittamhub/api-client";
+import { uploadFile, useMyVerification, useUploadDocument, useUploadsEnabled } from "@vittamhub/api-client";
 import type { DocumentType, User, VerificationRequirement } from "@vittamhub/types";
 import { Badge, Card, Skeleton } from "@vittamhub/ui";
 import { CheckCircle2, Circle, Loader2, Upload } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { useState } from "react";
 
+import { UploadsOffNotice } from "@/components/documents/UploadsOffNotice";
 import { editProfileLink } from "@/lib/role-home";
 
 const STATUS: Record<string, { label: string; variant: "success" | "brand" | "neutral" }> = {
@@ -30,6 +31,8 @@ export function VerificationSection({ user }: { user: User }) {
   const { data: progress, isLoading } = useMyVerification();
   const uploadDocument = useUploadDocument();
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
+  // Off until file storage is switched on for the site (UploadsOffNotice says so).
+  const uploadsEnabled = useUploadsEnabled();
   const [error, setError] = useState<string | null>(null);
   const editProfile = editProfileLink(user.role);
 
@@ -77,6 +80,8 @@ export function VerificationSection({ user }: { user: User }) {
           : "Your profile is already listed. The badge is added on its own once everything below is in place, and verified profiles are shown first."}
       </p>
 
+      <UploadsOffNotice what="documents" />
+
       <ul className="flex flex-col divide-y divide-border border-y border-border">
         {progress.requirements.map((requirement) => (
           <li key={requirement.key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 text-sm">
@@ -104,7 +109,7 @@ export function VerificationSection({ user }: { user: User }) {
                   type="file"
                   accept={ACCEPTED_FILES}
                   className="sr-only"
-                  disabled={uploadingKey !== null}
+                  disabled={uploadingKey !== null || !uploadsEnabled}
                   onChange={(event) => {
                     const file = event.target.files?.[0];
                     event.target.value = "";

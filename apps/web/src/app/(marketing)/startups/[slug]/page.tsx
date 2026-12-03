@@ -7,6 +7,7 @@ import {
   useRecordProfileView,
   useStartup,
   useUnfollowStartup,
+  useUploadsEnabled,
   useWatchlist,
   type StartupProfile,
 } from "@vittamhub/api-client";
@@ -185,6 +186,7 @@ export default function StartupProfilePage() {
   const { data: activity } = usePublicFounderActivity(params.slug);
   const { data: user } = useCurrentUser();
   const recordView = useRecordProfileView();
+  const uploadsEnabled = useUploadsEnabled();
   const hasRecordedView = useRef(false);
 
   useEffect(() => {
@@ -264,8 +266,8 @@ export default function StartupProfilePage() {
     </div>
   );
 
-  // The founder's own page: pictures can be changed right here.
-  return viewer.isOwner ? <ProfilePicturesProvider startup={startup}>{page}</ProfilePicturesProvider> : page;
+  // The founder's own page: pictures can be changed right here, once uploads are switched on.
+  return viewer.isOwner && uploadsEnabled ? <ProfilePicturesProvider startup={startup}>{page}</ProfilePicturesProvider> : page;
 }
 
 /**

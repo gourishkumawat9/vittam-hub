@@ -1,6 +1,6 @@
 "use client";
 
-import { uploadFile } from "@vittamhub/api-client";
+import { uploadFile, useUploadsEnabled } from "@vittamhub/api-client";
 import { Button, Input } from "@vittamhub/ui";
 import { FileText, Link2, Upload, X } from "@vittamhub/ui/icons";
 import { useRef, useState } from "react";
@@ -23,6 +23,8 @@ export function EvidenceUpload({ value, onChange }: EvidenceUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [linkDraft, setLinkDraft] = useState("");
   const [isUploading, setIsUploading] = useState(false);
+  // Off until file storage is switched on for the site (UploadsOffNotice says so).
+  const uploadsEnabled = useUploadsEnabled();
   const [error, setError] = useState<string | null>(null);
 
   const atLimit = value.length >= MAX_EVIDENCE_ITEMS;
@@ -101,16 +103,19 @@ export function EvidenceUpload({ value, onChange }: EvidenceUploadProps) {
           <Button type="button" size="sm" variant="secondary" onClick={addLink} aria-label="Add this link">
             <Link2 className="h-3.5 w-3.5" aria-hidden />
           </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant="secondary"
-            isLoading={isUploading}
-            onClick={() => inputRef.current?.click()}
-            aria-label="Upload a photo"
-          >
-            {!isUploading && <Upload className="h-3.5 w-3.5" aria-hidden />}
-          </Button>
+          {/* Links work today; photo uploads appear once file storage is switched on. */}
+          {uploadsEnabled && (
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              isLoading={isUploading}
+              onClick={() => inputRef.current?.click()}
+              aria-label="Upload a photo"
+            >
+              {!isUploading && <Upload className="h-3.5 w-3.5" aria-hidden />}
+            </Button>
+          )}
           <input
             ref={inputRef}
             type="file"
