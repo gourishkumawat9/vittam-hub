@@ -1,6 +1,7 @@
 "use client";
 
 import { useCurrentUser, useUniversity } from "@vittamhub/api-client";
+import { UserRole } from "@vittamhub/types";
 import { Avatar, Badge, Button, Card, ErrorState, Skeleton } from "@vittamhub/ui";
 import { ArrowRight, BookOpen, CheckCircle2, Globe, Lightbulb } from "@vittamhub/ui/icons";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import { useParams } from "next/navigation";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { FollowButton } from "@/components/dashboard/FollowButton";
 import { PanelTitle } from "@/components/dashboard/PageHeader";
+import { useHiddenFromViewer } from "@/hooks/useHiddenFromViewer";
 import { externalHref } from "@/lib/safe-url";
 import { INSTITUTION_TYPE_LABEL } from "@/lib/signup-options";
 
@@ -26,6 +28,9 @@ export default function UniversityDetailPage() {
   const params = useParams<{ id: string }>();
   const { data: university, isLoading, isError } = useUniversity(params.id);
   const { data: user } = useCurrentUser();
+  const hidden = useHiddenFromViewer(UserRole.UNIVERSITY, "/universities");
+
+  if (hidden) return null;
 
   if (isLoading) {
     return (

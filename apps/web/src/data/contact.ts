@@ -1,17 +1,15 @@
 /**
- * How to reach the VittamHub team while parts of the platform are still
- * opening. Two things go through email for now:
+ * How to reach the VittamHub team. Mentor matching goes through the team for
+ * now: founders write in or call with what they need and the team matches them
+ * with a mentor who fits (the owner's call, December 2026). The same address
+ * takes early-access emails for any role whose sign-up is closed
+ * (SIGNUP_OPEN_ROLES).
  *
- * - Mentor matching. Founders write in with what they need and the team
- *   introduces them to a mentor who fits (the owner's call, December 2026:
- *   people match people until in-app mentor booking opens to real mentors).
- * - Early access for the roles whose sign-up hasn't opened yet (investors,
- *   mentors, incubators, universities; see SIGNUP_OPEN_ROLES).
- *
- * One address, kept here so a change to it (a shared team inbox, say) is one
- * line.
+ * Kept here so a change (a shared team inbox, say) is one line. The owner asked
+ * for both to be shown publicly.
  */
 export const TEAM_EMAIL = "gourish.kumawat25@iimb.ac.in";
+export const TEAM_PHONE = { display: "+91 82333 93369", href: "tel:+918233393369" } as const;
 
 /** A mailto: link. Subject and body are encoded, so line breaks and "&" survive. */
 export function mailto(subject: string, body?: string): string {

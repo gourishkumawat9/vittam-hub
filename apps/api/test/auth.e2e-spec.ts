@@ -60,9 +60,22 @@ describe("Auth (e2e)", () => {
       expect(res.status).toBe(400);
     });
 
-    it("at launch, signs up founders but answers 403 for investors, mentors, incubators and universities", async () => {
+    it("by default signs up every account type", async () => {
       const opened = process.env.SIGNUP_OPEN_ROLES;
-      delete process.env.SIGNUP_OPEN_ROLES; // the launch list: founders only
+      delete process.env.SIGNUP_OPEN_ROLES; // the launch list in @vittamhub/types
+      try {
+        for (const role of ["FOUNDER", "INVESTOR", "MENTOR", "INCUBATOR", "UNIVERSITY"] as const) {
+          const res = await registerViaApi(app, { role });
+          expect(res.status).toBe(201);
+        }
+      } finally {
+        process.env.SIGNUP_OPEN_ROLES = opened;
+      }
+    });
+
+    it("answers 403 for an account type whose sign-up is closed", async () => {
+      const opened = process.env.SIGNUP_OPEN_ROLES;
+      process.env.SIGNUP_OPEN_ROLES = "FOUNDER";
       try {
         for (const role of ["INVESTOR", "MENTOR", "INCUBATOR", "UNIVERSITY"] as const) {
           const closed = await registerViaApi(app, { role });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCurrentUser, useFounderRecommendations, useInvestors, useMyStartup, type InvestorWithOwner } from "@vittamhub/api-client";
-import { isSignupOpen, UserRole, type InvestorSearchFilters } from "@vittamhub/types";
+import { UserRole, type InvestorSearchFilters } from "@vittamhub/types";
 import { Button, Dialog, EmptyState } from "@vittamhub/ui";
 import { Handshake } from "@vittamhub/ui/icons";
 import Link from "next/link";
@@ -15,18 +15,19 @@ import { ConnectRequestsList } from "@/components/dashboard/founder/ConnectReque
 import { InvestorCard } from "@/components/dashboard/founder/InvestorCard";
 import { InvestorFiltersBar } from "@/components/dashboard/founder/InvestorFiltersBar";
 import { isNotFoundError } from "@/lib/utils";
+import { canSeeRole } from "@/lib/visibility";
 
 /**
- * Investors, for a founder. Until investor sign-up opens (SIGNUP_OPEN_ROLES)
- * there is nobody real to list, so a founder sees what is coming instead of an
- * empty directory. The shared demo accounts keep the full directory of demo
+ * Investors, for a founder. Until founders can see investors
+ * (FOUNDER_VISIBLE_ROLES) a founder sees what is coming instead of the
+ * directory. The shared demo accounts keep the full directory of demo
  * investors as a preview.
  */
 export default function FounderInvestorsPage() {
   const { data: user } = useCurrentUser();
   if (!user) return <CardGridSkeleton />;
-  if (!isSignupOpen(UserRole.INVESTOR) && !user.isDemo) return <InvestorsComingSoon />;
-  return <InvestorDirectory preview={!isSignupOpen(UserRole.INVESTOR)} />;
+  if (!canSeeRole(user, UserRole.INVESTOR)) return <InvestorsComingSoon />;
+  return <InvestorDirectory preview={!canSeeRole({ role: user.role }, UserRole.INVESTOR)} />;
 }
 
 function InvestorsComingSoon() {
@@ -37,14 +38,14 @@ function InvestorsComingSoon() {
       <PageHeader
         photo="signing"
         title="Investors"
-        description="Investor sign-up opens soon. VittamHub is open to founders first, so there are real startup profiles here before investors arrive."
+        description="Investor connect opens soon. Investors can already find your startup in discovery; reaching out to them comes next."
       />
       <ComingSoonPanel
-        title="Investors join VittamHub next"
+        title="Investor connect opens soon"
         description={
           <>
-            <p>When they do, the ones who back your stage and sector show up here first, and you reach them with a connect request.</p>
-            <p>The best thing to do now is make your profile complete, so it is ready the day they arrive.</p>
+            <p>When it opens, the investors who back your stage and sector show up here first, and you reach them with a connect request.</p>
+            <p>The best thing to do now is make your profile complete: it is what investors see when they find you.</p>
           </>
         }
         howItWillWork={[
@@ -105,7 +106,7 @@ function InvestorDirectory({ preview }: { preview: boolean }) {
 
       {preview && (
         <DemoPreviewNote>
-          A preview on a demo account: these are demo investors, not real ones. Investor sign-up for real accounts opens soon.
+          A preview on a demo account: these are demo investors, not real ones. Investor connect for real founders opens soon.
         </DemoPreviewNote>
       )}
 

@@ -1,4 +1,4 @@
-import { isSignupOpen } from "@vittamhub/types";
+import { foundersCanSee, isSignupOpen, UserRole } from "@vittamhub/types";
 import { Accordion } from "@vittamhub/ui";
 import { ArrowRight } from "@vittamhub/ui/icons";
 import type { Metadata } from "next";
@@ -12,10 +12,20 @@ import { PageHero } from "@/components/marketing/PageHero";
 import { SectionHeading } from "@/components/marketing/SectionHeading";
 import { cta } from "@/components/marketing/cta";
 import { AUDIENCES, findAudience } from "@/data/audiences";
-import { earlyAccessMailto, TEAM_EMAIL } from "@/data/contact";
+import { earlyAccessMailto, TEAM_EMAIL, TEAM_PHONE } from "@/data/contact";
 import { PRODUCT_SHOTS, type ProductShotKey } from "@/data/product-shots";
 
 type Params = { params: Promise<{ audience: string }> };
+
+/** What each kind of member is told while founders can't see them yet (FOUNDER_VISIBLE_ROLES). */
+const NOT_SEEN_YET: Record<string, string> = {
+  INVESTOR:
+    "Not to message you yet. You can sign up, set your thesis and browse startup profiles now. Founders sending you connect requests opens soon, and nobody can message you before you accept one.",
+  MENTOR: `Not directly yet. For now founders ask the VittamHub team for a mentor, and we match them with mentors like you based on what they need. Set up your profile, or call us on ${TEAM_PHONE.display}, and we'll be in touch when a founder needs your expertise.`,
+  INCUBATOR: "Not yet. Founders are building their profiles first. Set up your profile and programmes now; they show to founders as soon as the directory opens to them.",
+  UNIVERSITY: "Not yet. Founders are building their profiles first. Set up your institution's profile now; it shows to founders as soon as the directory opens to them.",
+  default: "Not yet. Set up your profile now; it shows to founders as soon as this part opens to them.",
+};
 
 export const dynamicParams = false;
 
@@ -51,15 +61,20 @@ export default async function AudiencePage({ params }: Params) {
   // page describes what is coming and offers an early-access email instead.
   const open = isSignupOpen(audience.role);
   const earlyAccessHref = audience.earlyAccess ? earlyAccessMailto(audience.earlyAccess) : `mailto:${TEAM_EMAIL}`;
-  const faq = open
-    ? audience.faq
-    : [
-        {
-          question: "When can I join?",
-          answer: `Sign-up for ${shortName} opens after founders, so there are real startup profiles here first. Email ${TEAM_EMAIL} with a line about who you are and you'll be among the first invited.`,
-        },
-        ...audience.faq,
-      ];
+  // Members founders can't see yet (FOUNDER_VISIBLE_ROLES) are told so before they sign up.
+  const foundersSeeThem = audience.role === UserRole.FOUNDER || foundersCanSee(audience.role);
+  const faq = [
+    ...(open
+      ? []
+      : [
+          {
+            question: "When can I join?",
+            answer: `Sign-up for ${shortName} opens after founders, so there are real startup profiles here first. Email ${TEAM_EMAIL} with a line about who you are and you'll be among the first invited.`,
+          },
+        ]),
+    ...(foundersSeeThem ? [] : [{ question: "Can founders find me yet?", answer: NOT_SEEN_YET[audience.role] ?? NOT_SEEN_YET.default! }]),
+    ...audience.faq,
+  ];
 
   return (
     <>
@@ -106,7 +121,7 @@ export default async function AudiencePage({ params }: Params) {
                 <capability.icon className="h-8 w-8 text-brand-primary" aria-hidden="true" />
                 <h3 className="flex flex-wrap items-center gap-2 font-heading text-lg font-bold text-text-primary">
                   {capability.title}
-                  {capability.soon && (
+                  {capability.opensWith && !foundersCanSee(capability.opensWith) && (
                     <span className="rounded-md border border-border bg-background-secondary px-2 py-0.5 font-sans text-xs font-medium text-text-secondary">
                       Opening soon
                     </span>

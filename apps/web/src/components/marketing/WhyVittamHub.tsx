@@ -87,7 +87,7 @@ export function WhyVittamHub() {
       <SectionHeading
         eyebrow="Why VittamHub"
         title="What VittamHub does"
-        description="Built for founders first: a profile investors can read in a minute, mentors we introduce you to, a community of founders at your stage, and investors you reach with context as they join."
+        description="Built for founders first: a profile investors can read in a minute, mentors we match you with, a community of founders at your stage, and investor connect requests, opening soon."
       />
 
       <div

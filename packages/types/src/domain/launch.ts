@@ -2,18 +2,33 @@ import { UserRole } from "./enums";
 import { REGISTERABLE_ROLES, type RegisterableRole } from "./user";
 
 /**
- * Who can create an account today (owner's decision, December 2026): founders
- * only, including idea-stage and unregistered ones. Investors, mentors,
- * incubators, accelerators and universities see "Coming soon" and can email
- * the team to join the early list. Their dashboards, data and code stay, and
- * accounts that already exist keep working.
- *
- * To open a role, add it here: the API's sign-up gate and the website (sign-up
- * page, "Soon" labels, coming-soon pages, in-app mentor booking) all read this
- * list. The API's SIGNUP_OPEN_ROLES variable overrides it for the API alone
- * and is meant for tests.
+ * Who can create an account today. Every role is open (owner's decision,
+ * December 2026): founders, investors, mentors, incubators and accelerators,
+ * and universities. Take a role out to close its sign-up: the API refuses it
+ * and the website shows it as "Opening soon" with an early-access email.
+ * The API's SIGNUP_OPEN_ROLES variable overrides this for the API alone and is
+ * meant for tests.
  */
-export const SIGNUP_OPEN_ROLES: readonly RegisterableRole[] = [UserRole.FOUNDER];
+export const SIGNUP_OPEN_ROLES: readonly RegisterableRole[] = [UserRole.FOUNDER, UserRole.INVESTOR, UserRole.MENTOR, UserRole.INCUBATOR, UserRole.UNIVERSITY];
+
+/**
+ * The other members a founder can see in the product today: none yet (owner's
+ * decision, December 2026). Investors, mentors, incubators and universities
+ * can sign up and build their profiles, but founders don't see them in
+ * directories, search, recommendations or connect requests until their role is
+ * added here. Mentorship meanwhile runs through the team by email
+ * (/founder/mentorship). Demo accounts see everything, as a labelled preview.
+ *
+ * The website reads this list (sidebar "Soon" labels, coming-soon pages,
+ * search, in-app mentor booking); apps/web/src/middleware.ts keeps its own copy
+ * of the redirects, and its test checks the two agree.
+ */
+export const FOUNDER_VISIBLE_ROLES: readonly UserRole[] = [];
+
+/** Whether founders can see and reach members of this role yet (FOUNDER_VISIBLE_ROLES). */
+export function foundersCanSee(role: string): boolean {
+  return role === UserRole.FOUNDER || (FOUNDER_VISIBLE_ROLES as readonly string[]).includes(role);
+}
 
 /**
  * The roles open for sign-up, from a comma-separated setting such as the API's

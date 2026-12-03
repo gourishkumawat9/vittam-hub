@@ -1,3 +1,5 @@
+import { TEAM_PHONE } from "./contact";
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -12,12 +14,12 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: "Is VittamHub free for founders?",
     answer:
-      "Yes. Creating your startup profile, being listed in discovery, mentor introductions and the community cost nothing. Once investors join, the free plan includes a set number of investor connect requests each month, and your dashboard shows how many you have left. Paid plans aren't live yet.",
+      "Yes. Creating your startup profile, being listed in discovery, mentor matching and the community cost nothing. Once investor connect opens, the free plan includes a set number of connect requests each month, and your dashboard shows how many you have left. Paid plans aren't live yet.",
   },
   {
-    question: "Who can join right now?",
+    question: "Who can join?",
     answer:
-      "Founders, at any stage, including ideas that aren't registered as a company yet. Investors, mentors, incubators, accelerators and universities join next: pick yours on the sign-up page to email us for early access.",
+      "Founders at any stage, including ideas that aren't registered as a company yet, and investors, mentors, incubators, accelerators and universities. For now founders get mentors through the VittamHub team, and connect requests to investors open soon.",
   },
   {
     question: "Can I message an investor directly?",
@@ -37,7 +39,7 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: "How do I find a mentor?",
     answer:
-      "For now, by email, and it's free to ask. Open Mentorship in your dashboard: it writes most of the email for you, with your stage and sector filled in. The VittamHub team reads every request and introduces you to a mentor who fits your needs.",
+      `Mentorship is for founders, and it's free to ask. Open Mentorship in your dashboard: it writes most of the email for you, with your stage and sector filled in, or call ${TEAM_PHONE.display}. The VittamHub team aims to match you with highly qualified mentors, such as professors from the IIMs and IITs and industry experts, based on what you need right now.`,
   },
   {
     question: "Do I need a finished profile to start?",

@@ -11,7 +11,7 @@ import {
   useProfileStrength,
   type InvestorWithOwner,
 } from "@vittamhub/api-client";
-import { isSignupOpen, UserRole } from "@vittamhub/types";
+import { UserRole } from "@vittamhub/types";
 import { Badge, Button, Card, ErrorState, Skeleton } from "@vittamhub/ui";
 import { ArrowRight, Eye, GraduationCap, Handshake, Plus } from "@vittamhub/ui/icons";
 import Link from "next/link";
@@ -37,6 +37,7 @@ import { StandingPanel } from "@/components/dashboard/founder/StandingPanel";
 import { VisibilitySettingsCard } from "@/components/dashboard/founder/VisibilitySettingsCard";
 import { STAGE_LABEL, VERIFICATION_VARIANT } from "@/components/dashboard/founder/startup-labels";
 import { isNotFoundError } from "@/lib/utils";
+import { canSeeRole } from "@/lib/visibility";
 
 /**
  * The founder's home. Reads top to bottom as: what to do next and where you
@@ -46,10 +47,10 @@ import { isNotFoundError } from "@/lib/utils";
  */
 export default function FounderDashboardPage() {
   const { data: user } = useCurrentUser();
-  // Until investor sign-up opens there is nobody real to reach, so the home
-  // leads with the profile and mentorship. Demo accounts keep the investor
-  // side as a preview, with demo investors.
-  const investorsLive = isSignupOpen(UserRole.INVESTOR) || !!user?.isDemo;
+  // Until founders can reach investors (FOUNDER_VISIBLE_ROLES) the home leads
+  // with the profile and mentorship. Demo accounts keep the investor side as a
+  // preview, with demo investors.
+  const investorsLive = !!user && canSeeRole(user, UserRole.INVESTOR);
   const { data: startup, isLoading: startupLoading, isError: startupFailed, error: startupError, refetch: refetchStartup } = useMyStartup();
   const { data: health } = useMyStartupHealth();
   const { data: benchmark } = useMyGrowthBenchmark();
@@ -190,7 +191,7 @@ export default function FounderDashboardPage() {
             {
               label: "Profile strength",
               value: strength ? `${strength.percent}%` : "…",
-              hint: strength && strength.percent < 100 ? (investorsLive ? "More detail, more investor interest" : "Get it ready before investors arrive") : "Everything investors look for",
+              hint: strength && strength.percent < 100 ? "More detail, more investor interest" : "Everything investors look for",
               href: "#profile-strength",
             },
           ]}
@@ -253,7 +254,7 @@ export default function FounderDashboardPage() {
               <GraduationCap className="h-6 w-6 text-brand-700 dark:text-brand-300" aria-hidden="true" />
               <h3 className="title-3">Find a mentor</h3>
               <p className="text-sm text-text-secondary">
-                Email the VittamHub team with what you need help with, and we&apos;ll introduce you to a mentor who fits your stage and sector.
+                Tell the VittamHub team what you need help with, and we&apos;ll match you with a mentor who fits, such as a professor from an IIM or IIT or an industry expert.
               </p>
               <Link href="/founder/mentorship" className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
                 How mentorship works <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -261,9 +262,9 @@ export default function FounderDashboardPage() {
             </Card>
             <Card className="flex flex-col gap-4">
               <Handshake className="h-6 w-6 text-brand-700 dark:text-brand-300" aria-hidden="true" />
-              <h3 className="title-3">Investors join soon</h3>
+              <h3 className="title-3">Investor connect opens soon</h3>
               <p className="text-sm text-text-secondary">
-                Investor sign-up opens after founders. When it does, you reach investors with a connect request carrying your summary and deck.
+                Investors can already find your startup in discovery. Soon you&apos;ll reach them with a connect request carrying your summary and deck.
               </p>
               <Link href="/founder/investors" className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
                 What&apos;s coming <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

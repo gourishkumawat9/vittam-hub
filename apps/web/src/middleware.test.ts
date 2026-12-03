@@ -1,7 +1,9 @@
+import { FOUNDER_VISIBLE_ROLES } from "@vittamhub/types";
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 
-import { SIGNED_IN_AREAS } from "@/lib/role-home";
+
+import { FOUNDER_VISIBLE_ROLE_NAMES, SIGNED_IN_AREAS } from "@/lib/role-home";
 
 import { config, middleware } from "./middleware";
 
@@ -45,15 +47,22 @@ describe("middleware", () => {
     expect(visit("/founder", founder)).toBeNull();
   });
 
-  it("sends founders from the mentor directory and sessions to mentorship by email", () => {
+  it("keeps the edge copy of who founders can see in step with the types package", () => {
+    expect([...FOUNDER_VISIBLE_ROLE_NAMES].sort()).toEqual([...FOUNDER_VISIBLE_ROLES].sort());
+  });
+
+  it("keeps founders out of the pages of members they can't see yet", () => {
     const founder = { vh_session: jwt({ role: "FOUNDER", exp: inAnHour }) };
     expect(visit("/mentors", founder)).toBe("/founder/mentorship");
     expect(visit("/mentors/bookings", founder)).toBe("/founder/mentorship");
+    expect(visit("/mentors/some-mentor-id", founder)).toBe("/founder/mentorship");
+    // Incubator and university pages decide in the page (demo founders still preview them).
+    expect(visit("/incubators", founder)).toBeNull();
     expect(visit("/founder/mentorship", founder)).toBeNull();
-    // A mentor's own profile still opens (it is linked from the community), and other roles keep the directory.
-    expect(visit("/mentors/some-mentor-id", founder)).toBeNull();
+    // Every other role keeps the directories.
     const incubator = { vh_session: jwt({ role: "INCUBATOR", exp: inAnHour }) };
     expect(visit("/mentors", incubator)).toBeNull();
+    expect(visit("/universities/some-id", incubator)).toBeNull();
   });
 
   it("lets admins open every area", () => {

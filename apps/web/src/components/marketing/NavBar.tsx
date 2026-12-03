@@ -32,7 +32,7 @@ const STARTUP_ITEMS: NavDropdownItem[] = [
 const INVESTOR_ITEMS: NavDropdownItem[] = [
   audienceItem("investors"),
   { label: "Investor profiles", href: "/#investors", description: "How investors appear on VittamHub" },
-  { label: "Investor early access", href: "/register?role=investor", description: "Investor sign-up opens soon" },
+  { label: "Register as investor", href: "/register?role=investor" },
 ];
 
 // The menu covers what VittamHub is focused on now: founders, investors,

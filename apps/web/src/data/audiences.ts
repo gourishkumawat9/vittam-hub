@@ -3,7 +3,7 @@ import { Award, BarChart3, Bell, Building2, CalendarClock, ClipboardList, Compas
 import type { IconComponent } from "@vittamhub/ui/icons";
 
 
-import type { EarlyAccessAudience } from "@/data/contact";
+import { TEAM_PHONE, type EarlyAccessAudience } from "@/data/contact";
 import type { PhotoName } from "@/data/photos";
 
 export type AudienceId = "founders" | "investors" | "mentors" | "incubators" | "universities";
@@ -12,8 +12,8 @@ export interface AudienceCapability {
   icon: IconComponent;
   title: string;
   description: string;
-  /** Built, but waiting on another role's sign-up (SIGNUP_OPEN_ROLES): labelled "Opening soon". */
-  soon?: boolean;
+  /** Built, but it needs founders to see this role, which they can't yet (FOUNDER_VISIBLE_ROLES): labelled "Opening soon" until then. */
+  opensWith?: UserRole;
 }
 
 export interface Audience {
@@ -83,19 +83,20 @@ export const AUDIENCES: Audience[] = [
       {
         icon: GraduationCap,
         title: "Mentor introductions",
-        description: "Tell the VittamHub team what you need help with and we introduce you to a mentor who fits. There's no limit on how often you ask.",
+        description:
+          "Tell the VittamHub team what you need help with and we match you with a mentor who fits, such as a professor from an IIM or IIT or an industry expert. There's no limit on how often you ask.",
       },
       {
         icon: Send,
         title: "Connect requests",
         description: "Reach an investor with a short introduction, your funding requirement and, if you like, a pitch deck, summary or demo link.",
-        soon: true,
+        opensWith: UserRole.INVESTOR,
       },
       {
         icon: Building2,
         title: "Incubators and universities",
         description: "Browse incubation and acceleration programmes with their eligibility and application windows, and university startup cells.",
-        soon: true,
+        opensWith: UserRole.INCUBATOR,
       },
       {
         icon: BarChart3,
@@ -112,24 +113,24 @@ export const AUDIENCES: Audience[] = [
       },
       {
         title: "Get support, then investors",
-        description: "Ask us for a mentor introduction today. When investor sign-up opens, send connect requests; chat and meetings open when one accepts.",
+        description: "Ask us for a mentor today. When investor connect opens, send connect requests; chat and meetings open when an investor accepts.",
       },
     ],
     faq: [
       {
         question: "Is VittamHub free for founders?",
         answer:
-          "Yes. The Free plan includes your profile, your Trust Score, mentor introductions and the community, and a monthly allowance of investor connect requests once investors join. Paid plans haven't launched, and every account will hear about them before anything changes.",
+          "Yes. The Free plan includes your profile, your Trust Score, mentor matching and the community, and a monthly allowance of investor connect requests once investor connect opens. Paid plans haven't launched, and every account will hear about them before anything changes.",
       },
       {
         question: "How do I find a mentor?",
         answer:
-          "For now, by email. Open Mentorship in your dashboard: it writes most of the email for you, with your stage and sector filled in. The VittamHub team reads every request and introduces you to a mentor who fits.",
+          `Through the VittamHub team, for now. Open Mentorship in your dashboard: it writes most of the email for you, with your stage and sector filled in, or call ${TEAM_PHONE.display}. We aim to match you with highly qualified mentors, such as professors from the IIMs and IITs and industry experts, based on what you need right now.`,
       },
       {
         question: "When can I reach investors?",
         answer:
-          "Investor sign-up opens after founders, so there are real startup profiles here before investors arrive. Build your profile now and it's ready the day they do.",
+          "Investors can already sign up and find startups in discovery. Sending them connect requests opens soon. Build your profile now: it's what investors see when they find you.",
       },
       {
         question: "Why can't I message an investor directly?",
@@ -175,6 +176,7 @@ export const AUDIENCES: Audience[] = [
         icon: Inbox,
         title: "Structured requests",
         description: "Each request arrives with an introduction, the funding requirement and any deck, summary or demo link. Accept, decline, ignore or ask for more.",
+        opensWith: UserRole.INVESTOR,
       },
       {
         icon: Bell,
@@ -195,6 +197,7 @@ export const AUDIENCES: Audience[] = [
         icon: MessageCircle,
         title: "Messages and meetings",
         description: "Once you accept a request, message the founder and schedule meetings without leaving VittamHub.",
+        opensWith: UserRole.INVESTOR,
       },
     ],
     steps: [
@@ -251,6 +254,7 @@ export const AUDIENCES: Audience[] = [
         icon: CalendarClock,
         title: "Session requests",
         description: "Founders tell you what they want to discuss and which times suit them. Accept or decline each request.",
+        opensWith: UserRole.MENTOR,
       },
       {
         icon: ClipboardList,
@@ -316,6 +320,7 @@ export const AUDIENCES: Audience[] = [
         icon: Compass,
         title: "Directory listing",
         description: "Appear in the incubator directory founders browse when they look for support at their stage.",
+        opensWith: UserRole.INCUBATOR,
       },
       {
         icon: Network,
@@ -376,6 +381,7 @@ export const AUDIENCES: Audience[] = [
         icon: Compass,
         title: "Directory listing",
         description: "Appear in the university directory founders browse.",
+        opensWith: UserRole.UNIVERSITY,
       },
       {
         icon: Network,

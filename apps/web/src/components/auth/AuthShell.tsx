@@ -14,7 +14,7 @@ export interface AuthShellProps {
 }
 
 const POINTS = [
-  "Free for founders, including ideas that aren't registered yet",
+  "Free to join for founders, investors, mentors, incubators and universities",
   "Verification is automated, with no manual review queue",
   "Founders reach investors through connect requests, never cold messages",
 ];

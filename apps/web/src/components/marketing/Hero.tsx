@@ -64,8 +64,8 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.16 }}
             className="max-w-lg text-lg text-text-secondary"
           >
-            Build your startup&apos;s profile before you&apos;ve registered a company. Get introduced to a mentor who fits,
-            share your progress with other founders, and be ready for investors as they join.
+            Build your startup&apos;s profile before you&apos;ve registered a company. Get matched with a mentor who fits,
+            share your progress with other founders, and get found by investors.
           </motion.p>
 
           <motion.div

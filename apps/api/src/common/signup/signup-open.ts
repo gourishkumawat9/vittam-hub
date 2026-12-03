@@ -2,8 +2,8 @@ import { isSignupOpen, signupOpenRolesFrom, type RegisterableRole } from "@vitta
 
 /**
  * The account types someone can sign up as right now: the SIGNUP_OPEN_ROLES
- * variable when it is set, else the launch list in @vittamhub/types (founders
- * only). Read on each call so a test or a host can change it without a rebuild.
+ * variable when it is set, else the launch list in @vittamhub/types. Read on
+ * each call so a test can change it without a rebuild.
  */
 export function signupOpenRoles(): readonly RegisterableRole[] {
   return signupOpenRolesFrom(process.env.SIGNUP_OPEN_ROLES);

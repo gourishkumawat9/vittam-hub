@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { roleHome, SIGNED_IN_AREAS } from "@/lib/role-home";
+import { founderRedirect, roleHome, SIGNED_IN_AREAS } from "@/lib/role-home";
 
 /**
  * Edge auth gate. Reads the short-lived session cookie set on login (see
@@ -19,16 +19,6 @@ const PREFIX_ROLES: Record<string, string[]> = {
   "/investor": ["INVESTOR", "ADMIN"],
   "/admin": ["ADMIN"],
 };
-
-/**
- * Founders find a mentor by email for now (the team introduces them; see
- * /founder/mentorship), so the mentor directory and session pages, which would
- * be empty until mentors can sign up, send them there instead.
- */
-const FOUNDER_MENTORSHIP = "/founder/mentorship";
-function isFounderMentorPage(pathname: string): boolean {
-  return pathname === "/mentors" || pathname === "/mentors/bookings" || pathname.startsWith("/mentors/bookings/");
-}
 
 /**
  * Reads `role` and `exp` from the session JWT without verifying it. That's
@@ -71,8 +61,10 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(roleHome(session.role), request.url));
   }
 
-  if (session?.role === "FOUNDER" && isFounderMentorPage(pathname)) {
-    return NextResponse.redirect(new URL(FOUNDER_MENTORSHIP, request.url));
+  // Founders don't see mentors yet (FOUNDER_VISIBLE_ROLES): mentor pages go to mentorship by email.
+  const hiddenFromFounder = session?.role === "FOUNDER" ? founderRedirect(pathname) : null;
+  if (hiddenFromFounder) {
+    return NextResponse.redirect(new URL(hiddenFromFounder, request.url));
   }
 
   if (isAuthRoute && session) {

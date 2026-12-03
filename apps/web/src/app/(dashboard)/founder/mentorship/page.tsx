@@ -6,7 +6,7 @@ import { Send } from "@vittamhub/ui/icons";
 import { useEffect, useState } from "react";
 
 import { PageHeader, SectionHeader } from "@/components/dashboard/PageHeader";
-import { mentorRequestBody, mentorRequestMailto, mentorRequestSubject, TEAM_EMAIL, type MentorRequestDetails } from "@/data/contact";
+import { mentorRequestBody, mentorRequestMailto, mentorRequestSubject, TEAM_EMAIL, TEAM_PHONE, type MentorRequestDetails } from "@/data/contact";
 import { INDUSTRY_LABEL, STAGE_LABEL } from "@/lib/startup-options";
 
 const STEPS = [
@@ -16,7 +16,7 @@ const STEPS = [
   },
   {
     title: "We find a fit",
-    description: "The VittamHub team reads every request and looks for a mentor whose experience matches your stage, sector and question.",
+    description: "The VittamHub team reads every request and looks for the mentor best placed to help with what you need right now.",
   },
   {
     title: "We introduce you",
@@ -30,17 +30,19 @@ const STEPS = [
 
 const NOTES = [
   "Asking costs nothing, and there's no limit on how often you ask.",
-  "Mentors are people the team knows and invites personally. There's no directory to browse yet.",
+  "There's no mentor directory to browse yet: the team makes each match.",
   "If a mentor charges for their time, you'll be told before you agree to meet.",
   "You'll hear back by email at the address you write from.",
 ];
 
 /**
- * Mentorship for founders, by email for now (the owner's call, December
- * 2026). Mentor sign-up hasn't opened, so instead of an empty directory a
- * founder writes to the team, who introduce them to a mentor that fits. The
- * in-app booking flow (MentorBookingRequest) stays in the code for when
- * mentors can join.
+ * Mentorship for founders, through the team for now (the owner's call,
+ * December 2026). Only founders can ask. Founders don't see mentors in the
+ * product yet (FOUNDER_VISIBLE_ROLES), so a founder writes or calls, and the
+ * team matches them with the mentor best placed to help. Nothing here claims
+ * mentors who aren't signed up: the page says who the team aims to match.
+ * The in-app booking flow (MentorBookingRequest) stays in the code for when
+ * founders can see mentors.
  */
 export default function FounderMentorshipPage() {
   const { data: user } = useCurrentUser();
@@ -72,16 +74,32 @@ export default function FounderMentorshipPage() {
       <PageHeader
         photo="conversation"
         title="Find a mentor"
-        description="Tell us what you're stuck on and we'll introduce you to a mentor who has been there. For now the VittamHub team makes every match by hand, by email."
+        description="Tell us what you're stuck on and we'll match you with the mentor best placed to help, based on what you need right now. For now the VittamHub team makes every match by hand."
         actions={
-          <Button asChild>
-            <a href={mentorRequestMailto(details)}>
-              <Send className="h-4 w-4" aria-hidden="true" />
-              Email your request
-            </a>
-          </Button>
+          <>
+            <Button asChild>
+              <a href={mentorRequestMailto(details)}>
+                <Send className="h-4 w-4" aria-hidden="true" />
+                Email your request
+              </a>
+            </Button>
+            <Button variant="secondary" asChild>
+              <a href={TEAM_PHONE.href}>Call {TEAM_PHONE.display}</a>
+            </Button>
+          </>
         }
       />
+
+      <section className="flex flex-col gap-4 rounded-card border border-brand-200 bg-gradient-to-br from-brand-50 to-surface p-6 dark:border-brand-800 dark:from-background-secondary sm:p-8" aria-labelledby="who-heading">
+        <h2 id="who-heading" className="heading-5">
+          Who we&apos;ll match you with
+        </h2>
+        <p className="body-3 max-w-3xl text-text-secondary">
+          We aim to match you with highly qualified mentors: professors from the IIMs and IITs, and industry experts who have built and run
+          companies in your space. Who you meet depends on where your startup is and what you need help with today, whether that&apos;s
+          validating an idea, pricing, hiring or getting ready to raise.
+        </p>
+      </section>
 
       <section className="flex flex-col gap-6" aria-labelledby="how-heading">
         <SectionHeader id="how-heading" title="How it works" />
@@ -142,6 +160,20 @@ export default function FounderMentorshipPage() {
               </li>
             ))}
           </ul>
+          <div className="flex flex-col gap-2 border-t border-border pt-4 text-sm">
+            <p className="font-semibold text-text-primary">Prefer to talk first?</p>
+            <p className="text-text-secondary">
+              Call{" "}
+              <a href={TEAM_PHONE.href} className="font-medium text-action-ink hover:underline">
+                {TEAM_PHONE.display}
+              </a>{" "}
+              or email{" "}
+              <a href={`mailto:${TEAM_EMAIL}`} className="break-all font-medium text-action-ink hover:underline">
+                {TEAM_EMAIL}
+              </a>
+              .
+            </p>
+          </div>
         </aside>
       </section>
     </div>

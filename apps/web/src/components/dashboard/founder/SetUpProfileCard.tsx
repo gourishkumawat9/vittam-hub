@@ -1,13 +1,14 @@
 "use client";
 
 import { useCurrentUser, useOnboardingState, useProfileStrength } from "@vittamhub/api-client";
-import { isSignupOpen, personalDetailsInputSchema, SIGNUP_SHARE_PERCENT, startupInfoStepSchema, UserRole } from "@vittamhub/types";
+import { personalDetailsInputSchema, SIGNUP_SHARE_PERCENT, startupInfoStepSchema, UserRole } from "@vittamhub/types";
 import { Button, Card, Skeleton } from "@vittamhub/ui";
 import { CheckCircle2, Circle, Rocket } from "@vittamhub/ui/icons";
 import Link from "next/link";
 
 import { StrengthBar } from "@/components/onboarding/ProfileStrengthMeter";
 import { cn } from "@/lib/utils";
+import { canSeeRole } from "@/lib/visibility";
 
 /** What a published startup profile opens up. Each line is something the dashboard or the API really gates on it. */
 const UNLOCKS = [
@@ -16,11 +17,11 @@ const UNLOCKS = [
   "Get investor matches, a Trust Score and profile analytics",
 ];
 
-/** The same, while investor sign-up hasn't opened (SIGNUP_OPEN_ROLES): nothing here promises an investor who isn't on the platform yet. */
+/** The same, while founders can't reach investors yet (FOUNDER_VISIBLE_ROLES): investors can already find the startup, but there are no requests or matches. */
 const UNLOCKS_BEFORE_INVESTORS = [
   "A public startup page you can share with anyone",
+  "Let investors find your startup in Discover and search",
   "Your Trust Score and profile analytics",
-  "A profile that's ready the day investors join",
 ];
 
 /**
@@ -36,7 +37,7 @@ const UNLOCKS_BEFORE_INVESTORS = [
 export function SetUpProfileCard() {
   const { data: onboarding, isLoading } = useOnboardingState();
   const { data: user } = useCurrentUser();
-  const unlocks = isSignupOpen(UserRole.INVESTOR) || user?.isDemo ? UNLOCKS : UNLOCKS_BEFORE_INVESTORS;
+  const unlocks = canSeeRole(user, UserRole.INVESTOR) ? UNLOCKS : UNLOCKS_BEFORE_INVESTORS;
   const { data: strength } = useProfileStrength();
   const draft = onboarding?.draft ?? {};
 

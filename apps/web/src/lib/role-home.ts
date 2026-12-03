@@ -18,6 +18,29 @@ export function roleHome(role: string): string {
 }
 
 /**
+ * The other roles founders can see in the product today. A plain-string copy
+ * of FOUNDER_VISIBLE_ROLES in @vittamhub/types (middleware.test.ts checks the
+ * two agree), for the edge middleware.
+ */
+export const FOUNDER_VISIBLE_ROLE_NAMES: readonly string[] = [];
+
+/**
+ * Pages of roles founders can't see yet, and where a founder opening one goes
+ * instead. Mentor pages go to mentorship by email, for every founder. (The
+ * incubator and university pages decide in the page, since demo founders
+ * still see those as a preview: hooks/useHiddenFromViewer.)
+ */
+export const FOUNDER_HIDDEN_PAGES: { role: string; matches: (pathname: string) => boolean; redirectTo: string }[] = [
+  { role: "MENTOR", matches: (path) => path === "/mentors" || path.startsWith("/mentors/"), redirectTo: "/founder/mentorship" },
+];
+
+/** Where a founder opening `pathname` is sent instead, while that part is hidden from founders; null when it isn't. */
+export function founderRedirect(pathname: string): string | null {
+  const hidden = FOUNDER_HIDDEN_PAGES.find((page) => !FOUNDER_VISIBLE_ROLE_NAMES.includes(page.role) && page.matches(pathname));
+  return hidden?.redirectTo ?? null;
+}
+
+/**
  * Where each role changes what its public profile says. For everyone but
  * investors that is the sign-up wizard, which reopens with the saved answers.
  */

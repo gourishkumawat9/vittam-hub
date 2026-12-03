@@ -3,9 +3,9 @@ import { Check } from "@vittamhub/ui/icons";
 import { cn } from "@/lib/utils";
 
 /**
- * A part of the platform that opens after founders (SIGNUP_OPEN_ROLES): says
- * plainly that it isn't open yet, how it will work, and what a founder can do
- * now. Takes the place of a directory that would otherwise sit empty.
+ * A part of the platform founders can't see yet (FOUNDER_VISIBLE_ROLES): says
+ * plainly that it isn't open to them yet, how it will work, and what a founder
+ * can do now. Takes the place of a directory a founder can't browse yet.
  */
 export function ComingSoonPanel({
   title,

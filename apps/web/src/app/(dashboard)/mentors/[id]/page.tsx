@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useBookMentor, useMentor } from "@vittamhub/api-client";
-import { createMentorBookingInputSchema, isSignupOpen, SessionType, UserRole, type CreateMentorBookingInput } from "@vittamhub/types";
+import { createMentorBookingInputSchema, foundersCanSee, SessionType, UserRole, type CreateMentorBookingInput } from "@vittamhub/types";
 import { Avatar, Badge, Button, Card, Dialog, ErrorState, Select, Skeleton, Textarea, Input } from "@vittamhub/ui";
 import { Briefcase, CalendarClock, CheckCircle2, Clock, Languages, MonitorSmartphone, Rocket, Star, Wallet } from "@vittamhub/ui/icons";
 import Link from "next/link";
@@ -101,10 +101,11 @@ const SESSION_TYPE_HINT: Record<string, string> = {
 };
 
 /**
- * In-app session requests open with mentor sign-up. Until then a founder asks
- * the VittamHub team, who introduce them by email (/founder/mentorship).
+ * In-app session requests open when founders can see mentors
+ * (FOUNDER_VISIBLE_ROLES). Until then a founder asks the VittamHub team, who
+ * match them with a mentor by email (/founder/mentorship).
  */
-const BOOKING_OPEN = isSignupOpen(UserRole.MENTOR);
+const BOOKING_OPEN = foundersCanSee(UserRole.MENTOR);
 
 const HOW_IT_WORKS = BOOKING_OPEN
   ? [

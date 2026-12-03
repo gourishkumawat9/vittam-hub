@@ -7,10 +7,16 @@ describe("signupPersonaFrom", () => {
     else process.env.SIGNUP_OPEN_ROLES = opened;
   });
 
-  it("at launch, accepts founder personas only", () => {
+  it("by default, accepts every persona that can sign up", () => {
     delete process.env.SIGNUP_OPEN_ROLES;
+    for (const persona of ["STUDENT", "EXPLORER", "STARTUP_FOUNDER", "INVESTMENT_FIRM", "MENTOR", "INCUBATOR", "INSTITUTION"]) {
+      expect(signupPersonaFrom(persona)).toBe(persona);
+    }
+  });
+
+  it("refuses a persona whose sign-up is closed", () => {
+    process.env.SIGNUP_OPEN_ROLES = "FOUNDER";
     expect(signupPersonaFrom("STUDENT")).toBe("STUDENT");
-    expect(signupPersonaFrom("EXPLORER")).toBe("EXPLORER");
     expect(signupPersonaFrom("STARTUP_FOUNDER")).toBe("STARTUP_FOUNDER");
     expect(signupPersonaFrom("INVESTMENT_FIRM")).toBeUndefined();
     expect(signupPersonaFrom("MENTOR")).toBeUndefined();

@@ -1,3 +1,4 @@
+import { foundersCanSee, UserRole } from "@vittamhub/types";
 import { GraduationCap, Handshake, IdCard, Users } from "@vittamhub/ui/icons";
 import type { IconComponent } from "@vittamhub/ui/icons";
 
@@ -15,7 +16,7 @@ export interface PlatformFeature {
   link: { label: string; href: string };
   /** The real screen shown beside it on the home page. */
   image: ProductShotImage;
-  /** Set while the feature waits on a role whose sign-up hasn't opened (SIGNUP_OPEN_ROLES): shown as a label beside the title. */
+  /** Set while the feature needs founders to see another role, which they can't yet (FOUNDER_VISIBLE_ROLES): shown as a label beside the title. */
   soon?: string;
 }
 
@@ -24,8 +25,8 @@ export interface PlatformFeature {
  * owner's call, November 2026): startups, investors, mentors and the founder
  * community. Paused or not yet live work (Startup Passport, the timeline,
  * incubator and university tools) is left out until it ships. Investor
- * connect is built but waits for investor sign-up, so it says so; mentorship
- * runs by email introductions until mentors can sign up (December 2026).
+ * connect is built but founders can't use it yet, so it says so; mentorship
+ * runs through the team until founders can see mentors (December 2026).
  */
 export const PLATFORM_FEATURES: PlatformFeature[] = [
   {
@@ -44,9 +45,9 @@ export const PLATFORM_FEATURES: PlatformFeature[] = [
   {
     id: "investors",
     title: "Investor connect",
-    description: "Investor sign-up opens after founders. Then you find investors by stage, industry and cheque size, and reach them with a connect request, not a cold email.",
+    description: "Investors can already find your startup in discovery. Soon you'll find them by stage, industry and cheque size, and reach them with a connect request, not a cold email.",
     icon: Handshake,
-    soon: "Opening soon",
+    soon: foundersCanSee(UserRole.INVESTOR) ? undefined : "Opening soon",
     points: [
       "Investors ranked by how well their stage, industry and ticket size fit you",
       "A connect request carries your summary, your raise and, if you like, your deck",
@@ -58,11 +59,11 @@ export const PLATFORM_FEATURES: PlatformFeature[] = [
   {
     id: "mentorship",
     title: "Mentorship",
-    description: "Tell the VittamHub team what you need help with, and we introduce you to a mentor who has built in your space.",
+    description: "Tell the VittamHub team what you need help with, and we match you with a mentor, such as a professor from an IIM or IIT or an industry expert.",
     icon: GraduationCap,
     points: [
       "Write to us from your dashboard: your stage and sector are filled in, you add the question",
-      "We find a mentor who fits and introduce you both by email",
+      "We find the mentor best placed to help with what you need now, and introduce you",
       "You agree on a time and meet. There's no limit on how often you ask",
     ],
     link: { label: "How it works for founders", href: "/for/founders" },

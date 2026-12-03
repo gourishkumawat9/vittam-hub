@@ -108,15 +108,22 @@ describe("AuthService", () => {
       expect(result.user).toBeDefined();
     });
 
-    it("at launch, refuses sign-up for an account type that isn't open yet, before creating anything", async () => {
-      const { service, prisma } = setup();
-      await expect(
-        service.register(
-          { email: "fund@example.com", password: PASSWORD, fullName: "Fund", role: "INVESTOR", acceptedTerms: true },
-          META,
-        ),
-      ).rejects.toBeInstanceOf(ForbiddenException);
-      expect(prisma.user.create).not.toHaveBeenCalled();
+    it("refuses sign-up for an account type that is closed, before creating anything", async () => {
+      const opened = process.env.SIGNUP_OPEN_ROLES;
+      process.env.SIGNUP_OPEN_ROLES = "FOUNDER";
+      try {
+        const { service, prisma } = setup();
+        await expect(
+          service.register(
+            { email: "fund@example.com", password: PASSWORD, fullName: "Fund", role: "INVESTOR", acceptedTerms: true },
+            META,
+          ),
+        ).rejects.toBeInstanceOf(ForbiddenException);
+        expect(prisma.user.create).not.toHaveBeenCalled();
+      } finally {
+        if (opened === undefined) delete process.env.SIGNUP_OPEN_ROLES;
+        else process.env.SIGNUP_OPEN_ROLES = opened;
+      }
     });
 
     it("rejects a duplicate email with 409 Conflict", async () => {
@@ -416,13 +423,20 @@ describe("AuthService", () => {
       expect(created.passwordHash).toBeUndefined();
     });
 
-    it("at launch, creates no account for an account type that isn't open yet", async () => {
-      const { service, prisma, usersService } = setup();
-      usersService.findByOAuthAccount.mockResolvedValue(null);
-      usersService.findByEmail.mockResolvedValue(null);
+    it("creates no account for an account type that is closed", async () => {
+      const opened = process.env.SIGNUP_OPEN_ROLES;
+      process.env.SIGNUP_OPEN_ROLES = "FOUNDER";
+      try {
+        const { service, prisma, usersService } = setup();
+        usersService.findByOAuthAccount.mockResolvedValue(null);
+        usersService.findByEmail.mockResolvedValue(null);
 
-      await expect(service.findOrCreateOAuthUser(GOOGLE_PROFILE, META, "INVESTMENT_FIRM")).rejects.toMatchObject({ reason: "oauth_no_account" });
-      expect(prisma.user.create).not.toHaveBeenCalled();
+        await expect(service.findOrCreateOAuthUser(GOOGLE_PROFILE, META, "INVESTMENT_FIRM")).rejects.toMatchObject({ reason: "oauth_no_account" });
+        expect(prisma.user.create).not.toHaveBeenCalled();
+      } finally {
+        if (opened === undefined) delete process.env.SIGNUP_OPEN_ROLES;
+        else process.env.SIGNUP_OPEN_ROLES = opened;
+      }
     });
 
     it("sends a new person to pick an account type instead of creating one when they started from the login page", async () => {

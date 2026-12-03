@@ -1,7 +1,7 @@
 "use client";
 
 import { useCurrentUser } from "@vittamhub/api-client";
-import { isSignupOpen, UserRole } from "@vittamhub/types";
+import { foundersCanSee, UserRole } from "@vittamhub/types";
 import { BarChart3, Bookmark, Briefcase, Building2, Calendar, CalendarClock, ChevronDown, Compass, FolderLock, GraduationCap, Handshake, Inbox, Kanban, LayoutDashboard, MessageCircle, Network, School, Search, Settings, Shield, Target, UserRound, Users } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,7 +12,7 @@ type NavItem = {
   href: string;
   label: string;
   icon: typeof LayoutDashboard;
-  /** Marked "Soon" while sign-up for this role hasn't opened (SIGNUP_OPEN_ROLES): the page explains what's coming. */
+  /** Marked "Soon" while founders can't see this role yet (FOUNDER_VISIBLE_ROLES): the page explains what's coming. */
   opensWith?: UserRole;
 };
 type NavGroup = { label?: string; items: NavItem[]; /** Folded away until opened, or until one of its pages is open. */ collapsible?: boolean };
@@ -124,7 +124,7 @@ function NavLink({ item, active, onNavigate }: { item: NavItem; active: boolean;
     >
       <item.icon className={cn("h-4 w-4 shrink-0", active ? "text-brand-700 dark:text-brand-300" : "")} aria-hidden="true" />
       <span className="truncate">{item.label}</span>
-      {item.opensWith && !isSignupOpen(item.opensWith) && (
+      {item.opensWith && !foundersCanSee(item.opensWith) && (
         <span className="ml-auto shrink-0 rounded-md border border-border px-1.5 text-[11px] font-medium leading-5 text-text-secondary">Soon</span>
       )}
     </Link>

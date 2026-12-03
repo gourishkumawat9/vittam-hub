@@ -1,6 +1,7 @@
 "use client";
 
 import { useCurrentUser, useIncubator } from "@vittamhub/api-client";
+import { UserRole } from "@vittamhub/types";
 import { Avatar, Badge, Button, Card, ErrorState, Skeleton } from "@vittamhub/ui";
 import { CheckCircle2, ExternalLink, Globe, Layers, Rocket, Users } from "@vittamhub/ui/icons";
 import Link from "next/link";
@@ -12,6 +13,7 @@ import { PanelTitle } from "@/components/dashboard/PageHeader";
 import { StatStrip } from "@/components/dashboard/StatStrip";
 import { ProgrammeList } from "@/components/dashboard/incubator/ProgrammeList";
 import { KIND_LABEL, industryLabel, openCallCount, programmeStatus, sortProgrammes } from "@/components/dashboard/incubator/programmes";
+import { useHiddenFromViewer } from "@/hooks/useHiddenFromViewer";
 import { externalHref } from "@/lib/safe-url";
 
 const HOW_TO_APPLY = [
@@ -29,6 +31,9 @@ export default function IncubatorDetailPage() {
   const params = useParams<{ id: string }>();
   const { data: incubator, isLoading, isError } = useIncubator(params.id);
   const { data: user } = useCurrentUser();
+  const hidden = useHiddenFromViewer(UserRole.INCUBATOR, "/incubators");
+
+  if (hidden) return null;
 
   if (isLoading) {
     return (

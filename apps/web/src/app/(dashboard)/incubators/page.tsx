@@ -1,7 +1,7 @@
 "use client";
 
 import { useCurrentUser, useIncubators } from "@vittamhub/api-client";
-import { IncubatorKind, isSignupOpen, UserRole } from "@vittamhub/types";
+import { IncubatorKind, UserRole } from "@vittamhub/types";
 import type { IncubatorSearchFilters } from "@vittamhub/types";
 import { Avatar, Badge, Button, Card, EmptyState, Input } from "@vittamhub/ui";
 import { ArrowRight, Building2, CalendarRange, Search } from "@vittamhub/ui/icons";
@@ -14,6 +14,7 @@ import { ComingSoonPanel, DemoPreviewNote } from "@/components/dashboard/ComingS
 import { PageHeader } from "@/components/dashboard/PageHeader";
 import { KIND_LABEL, industryLabel, programmeStatus, sortProgrammes } from "@/components/dashboard/incubator/programmes";
 import { cn } from "@/lib/utils";
+import { canSeeRole } from "@/lib/visibility";
 
 const KIND_TABS: { label: string; value: IncubatorKind[] | undefined }[] = [
   { label: "All", value: undefined },
@@ -28,19 +29,18 @@ const KIND_TABS: { label: string; value: IncubatorKind[] | undefined }[] = [
 export default function IncubatorsDirectoryPageGate() {
   const { data: user } = useCurrentUser();
   if (!user) return <CardGridSkeleton />;
-  const open = isSignupOpen(UserRole.INCUBATOR);
-  // Founders see what's coming until sign-up opens; the shared demo accounts (and other roles) keep the directory as a preview.
-  if (!open && !user.isDemo && user.role === UserRole.FOUNDER) return <ComingSoon />;
-  return <IncubatorsDirectoryPage preview={!open && !!user.isDemo} />;
+  // Founders see what's coming until they can see incubators (FOUNDER_VISIBLE_ROLES); demo accounts and other roles keep the directory.
+  if (!canSeeRole(user, UserRole.INCUBATOR)) return <ComingSoon />;
+  return <IncubatorsDirectoryPage preview={!canSeeRole({ role: user.role }, UserRole.INCUBATOR)} />;
 }
 
 function ComingSoon() {
   return (
     <div className="flex flex-col gap-12">
-      <PageHeader photo="planningWall" title="Incubators and accelerators" description="Incubator and accelerator sign-up opens soon. VittamHub is open to founders first." />
+      <PageHeader photo="planningWall" title="Incubators and accelerators" description="The incubator and accelerator directory opens to founders soon." />
       <ComingSoonPanel
-        title="Programmes join VittamHub next"
-        description={<p>When they do, you&apos;ll see which incubators and accelerators are taking applications, who can apply and until when, and apply through their own form.</p>}
+        title="Programmes open to founders soon"
+        description={<p>When it opens, you&apos;ll see which incubators and accelerators are taking applications, who can apply and until when, and apply through their own form.</p>}
         howItWillWork={[
           "Each programme lists its focus, eligibility, duration and application window.",
           "You can filter by incubator or accelerator, and by what they focus on.",
@@ -77,7 +77,7 @@ function IncubatorsDirectoryPage({ preview }: { preview: boolean }) {
         description="Programmes that take startups in. Each page shows when applications open, how long the programme runs and who can apply."
       />
 
-      {preview && <DemoPreviewNote>A preview on a demo account: these are demo programmes, not real ones. Sign-up for real incubators and accelerators opens soon.</DemoPreviewNote>}
+      {preview && <DemoPreviewNote>A preview on a demo account: these are demo programmes, not real ones. This directory opens to real founders soon.</DemoPreviewNote>}
 
       <Card className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-sm">
