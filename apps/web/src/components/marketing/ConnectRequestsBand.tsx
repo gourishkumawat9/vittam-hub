@@ -16,12 +16,12 @@ const POINTS = [
 function ExampleRequest() {
   return (
     <figure className="rounded-card border border-border bg-surface p-6 shadow-xl lg:p-8">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-4">
         <span className="text-xs font-semibold uppercase tracking-[0.14em] text-text-secondary">Connect request</span>
         <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-text-secondary">Example</span>
       </div>
 
-      <div className="mt-5 flex items-center gap-3">
+      <div className="mt-6 flex items-center gap-4">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-100 font-heading text-sm font-bold text-brand-700">
           ES
         </span>
@@ -56,8 +56,8 @@ function ExampleRequest() {
         </div>
       </dl>
 
-      <div className="mt-7 grid grid-cols-3 gap-2 border-t border-border pt-5 text-center text-xs font-semibold" aria-hidden="true">
-        <span className="rounded-button bg-brand-primary px-2 py-2.5 text-white">Accept</span>
+      <div className="mt-8 grid grid-cols-3 gap-2 border-t border-border pt-6 text-center text-xs font-semibold" aria-hidden="true">
+        <span className="rounded-button bg-action px-2 py-2.5 text-white hover:bg-action-hover">Accept</span>
         <span className="rounded-button border border-border px-2 py-2.5 text-text-primary">Ask for more</span>
         <span className="rounded-button border border-border px-2 py-2.5 text-text-primary">Decline</span>
       </div>
@@ -78,7 +78,7 @@ export function ConnectRequestsBand() {
       <div className="mx-auto grid max-w-content items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
         <div className="flex flex-col items-start gap-6">
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-primary">Smart connect requests</span>
-          <h2 className="font-heading text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
+          <h2 className="font-display text-3xl font-medium tracking-tight text-text-primary sm:text-4xl">
             No cold messages. Every introduction comes with context.
           </h2>
           <p className="text-lg leading-relaxed text-text-secondary">
@@ -86,15 +86,15 @@ export function ConnectRequestsBand() {
             and, if they like, a pitch deck, summary or demo link. The investor accepts, declines or ignores it, and chat and meetings
             open only after they accept.
           </p>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-4">
             {POINTS.map((point) => (
-              <li key={point} className="flex items-start gap-3 text-sm text-text-primary">
+              <li key={point} className="flex items-start gap-4 text-sm text-text-primary">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" aria-hidden="true" />
                 {point}
               </li>
             ))}
           </ul>
-          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-2 flex flex-col gap-4 sm:flex-row">
             <Link href="/register?role=founder" className={cta.primary}>
               Start as a founder
             </Link>

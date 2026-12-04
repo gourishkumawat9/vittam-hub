@@ -5,7 +5,7 @@
  * error screen. It does not cache pages, data or assets for normal use, so
  * people always get the live site when it's reachable.
  */
-const CACHE = "vh-offline-v1";
+const CACHE = "vh-offline-v2";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL, "/brand/vittamhub-logo.png"];
 const HOST_UNAVAILABLE = [502, 503, 504];

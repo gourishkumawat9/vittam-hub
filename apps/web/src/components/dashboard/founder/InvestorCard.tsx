@@ -24,7 +24,7 @@ export function InvestorCard({
   const responseHours = investor.metrics?.avgResponseTimeHours;
   return (
     <Card className="flex h-full flex-col gap-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <h3 className="title-3 truncate">{investor.owner.fullName}</h3>
@@ -58,7 +58,7 @@ export function InvestorCard({
         </p>
       )}
 
-      <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+      <div className="mt-auto flex items-center justify-between gap-4 pt-2">
         <span className="flex flex-col">
           <span className="caption-5">Ticket size</span>
           <span className="font-numeric text-sm font-semibold text-text-primary">

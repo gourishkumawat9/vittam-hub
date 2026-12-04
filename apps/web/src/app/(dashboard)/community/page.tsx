@@ -199,11 +199,11 @@ function CommentsSection({ postId }: { postId: string }) {
   };
 
   return (
-    <div className="flex flex-col gap-3 border-t border-border pt-4">
+    <div className="flex flex-col gap-4 border-t border-border pt-4">
       {isLoading && <ListRowsSkeleton count={2} />}
       {comments?.length === 0 && <p className="text-sm text-text-secondary">No comments yet.</p>}
       {comments?.map((comment) => (
-        <div key={comment.id} className="flex gap-3">
+        <div key={comment.id} className="flex gap-4">
           <Avatar size="sm" name={comment.author.fullName} src={externalHref(comment.author.avatarUrl)} />
           <div className="min-w-0 flex-1">
             <p className="text-sm">
@@ -255,7 +255,7 @@ function PollBlock({ post, isAuthor }: { post: PostWithRelations; isAuthor: bool
             )}
           >
             {showResults && <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-brand-100" style={{ width: `${pct}%` }} />}
-            <span className="relative flex items-center justify-between gap-3">
+            <span className="relative flex items-center justify-between gap-4">
               <span className="flex min-w-0 items-center gap-2">
                 {option.votedByMe && <Check className="h-4 w-4 shrink-0 text-brand-primary" aria-label="Your vote" />}
                 <span className="break-words">{option.label}</span>
@@ -278,7 +278,7 @@ function EventBlock({ post }: { post: PostWithRelations }) {
   const link = externalHref(post.eventUrl);
 
   return (
-    <div className="flex flex-col gap-3 rounded-button border border-border bg-background-secondary px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-4 rounded-button border border-border bg-background-secondary px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 flex-col gap-1.5 text-sm text-text-secondary">
         {post.eventStartsAt && (
           <span className="flex items-center gap-2 font-medium text-text-primary">
@@ -293,13 +293,13 @@ function EventBlock({ post }: { post: PostWithRelations }) {
           </span>
         )}
         {link && (
-          <a href={link} target="_blank" rel="noopener noreferrer nofollow" className="flex items-center gap-2 text-brand-primary hover:underline">
+          <a href={link} target="_blank" rel="noopener noreferrer nofollow" className="flex items-center gap-2 text-action-ink hover:underline">
             <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
             Event link
           </a>
         )}
       </div>
-      <div className="flex shrink-0 items-center gap-3">
+      <div className="flex shrink-0 items-center gap-4">
         <span className="text-xs text-text-secondary">{post._count.rsvps} going</span>
         <Button
           size="sm"
@@ -331,8 +331,8 @@ function PostCard({ post, currentUserId, canModerate }: { post: PostWithRelation
 
   return (
     <Card className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-4">
           <Avatar name={post.author.fullName} src={externalHref(post.author.avatarUrl)} />
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-text-primary">{post.author.fullName}</p>
@@ -436,8 +436,8 @@ function Composer({ name, avatarUrl, role, onCompose }: { name: string; avatarUr
     { type: "EVENT", label: "Event", icon: CalendarDays },
   ];
   return (
-    <Card className="flex flex-col gap-3">
-      <div className="flex items-center gap-3">
+    <Card className="flex flex-col gap-4">
+      <div className="flex items-center gap-4">
         <Avatar name={name} src={avatarUrl} size="md" />
         <button
           type="button"
@@ -447,7 +447,7 @@ function Composer({ name, avatarUrl, role, onCompose }: { name: string; avatarUr
           Share progress or ask the community a question…
         </button>
       </div>
-      <div className="flex flex-wrap gap-1 border-t border-border pt-3">
+      <div className="flex flex-wrap gap-1 border-t border-border pt-4">
         {quick.map((item) => (
           <button
             key={item.type}
@@ -477,11 +477,11 @@ function UpcomingEventsCard() {
     <Card className="flex flex-col gap-4">
       <PanelTitle icon={CalendarDays} title="Upcoming events" />
       {events.length > 0 ? (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-4">
           {events.map((event) => {
             const when = new Date(event.eventStartsAt!);
             return (
-              <li key={event.id} className="flex items-start gap-3">
+              <li key={event.id} className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-button bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200">
                   <span className="text-[10px] font-semibold uppercase leading-none">{when.toLocaleDateString(undefined, { month: "short" })}</span>
                   <span className="font-numeric text-base font-bold leading-tight">{when.getDate()}</span>
@@ -553,13 +553,14 @@ export default function CommunityPage() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <PageHeader
+        photo="communityMeetup"
         title="Community"
         description="Updates, questions, polls and events from founders, mentors and investors on VittamHub."
         actions={<Button onClick={() => compose("FOUNDER_POST")}>Create post</Button>}
       />
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        <div className="flex min-w-0 flex-col gap-5 lg:col-span-8">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-8">
           {user && <Composer name={user.fullName} avatarUrl={user.avatarUrl} role={user.role} onCompose={compose} />}
 
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter posts">
@@ -610,7 +611,7 @@ export default function CommunityPage() {
                 ))}
               </div>
               {data && data.totalPages > 1 && (
-                <nav className="flex items-center justify-between gap-3" aria-label="Feed pages">
+                <nav className="flex items-center justify-between gap-4" aria-label="Feed pages">
                   <Button variant="secondary" size="sm" disabled={data.page <= 1} onClick={() => goToPage(data.page - 1)}>
                     Newer
                   </Button>
@@ -650,19 +651,19 @@ export default function CommunityPage() {
 
         <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:col-span-4" aria-label="Around the community">
           <UpcomingEventsCard />
-          <Card className="flex flex-col gap-3">
+          <Card className="flex flex-col gap-4">
             <PanelTitle icon={BookOpen} title="How this community works" />
             <ul className="flex flex-col gap-2">
               {GUIDELINES.map((line) => (
                 <li key={line} className="flex items-start gap-2 caption-2 text-text-primary">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden="true" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                   {line}
                 </li>
               ))}
             </ul>
           </Card>
           {user?.role === "FOUNDER" && (
-            <Card className="flex flex-col gap-3 bg-gradient-to-br from-brand-50 to-brand-100 dark:from-brand-950 dark:to-background-secondary">
+            <Card className="flex flex-col gap-4 bg-gradient-to-br from-brand-50 to-brand-100 dark:from-brand-950 dark:to-background-secondary">
               <p className="title-3">Want a second opinion?</p>
               <p className="caption-2">Mentors take one question at a time. Send a request and they set the time.</p>
               <Button size="sm" variant="secondary" className="w-fit" asChild>

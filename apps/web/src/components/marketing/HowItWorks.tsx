@@ -14,9 +14,9 @@ export interface Step {
 
 const STEPS: (Step & { icon: IconComponent })[] = [
   { title: "Create your startup", description: "Four short steps: about you, your startup, what you need, publish.", icon: IdCard },
-  { title: "Find a mentor", description: "Request a session with someone who has done it before.", icon: GraduationCap },
-  { title: "Get discovered", description: "Appear in discovery, matched to investors who back your stage.", icon: Compass },
-  { title: "Connect with investors", description: "Send connect requests and track every reply in one place.", icon: Handshake },
+  { title: "Find a mentor", description: "Tell us what you need and we'll match you with someone who has done it before.", icon: GraduationCap },
+  { title: "Get discovered", description: "Your profile is listed in discovery, where investors browse startups by stage.", icon: Compass },
+  { title: "Connect with investors", description: "Opening soon: send connect requests and track every reply in one place.", icon: Handshake },
 ];
 
 /** Numbered steps in a row, each under a thin blue rule. Used on every audience page. */
@@ -30,7 +30,7 @@ export function StepsRow({ steps }: { steps: Step[] }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.4, delay: index * 0.1 }}
-          className="flex flex-col gap-3 border-t-2 border-brand-primary pt-5"
+          className="flex flex-col gap-4 border-t-2 border-brand-primary pt-6"
         >
           <span className="font-numeric text-sm font-semibold text-brand-primary">Step {index + 1}</span>
           <h3 className="font-heading text-lg font-bold text-text-primary">{step.title}</h3>
@@ -55,10 +55,10 @@ export function HowItWorks() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="flex flex-1 items-start gap-4 rounded-card border border-border bg-surface p-5 shadow-sm lg:flex-col lg:items-center lg:gap-3 lg:p-6 lg:text-center"
+                className="flex flex-1 items-start gap-4 rounded-card border border-border bg-surface p-6 shadow-sm lg:flex-col lg:items-center lg:gap-4 lg:p-6 lg:text-center"
               >
                 <step.icon className="h-8 w-8 shrink-0 text-brand-primary" aria-hidden="true" />
-                <span className="flex flex-col gap-1 lg:items-center lg:gap-3">
+                <span className="flex flex-col gap-1 lg:items-center lg:gap-4">
                   <span className="font-numeric text-xs font-bold text-brand-primary">STEP {index + 1}</span>
                   <h3 className="font-heading text-base font-semibold text-text-primary">{step.title}</h3>
                   <p className="text-sm text-text-secondary">{step.description}</p>

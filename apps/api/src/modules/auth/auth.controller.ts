@@ -92,6 +92,7 @@ export class AuthController {
   @ApiOperation({ summary: "Create an account (any self-registerable role)" })
   async register(@Body() input: RegisterInput, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
     const { accessToken, refreshToken, user } = await this.authService.register(input, this.requestMeta(req));
+    await this.endReplacedSession(req);
     this.setSessionCookies(res, accessToken, refreshToken, false);
     return { user: withHasPassword(user), requiresEmailVerification: true };
   }
@@ -109,6 +110,7 @@ export class AuthController {
       return { mfaRequired: true, challengeToken: result.challengeToken };
     }
 
+    await this.endReplacedSession(req);
     this.setSessionCookies(res, result.accessToken, result.refreshToken, input.rememberMe);
     return { mfaRequired: false, user: withHasPassword(result.user) };
   }
@@ -129,6 +131,7 @@ export class AuthController {
       input.code,
       this.requestMeta(req),
     );
+    await this.endReplacedSession(req);
     this.setSessionCookies(res, accessToken, refreshToken, rememberMe);
     return { user: withHasPassword(user) };
   }
@@ -399,6 +402,7 @@ export class AuthController {
       return;
     }
 
+    await this.endReplacedSession(req);
     this.setSessionCookies(res, result.accessToken, result.refreshToken, false);
     // /onboarding routes each role to its own place; /founder sent investors
     // and every other role to the founder dashboard.
@@ -416,6 +420,16 @@ export class AuthController {
   private hashCookie(rawToken: string | undefined): string {
     if (!rawToken) return "";
     return createHash("sha256").update(rawToken).digest("hex");
+  }
+
+  /**
+   * Signing in or signing up on a browser that is still signed in (someone
+   * moving from their investor account to their startup one) replaces that
+   * session's cookies. End that session on the server too, so it doesn't stay
+   * live in the other account's list of signed-in devices.
+   */
+  private async endReplacedSession(req: Request): Promise<void> {
+    await this.authService.logout(req.cookies?.[REFRESH_COOKIE_NAME]);
   }
 
   private clearSessionCookies(res: Response) {

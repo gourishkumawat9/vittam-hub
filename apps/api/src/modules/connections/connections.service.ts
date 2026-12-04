@@ -17,6 +17,7 @@ import type {
 import { buildPaginatedResult, paginationToOffset } from "@vittamhub/utils";
 
 import { inSameSandbox } from "../../common/demo/demo-scope";
+import { viewerCanSeeRole } from "../../common/visibility/member-visibility";
 import { PrismaService } from "../../database/prisma/prisma.service";
 import { AuditLogService } from "../audit-log/audit-log.service";
 import { MediaService } from "../media/media.service";
@@ -71,6 +72,11 @@ export class ConnectionsService {
     const startup = await this.prisma.startup.findUnique({ where: { ownerId: requesterId } });
     if (!startup) {
       throw new BadRequestException("Complete your startup profile before sending connect requests.");
+    }
+    // Founders can't find or reach investors yet (FOUNDER_VISIBLE_ROLES); the website says so, and this
+    // holds for anyone calling the API directly. Checked first, so no attachment or quota is looked at.
+    if (!(await viewerCanSeeRole(this.prisma, requesterId, "INVESTOR"))) {
+      throw new ForbiddenException("Connect requests to investors open soon. For now VittamHub shows founders other startups.");
     }
     this.assertOwnAttachment(requesterId, input.pitchDeckUrl);
     this.assertOwnAttachment(requesterId, input.executiveSummaryUrl);

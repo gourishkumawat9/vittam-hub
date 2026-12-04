@@ -79,8 +79,8 @@ export function OAuthButtons({ className, persona }: { className?: string; perso
   if (providers.length === 0) return null;
 
   return (
-    <div className={cn("flex flex-col gap-2.5", className)}>
-      <div className="mb-3.5 flex items-center gap-3">
+    <div className={cn("flex flex-col gap-2", className)}>
+      <div className="mb-3.5 flex items-center gap-4">
         <div className="h-px flex-1 bg-border" />
         <span className="text-xs text-text-secondary">OR</span>
         <div className="h-px flex-1 bg-border" />
@@ -90,7 +90,7 @@ export function OAuthButtons({ className, persona }: { className?: string; perso
           key={provider.id}
           href={`${getApiBaseUrl()}/v1/auth/${provider.id}${persona ? `?persona=${encodeURIComponent(persona)}` : ""}`}
           onClick={(event) => void startOAuth(event, provider.label)}
-          className="inline-flex items-center justify-center gap-2.5 rounded-button border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-background-secondary"
+          className="inline-flex items-center justify-center gap-2 rounded-button border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-background-secondary"
         >
           <provider.icon className="h-4 w-4" />
           {provider.label}

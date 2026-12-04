@@ -11,6 +11,7 @@ import type {
 import { buildPaginatedResult, paginationToOffset } from "@vittamhub/utils";
 
 import { inSameSandbox } from "../../common/demo/demo-scope";
+import { viewerCanSeeMember } from "../../common/visibility/member-visibility";
 import { PrismaService } from "../../database/prisma/prisma.service";
 import { AuditLogService } from "../audit-log/audit-log.service";
 
@@ -91,7 +92,8 @@ export class RelationshipClaimsService {
 
     const target = await this.resolveEntity(input.targetType, input.targetId);
     // Demo and real accounts never interact (common/demo/demo-scope.ts): a claim notifies the other side.
-    if (!target || !(await inSameSandbox(this.prisma, callerId, target.ownerId))) {
+    // Nor does a founder reach a member whose role founders don't see yet (common/visibility/member-visibility.ts).
+    if (!target || !(await inSameSandbox(this.prisma, callerId, target.ownerId)) || !(await viewerCanSeeMember(this.prisma, callerId, target.ownerId))) {
       throw new NotFoundException("Target profile not found");
     }
     if (claimantType === input.targetType && claimant.id === target.id) {

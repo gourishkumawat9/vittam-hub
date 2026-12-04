@@ -9,36 +9,54 @@ Three scales, each with a job:
 - **`neutral`** (Tailwind `gray`) and **`slate`** (Tailwind `slate`) — used for text/borders and surfaces respectively. These aren't invented: `#F8FAFC`, `#0F172A`, `#020617`, `#E5E7EB`, `#111827`, `#6B7280` in the original brief are *exactly* Tailwind's default gray/slate palette, so we reuse Tailwind's scale rather than re-deriving one that happens to pass through the same six points.
 - **`success` / `warning` / `danger` / `info`** — same reasoning: the spec's hexes are Tailwind's green-600, amber-500, red-600, and blue-500. Reusing the real scale means we get 50/100 tints for badge/alert backgrounds for free, correctly calibrated.
 
+- **`action`** (50–800): a saturated cobalt, `action-600` `#1F4FD8` (hover `action-700` `#173CAA`), used **only for things a person can click**: primary buttons (`bg-action`), secondary and outline buttons (action-coloured label), links and "See all" (`text-action-ink`), hover tints (`bg-action-soft`) and the focus ring. Cobalt is the colour people have learned means "link" on the web, and it is far more saturated and deeper than the calm brand blue, so a button never reads as decoration. White on 600 is 6.6:1. Nothing decorative, no status and no selected state may use it, otherwise it stops meaning "click here". A warm vermilion was tried first (November 2026) and dropped at the owner's request; don't bring back orange.
+
+Every colour has one reason to be on screen:
+
+| Colour | Means | Examples |
+|---|---|---|
+| Action (cobalt) | You can click this | Buttons, links, "See all", focus ring |
+| Brand blue | VittamHub, where you are, information | Logo, the active sidebar item and tab, selected chips, progress bars, eyebrow labels, blue bands |
+| Greys | Structure and reading | Text, borders, canvas |
+| Status dots, amber, red | Status | Fundraising, pending (a small dot on a white chip), warnings, errors |
+| V0–V3 tier colours | Verification level only | `TrustTierBadge` |
+
 - **`trustTier`** (V0–V3) — one colour per verification level, used only on trust labels (`TrustTierBadge`), never as a second brand accent: V0 self-declared (slate), V1 document-supported (blue), V2 independently corroborated (violet), V3 matched against an authoritative source (green). Each label carries the level's name too, so colour is never the only signal.
 
-Buttons that carry white text use `brand-700`, not `brand-600`, so small button text clears 4.5:1. Warning text uses `warning-700` (`#B45309`) for the same reason.
+**No light green.** The owner found the pale green ticks and "success" chips made the product feel AI-made, so they were removed in November 2026: done steps and ticks are brand blue, "Verified" is a white chip with a blue outline (`Badge variant="verified"`), and the `success`, `warning` and `info` badges are white chips with a small coloured dot. Green stays only in toasts, the password-strength meter and the admin system-health card, where it is a real status signal.
+
+Buttons are the action colour, never brand blue (see the table above). Warning text uses `warning-700` (`#B45309`) for the same reason.
 
 Components never reference `brand.600` or `neutral.900` directly — they use the **semantic layer** (`semanticColors.light` / `.dark`, exposed as CSS variables in `globals.css` and as Tailwind classes like `bg-brand-primary`, `text-text-secondary`). A rebrand or a contrast fix touches `colors.ts` once; no component changes.
 
 ## Typography ([`typography.ts`](../packages/tokens/src/typography.ts))
 
-One typeface, Manrope, for everything since November 2026 (self-hosted, see `apps/web/src/fonts/README.md`). Inter, IBM Plex Sans and JetBrains Mono were dropped: one family keeps the interface calm, and numbers use Manrope with `tabular-nums` so columns of figures still line up.
+Two families with separate jobs since late November 2026, in the manner of BCG, J.P. Morgan and Goldman Sachs: a serif for what you read first, a plain sans for everything you work with. Both are self-hosted (see `apps/web/src/fonts/README.md`).
 
 | Token | Family | Used for |
 |---|---|---|
+| `fontFamily.display` | Source Serif 4 (400–600, 32pt optical size) | Page titles and section headings only: the `heading-*` classes, marketing `h1`/`h2`, the loading and status screens |
+| `fontFamily.heading` / `body` / `numeric` | Manrope | Card and panel titles (`title-*`), interface copy, buttons, forms, figures (with `tabular-nums`) |
 | `fontFamily.brand` | Henderson Sans, falling back to Manrope | Logo/wordmark only (licensed asset, not yet added) |
-| `fontFamily.heading` / `body` / `numeric` | Manrope | Headings, UI copy, metrics |
 | `fontFamily.mono` | System monospace | Request IDs and code only |
+
+Headings are set at a medium weight (500), not bold: serif display type carries authority through its shapes. Every line height sits on the 8px grid (12/20, 14/24, 16/24, 18/28, 20/32, 24/32, 32/40, 40/48, 48/56, 56/64, 72/80). Running text keeps lines under about 80 characters (`max-w-xl`/`max-w-2xl`).
 
 `textStyles` composes family + size + weight + tracking into named styles (`h1`, `bodyBase`, `metricLg`, ...) so a designer reviewing a screenshot can say "that should be `h3`" instead of "20px Manrope semibold" — the vocabulary is the token name.
 
 In the app, the same idea is a set of text classes in `apps/web/src/styles/globals.css`, numbered from biggest to smallest within each role:
 
-- `heading-1` to `heading-6`: page titles. A dashboard page title is `heading-5`; a section inside it is `heading-6`.
+- `heading-1` to `heading-6`: page and section titles, in the serif. A dashboard page title is `heading-4` (`heading-3` when the header has a photo); a section heading inside it (`SectionHeader`) is `heading-5`.
 - `title-1` to `title-5`: card and panel titles (`PanelTitle` uses `title-3`), list item names (`title-4`).
-- `body-3` to `body-6`: running text.
+- `body-2` to `body-6`: running text (`body-2` is the 18px lead paragraph under a big title).
+- `link-action`: the one inline-link style (action colour, underlined on hover).
 - `caption-1` to `caption-5`: secondary text in the muted grey (`caption-5` for hints under a field).
 
 Use sentence case for every heading and button ("Connect requests", not "Connect Requests"). Text never truncates inside a panel title: titles wrap, and the right-hand action wraps under them on a phone.
 
 ## Spacing, radius, breakpoints ([`spacing.ts`](../packages/tokens/src/spacing.ts))
 
-Strict 8-point grid (4/8/12/16/24/32/40/48/64/80/96/120), matching the brief exactly — no ad hoc 10px or 18px gaps. Radius is role-based, not size-based: `radius.card` (16px), `radius.button`/`radius.input` (12px), `radius.modal` (20px) — so "make this button's corners match the input next to it" is automatic, not a coincidence of picking the same number twice. Breakpoints (`sm`–`2xl`) top out at `1440px`, the spec's max content width, enforced via `max-w-content` in Tailwind.
+Layout spacing is on the 8px grid: gaps, paddings and margins between blocks are 8/16/24/32/48/64/96. Half-steps (4px, and 12px inside small controls such as chips) are only for the inside of a control or an icon-and-label pair, never between blocks. Dashboard pages sit in 32px (phone 16px) gutters with 48px between sections; panels are padded 24px, heroes 48px. Button heights are 32/40/48 (`sm`/`md`/`lg`). Radius is role-based, not size-based: `radius.card` (16px), `radius.button`/`radius.input` (12px), `radius.modal` (20px) — so "make this button's corners match the input next to it" is automatic, not a coincidence of picking the same number twice. Breakpoints (`sm`–`2xl`) top out at `1440px`, the spec's max content width, enforced via `max-w-content` in Tailwind.
 
 ## Shadow ([`shadows.ts`](../packages/tokens/src/shadows.ts))
 
@@ -92,4 +110,10 @@ VittamHub draws its own icons; there is no stock icon library in the app (lucide
 
 **FAQ answers stay true.** The home page's questions (`data/faq.ts`) describe how the product works today: the free plan, connect requests, what "Verified" means, who sees documents, mentor sessions. When one of those rules changes, change the answer with it.
 
-**Public profiles read like a company page.** A light blue cover (never a stock photo), the logo overlapping it, name, tagline and a one-line facts row, then the story on the left (About, problem and solution, business model, team, milestones, activity) and a sticky "Key facts" card on the right with what verification means today. Every section shows only what the member filled in; nothing is padded out. New profile fields belong in the key facts list or as a section in the story column.
+**Photographs set the scene.** Each member's home and each directory (mentors, incubators, universities, investors, Discover, community) opens with `PageHeader photo=…`: the title on white beside a photograph. The audience pages and About pair a photo with a real product screen over its corner, and the home page's audience cards open with one. Photos live in `data/photos.ts` (pre-sized WebP in `public/images/photos`). Since December 2026 every one was made for VittamHub from the owner's image list: Indian settings, light and calm, no words or logos, people seen from behind, side-on or as hands. The About page says so ("None of them shows a VittamHub member"). Each photo shows what its page is for, and each page has its own: the audience pages (a founder building a prototype, an investor shown a prototype, a mentor at a drawing board, a workshop room, a college courtyard), each member's home (a founder's desk, an investor's desk, a mentor on a call, a pitch rehearsal, a campus lab), About (a shared co-working table), Discover (a demo day), the founders' mentorship page (a mentor going over sketches), the mentor directory (office hours), a founder's Investors page (a pitch deck taking shape), the incubator directory (a co-working floor), the university directory (the college courtyard again, until its own photo arrives), community (a meetup), two wide strips on the home page's audience cards, and three portrait panels on the status screens (an idea, guidance, investment). The social share card (`lib/og-card.tsx`) draws the official logo and tagline over `public/images/og/social-share.jpg`, whose left side is kept plain for them. Never landmarks, skylines or scenery that could be any website, and never a face presented as a member (CLAUDE.md §2).
+
+**Demo startups have their own made-up brand.** The two demo founder profiles carry a logo, a cover and a product picture of an invented product (`public/images/demo/`, set by the demo seed), each tagged "Demo startup, made up for VittamHub". A startup's first product screenshot shows on the public profile (Product section) and, uncropped, in the founder home's header in place of the stock photo.
+
+**Loading plays the brand film; other status screens show the journey.** While something loads (the root `loading.tsx`, waking the API, Google sign-in) the animated loader plays: `CinematicLoader` (`components/loader`), the same canvas story as the home page's `HeroFilm`, ending on the official logo. The owner asked for it back in December 2026 after it had been swapped for photographs, so keep it. `loading.tsx` shows it alone and fades it in after 400ms so quick loads never flash it; the other two pass it to `StatusScreen` as `illustration`, centred above the message and progress bar. Every other `StatusScreen` (outages, errors, 404, /unavailable) is the logo, tagline and message on white beside three tall photographs labelled "An idea", "Mentors and incubators" and "Investors"; on a phone they sit on top. A page can pass `photo` to show one photograph instead.
+
+**Public profiles read like a company page, in the order an investor reads one.** A cover across the top, the founder's own 4:1 picture or the light blue band when there isn't one (never a stock photo standing in for the company), with the logo overlapping it; the name, tagline, a one-line facts row and the stage, verified and raising chips; then four key numbers (`StatStrip`: stage, the raise, the lead traction number, the team). Tabs under the site bar (Overview, Product, Traction, Funding, Team, Milestones) follow the reader down the page. The story column holds those sections; the side column holds the key facts and what verification means today, plus, for a signed-out visitor, what a free account adds. Every section shows only what the founder filled in, and the owner sees a dashed prompt with a link to the wizard step where a section is still empty. Money follows the API's projection: revenue as a range or hidden for visitors as the founder chose, and the raise, goal, valuation, runway and use of funds only for investors and the owner, with a line saying so. Who is looking changes the actions: the owner gets "Edit profile" and changes pictures in place (a "Change cover" chip on the cover, a camera chip on the logo, "Add product pictures" in the bar at the top and in the Product section, and on each product picture "make main" and "remove"; `components/startups/ProfilePictures.tsx`, saved through `PATCH /v1/startups/me/pictures`), an investor "Save to watchlist" and a way back to Discover, other members "Follow". Demo profiles carry a line saying they are made up (CLAUDE.md §2). New profile fields belong in the key facts list or in one of the story sections.

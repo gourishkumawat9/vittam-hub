@@ -25,6 +25,26 @@ export const brand = {
   950: "#1D2C40",
 } as const;
 
+/**
+ * Action colour, a deep cobalt blue, kept for one job only: things a person
+ * can click or tap (primary buttons, links, "See all", the focus ring).
+ * Nothing decorative uses it, so a glance at a screen shows where to act.
+ * Blue is the colour people already read as "link"; this one is far more
+ * saturated and darker than the soft brand blue, so the two never blur.
+ * White on 600 is 6.6:1; 600 is also the link colour on white.
+ */
+export const action = {
+  50: "#EFF3FE",
+  100: "#DCE5FD",
+  200: "#BFD0FB",
+  300: "#93B0F7",
+  400: "#6189F1",
+  500: "#3A66E6",
+  600: "#1F4FD8", // Buttons and links
+  700: "#173CAA", // Hover / pressed
+  800: "#142F82",
+} as const;
+
 /** Text / border scale (Tailwind `gray`). */
 export const neutral = {
   50: "#F9FAFB",
@@ -119,6 +139,10 @@ export const semanticColors = {
     brandPrimary: brand[600],
     brandSecondary: brand[400],
     brandDark: slate[900],
+    action: action[600],
+    actionHover: action[700],
+    actionInk: action[600],
+    actionSoft: action[50],
     success: success[600],
     successBg: success[50],
     warning: warning[500],
@@ -127,7 +151,7 @@ export const semanticColors = {
     dangerBg: danger[50],
     info: info[500],
     infoBg: info[50],
-    focusRing: brand[600],
+    focusRing: action[600],
   },
   // Dark mode is flat neutral grey (#181818 canvas, #1F1F1F cards), never navy.
   dark: {
@@ -142,6 +166,10 @@ export const semanticColors = {
     brandPrimary: brand[500],
     brandSecondary: brand[400],
     brandDark: slate[900],
+    action: action[600],
+    actionHover: action[500],
+    actionInk: action[300],
+    actionSoft: "rgba(58,102,230,0.16)",
     success: success[500],
     successBg: "rgba(34,197,94,0.12)",
     warning: warning[500],
@@ -150,7 +178,7 @@ export const semanticColors = {
     dangerBg: "rgba(239,68,68,0.12)",
     info: info[500],
     infoBg: "rgba(59,130,246,0.12)",
-    focusRing: brand[400],
+    focusRing: action[400],
   },
 } as const;
 

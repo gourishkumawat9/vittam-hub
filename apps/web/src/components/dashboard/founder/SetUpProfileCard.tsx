@@ -1,19 +1,27 @@
 "use client";
 
-import { useOnboardingState, useProfileStrength } from "@vittamhub/api-client";
-import { personalDetailsInputSchema, SIGNUP_SHARE_PERCENT, startupInfoStepSchema } from "@vittamhub/types";
+import { useCurrentUser, useOnboardingState, useProfileStrength } from "@vittamhub/api-client";
+import { personalDetailsInputSchema, SIGNUP_SHARE_PERCENT, startupInfoStepSchema, UserRole } from "@vittamhub/types";
 import { Button, Card, Skeleton } from "@vittamhub/ui";
 import { CheckCircle2, Circle, Rocket } from "@vittamhub/ui/icons";
 import Link from "next/link";
 
 import { StrengthBar } from "@/components/onboarding/ProfileStrengthMeter";
 import { cn } from "@/lib/utils";
+import { canSeeRole } from "@/lib/visibility";
 
 /** What a published startup profile opens up. Each line is something the dashboard or the API really gates on it. */
 const UNLOCKS = [
   "Send connect requests to investors",
   "Let investors find your startup in Discover and search",
   "Get investor matches, a Trust Score and profile analytics",
+];
+
+/** The same, while founders can't reach investors yet (FOUNDER_VISIBLE_ROLES): investors can already find the startup, but there are no requests or matches. */
+const UNLOCKS_BEFORE_INVESTORS = [
+  "A public startup page you can share with anyone",
+  "Let investors find your startup in Discover and search",
+  "Your Trust Score and profile analytics",
 ];
 
 /**
@@ -28,6 +36,8 @@ const UNLOCKS = [
  */
 export function SetUpProfileCard() {
   const { data: onboarding, isLoading } = useOnboardingState();
+  const { data: user } = useCurrentUser();
+  const unlocks = canSeeRole(user, UserRole.INVESTOR) ? UNLOCKS : UNLOCKS_BEFORE_INVESTORS;
   const { data: strength } = useProfileStrength();
   const draft = onboarding?.draft ?? {};
 
@@ -52,7 +62,7 @@ export function SetUpProfileCard() {
   return (
     <Card className="flex flex-col gap-6 border-brand-200 bg-gradient-to-br from-brand-50 to-surface dark:from-background-secondary lg:flex-row lg:items-start lg:justify-between">
       <div className="flex min-w-0 flex-col gap-4 lg:max-w-xl">
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-4">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-100">
             <Rocket className="h-5 w-5 text-brand-700" aria-hidden="true" />
           </span>
@@ -68,11 +78,11 @@ export function SetUpProfileCard() {
         {isLoading ? (
           <Skeleton className="h-24 w-full" />
         ) : (
-          <ol className="flex flex-col gap-2.5" aria-label="Steps to publish your startup profile">
+          <ol className="flex flex-col gap-2" aria-label="Steps to publish your startup profile">
             {steps.map((step) => (
-              <li key={step.label} className="flex items-start gap-2.5">
+              <li key={step.label} className="flex items-start gap-2">
                 {step.done ? (
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                 ) : (
                   <Circle className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
                 )}
@@ -106,7 +116,7 @@ export function SetUpProfileCard() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">Publishing unlocks</p>
           <ul className="mt-2 flex flex-col gap-1.5">
-            {UNLOCKS.map((line) => (
+            {unlocks.map((line) => (
               <li key={line} className="flex items-start gap-2 text-xs text-text-primary">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" aria-hidden="true" />
                 {line}

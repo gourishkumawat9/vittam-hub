@@ -139,14 +139,14 @@ function SignupsSection() {
   const max = Math.max(1, ...(buckets?.map((b) => b.count) ?? []));
 
   return (
-    <Card className="flex flex-col gap-3">
+    <Card className="flex flex-col gap-4">
       <h2 className="font-heading text-sm font-semibold text-text-primary">Signups per week</h2>
       {isLoading ? (
         <Skeleton className="h-32 w-full" />
       ) : buckets && buckets.length > 0 ? (
         <div className="flex flex-col gap-2">
           {buckets.map((bucket) => (
-            <div key={bucket.bucket} className="flex items-center gap-3 text-xs">
+            <div key={bucket.bucket} className="flex items-center gap-4 text-xs">
               <span className="w-20 shrink-0 truncate text-text-secondary">
                 {new Date(bucket.bucket).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
               </span>
@@ -168,7 +168,7 @@ function ConnectionAcceptanceSection() {
   const { data, isLoading } = useConnectionAcceptanceRate();
 
   return (
-    <Card className="flex flex-col gap-3">
+    <Card className="flex flex-col gap-4">
       <h2 className="font-heading text-sm font-semibold text-text-primary">Connect request acceptance rate</h2>
       {isLoading || !data ? (
         <Skeleton className="h-8 w-full" />
@@ -197,7 +197,7 @@ function VerificationFunnelSection() {
   const { data: funnel, isLoading } = useVerificationFunnel();
 
   return (
-    <Card className="flex flex-col gap-3">
+    <Card className="flex flex-col gap-4">
       <h2 className="font-heading text-sm font-semibold text-text-primary">Startup verification funnel</h2>
       {isLoading || !funnel ? (
         <div className="flex flex-wrap gap-2">
@@ -232,7 +232,7 @@ function AdminUsersSection() {
         <p className="text-sm text-text-secondary">Read-only list/search. No ban, edit, or role-change actions here.</p>
       </div>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-4">
         <div className="max-w-xs flex-1">
           <Input
             placeholder="Search by name or email…"

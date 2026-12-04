@@ -24,17 +24,17 @@ export function ConnectRequestsList({ limit, emptyHint }: { limit?: number; empt
         {shown.map((connection, index) => (
           <li key={connection.id}>
             {index > 0 && <div className="mx-4 h-px bg-border sm:mx-6" aria-hidden="true" />}
-            <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
+            <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-6">
               <div className="min-w-0">
                 <p className="body-5 truncate text-text-primary">{connection.recipient.fullName}</p>
                 <p className="caption-5">Sent {formatRelativeTime(connection.createdAt)}</p>
               </div>
-              <div className="flex shrink-0 items-center gap-3">
+              <div className="flex shrink-0 items-center gap-4">
                 <ConnectionStatusBadge status={connection.status} />
                 {connection.status === "ACCEPTED" && (
                   <Link
                     href={`/connections/${connection.id}`}
-                    className="flex items-center gap-1 rounded-sm text-sm font-semibold text-brand-700 transition-colors duration-300 ease-base hover:text-brand-800 dark:text-brand-300"
+                    className="flex items-center gap-1 rounded-sm text-sm font-semibold text-action-ink transition-colors duration-300 ease-base hover:text-action-hover"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" /> Open chat
                   </Link>

@@ -59,6 +59,35 @@ describe("Auth (e2e)", () => {
         });
       expect(res.status).toBe(400);
     });
+
+    it("by default signs up every account type", async () => {
+      const opened = process.env.SIGNUP_OPEN_ROLES;
+      delete process.env.SIGNUP_OPEN_ROLES; // the launch list in @vittamhub/types
+      try {
+        for (const role of ["FOUNDER", "INVESTOR", "MENTOR", "INCUBATOR", "UNIVERSITY"] as const) {
+          const res = await registerViaApi(app, { role });
+          expect(res.status).toBe(201);
+        }
+      } finally {
+        process.env.SIGNUP_OPEN_ROLES = opened;
+      }
+    });
+
+    it("answers 403 for an account type whose sign-up is closed", async () => {
+      const opened = process.env.SIGNUP_OPEN_ROLES;
+      process.env.SIGNUP_OPEN_ROLES = "FOUNDER";
+      try {
+        for (const role of ["INVESTOR", "MENTOR", "INCUBATOR", "UNIVERSITY"] as const) {
+          const closed = await registerViaApi(app, { role });
+          expect(closed.status).toBe(403);
+          expect(closed.body.error?.message).toMatch(/opens soon/);
+        }
+        const founder = await registerViaApi(app, { role: "FOUNDER" });
+        expect(founder.status).toBe(201);
+      } finally {
+        process.env.SIGNUP_OPEN_ROLES = opened;
+      }
+    });
   });
 
   describe("POST /v1/auth/login", () => {
@@ -171,6 +200,36 @@ describe("Auth (e2e)", () => {
       expect(loggedOut.status).toBe(200);
 
       expect((await refresh(reg.cookies)).status).toBe(401);
+    });
+
+    it("logging in to another account on the same browser ends the session it replaces", async () => {
+      const investor = await registerViaApi(app, { role: "INVESTOR" });
+      const founder = await registerViaApi(app, { role: "FOUNDER" });
+
+      // The browser still holds the investor's cookies when the founder logs in.
+      const switched = await request(app.getHttpServer())
+        .post("/v1/auth/login")
+        .set("Cookie", cookieHeader(investor.cookies))
+        .set("X-CSRF-Token", CSRF_TOKEN)
+        .send({ email: founder.email, password: founder.password });
+      expect(switched.status).toBe(200);
+      expect(switched.body.data.user.role).toBe("FOUNDER");
+
+      expect((await refresh(investor.cookies)).status).toBe(401);
+      expect((await refresh(normalizeSetCookie(switched.headers["set-cookie"]))).status).toBe(200);
+    });
+
+    it("a failed login leaves the session already on the browser alone", async () => {
+      const investor = await registerViaApi(app, { role: "INVESTOR" });
+
+      const failed = await request(app.getHttpServer())
+        .post("/v1/auth/login")
+        .set("Cookie", cookieHeader(investor.cookies))
+        .set("X-CSRF-Token", CSRF_TOKEN)
+        .send({ email: investor.email, password: "Wrong-password-123!" });
+      expect(failed.status).toBe(401);
+
+      expect((await refresh(investor.cookies)).status).toBe(200);
     });
 
     it("a token retired by rotation can't renew after logout, even moments later", async () => {

@@ -13,6 +13,7 @@ import { PageHeader, PanelLink } from "@/components/dashboard/PageHeader";
 import { INVESTOR_TYPE_LABEL } from "@/lib/signup-options";
 import { INDUSTRY_LABEL, STAGE_LABEL } from "@/lib/startup-options";
 import { cn } from "@/lib/utils";
+import { searchResultsFor } from "@/lib/visibility";
 
 type Group = "startups" | "investors" | "mentors" | "incubators" | "universities";
 
@@ -44,7 +45,7 @@ function ResultRow({
     <>
       <Avatar name={name} src={image} size="md" className={square ? "rounded-button" : undefined} />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="body-5 truncate text-text-primary group-hover:text-brand-primary">{name}</span>
+        <span className="body-5 truncate text-text-primary group-hover:text-action-ink">{name}</span>
         {subtitle && <span className="caption-5 line-clamp-1">{subtitle}</span>}
       </span>
       {badges && <span className="hidden shrink-0 flex-wrap items-center gap-1.5 sm:flex">{badges}</span>}
@@ -54,11 +55,11 @@ function ResultRow({
   return (
     <li>
       {href ? (
-        <Link href={href} className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-background-secondary sm:px-5">
+        <Link href={href} className="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-background-secondary sm:px-6">
           {body}
         </Link>
       ) : (
-        <div className="flex items-center gap-3 px-4 py-3 sm:px-5">{body}</div>
+        <div className="flex items-center gap-4 px-4 py-4 sm:px-6">{body}</div>
       )}
     </li>
   );
@@ -66,8 +67,8 @@ function ResultRow({
 
 function ResultSection({ id, title, icon: Icon, seeAll, children }: { id: string; title: string; icon: typeof Search; seeAll?: { href: string; label: string }; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={`${id}-heading`} className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-3">
+    <section aria-labelledby={`${id}-heading`} className="flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-4">
         <h2 id={`${id}-heading`} className="title-3 flex items-center gap-2">
           <Icon className="h-4 w-4 text-text-secondary" aria-hidden="true" /> {title}
         </h2>
@@ -87,7 +88,9 @@ function SearchContent() {
   const [draft, setDraft] = useState(query);
   const [only, setOnly] = useState<Group | null>(null);
   const { data: user } = useCurrentUser();
-  const { data, isLoading, isError } = useGlobalSearch({ query }, query.trim().length > 0);
+  const { data: results, isLoading, isError } = useGlobalSearch({ query }, query.trim().length > 0);
+  // Founders don't see investors, mentors, incubators or universities yet (FOUNDER_VISIBLE_ROLES).
+  const data = searchResultsFor(results, user);
 
   // A new search from the top bar starts with every group showing again.
   useEffect(() => {
@@ -111,7 +114,11 @@ function SearchContent() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Search"
-        description="Startups, investors, mentors, incubators and universities on VittamHub. The top five in each group show here; each directory has the rest."
+        description={
+          user?.role === "FOUNDER" && !user.isDemo
+            ? "Startups and founders on VittamHub. The top five show here."
+            : "Startups, investors, mentors, incubators and universities on VittamHub. The top five in each group show here; each directory has the rest."
+        }
       />
 
       <form

@@ -121,7 +121,7 @@ export function Step10Review({ onBack, isEditing = false, goToStep, optionalStep
     .toUpperCase();
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-10">
+    <form onSubmit={onSubmit} className="flex flex-col gap-12">
       <StepHeader
         title={isEditing ? "Review and save" : "Review and publish"}
         description={
@@ -132,11 +132,11 @@ export function Step10Review({ onBack, isEditing = false, goToStep, optionalStep
       />
 
       {/* A preview of the card investors and mentors see in the directory. */}
-      <section aria-labelledby="preview-heading" className="flex flex-col gap-3">
+      <section aria-labelledby="preview-heading" className="flex flex-col gap-4">
         <h3 id="preview-heading" className="title-4 text-text-secondary">
           How your startup appears
         </h3>
-        <div className="flex flex-col gap-4 rounded-card border border-border bg-background-secondary p-5">
+        <div className="flex flex-col gap-4 rounded-card border border-border bg-background-secondary p-6">
           <div className="flex items-start gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-card border border-border bg-surface text-base font-semibold text-brand-700">
               {startup.logoUrl ? (
@@ -166,7 +166,7 @@ export function Step10Review({ onBack, isEditing = false, goToStep, optionalStep
         </div>
       </section>
 
-      <section aria-labelledby="essentials-heading" className="flex flex-col gap-3">
+      <section aria-labelledby="essentials-heading" className="flex flex-col gap-4">
         <h3 id="essentials-heading" className="title-4 text-text-secondary">
           The essentials
         </h3>
@@ -209,25 +209,25 @@ export function Step10Review({ onBack, isEditing = false, goToStep, optionalStep
         </div>
       </section>
 
-      <section aria-labelledby="stronger-heading" className="flex flex-col gap-3">
+      <section aria-labelledby="stronger-heading" className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
           <h3 id="stronger-heading" className="title-4 text-text-secondary">
             Make it stronger, now or later
           </h3>
           <p className="caption-5">All optional. Investors see more of your story, and none of it holds up publishing.</p>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2">
           {optionalSteps.map((step) => (
             <li key={step.id}>
               <button
                 type="button"
                 onClick={() => goToStep(step.id as StartupWizardStep)}
-                className="flex h-full w-full items-start gap-3 rounded-card border border-border p-4 text-left transition-colors duration-200 ease-base hover:border-brand-300 hover:bg-background-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                className="flex h-full w-full items-start gap-4 rounded-card border border-border p-4 text-left transition-colors duration-200 ease-base hover:border-brand-300 hover:bg-background-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
                 <span
                   className={cn(
                     "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                    step.done ? "border-success-600 bg-success-600 text-white" : "border-border text-text-secondary",
+                    step.done ? "border-brand-700 bg-brand-700 text-white" : "border-border text-text-secondary",
                   )}
                 >
                   {step.done ? <Check className="h-3 w-3" aria-hidden="true" /> : <Plus className="h-3 w-3" aria-hidden="true" />}
@@ -246,7 +246,7 @@ export function Step10Review({ onBack, isEditing = false, goToStep, optionalStep
       </section>
 
       {!isEditing && (
-        <div className="flex flex-col gap-4 rounded-card border border-border p-5">
+        <div className="flex flex-col gap-4 rounded-card border border-border p-6">
           <Controller
             control={control}
             name="acceptedTerms"
@@ -257,11 +257,11 @@ export function Step10Review({ onBack, isEditing = false, goToStep, optionalStep
                 label={
                   <>
                     The information above is accurate, and I accept the{" "}
-                    <a href="/terms" target="_blank" rel="noopener" className="font-medium text-brand-700 underline underline-offset-2">
+                    <a href="/terms" target="_blank" rel="noopener" className="font-medium text-action-ink underline underline-offset-2">
                       Terms of Service
                     </a>{" "}
                     and{" "}
-                    <a href="/privacy" target="_blank" rel="noopener" className="font-medium text-brand-700 underline underline-offset-2">
+                    <a href="/privacy" target="_blank" rel="noopener" className="font-medium text-action-ink underline underline-offset-2">
                       Privacy Policy
                     </a>
                   </>
@@ -312,13 +312,13 @@ function Chip({ children }: { children: React.ReactNode }) {
 
 function SummaryBlock({ title, rows: items, issue, onEdit }: { title: string; rows: Row[]; issue: string | null; onEdit: () => void }) {
   return (
-    <div className="flex flex-col gap-3 px-4 py-4">
-      <div className="flex items-center justify-between gap-3">
+    <div className="flex flex-col gap-4 px-4 py-4">
+      <div className="flex items-center justify-between gap-4">
         <h4 className="title-4 flex items-center gap-2">
           {issue ? (
             <AlertCircle className="h-4 w-4 text-warning-600" aria-hidden="true" />
           ) : (
-            <Check className="h-4 w-4 text-success-600" aria-hidden="true" />
+            <Check className="h-4 w-4 text-brand-700 dark:text-brand-300" aria-hidden="true" />
           )}
           {title}
         </h4>

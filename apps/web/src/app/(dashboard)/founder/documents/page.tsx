@@ -11,6 +11,7 @@ import { ListRowsSkeleton } from "@/components/dashboard/ListRowsSkeleton";
 import { PageHeader, PanelTitle } from "@/components/dashboard/PageHeader";
 import { DocumentAccessPanel } from "@/components/dashboard/founder/DocumentAccessPanel";
 import { UploadButton } from "@/components/documents/UploadButton";
+import { UploadsOffNotice } from "@/components/documents/UploadsOffNotice";
 import { openFetchedLink } from "@/lib/open-link";
 import { cn } from "@/lib/utils";
 
@@ -133,6 +134,8 @@ export default function FounderDocumentsPage() {
         }
       />
 
+      <UploadsOffNotice what="documents" />
+
       {/* 1. The documents investors ask for first. */}
       <section className="flex flex-col gap-4" aria-labelledby="data-room-heading">
         <h2 id="data-room-heading" className="title-2">
@@ -148,11 +151,11 @@ export default function FounderDocumentsPage() {
               return (
                 // A row on phones, a tile from tablet width up.
                 <Card key={slot.type} className={cn("flex items-center gap-4 sm:flex-col sm:items-stretch", !doc && "border-dashed")}>
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start justify-between gap-4">
                     <span
                       className={cn(
                         "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
-                        doc ? "bg-success-50 text-success-600 dark:bg-success-500/10" : "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200",
+                        doc ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200" : "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200",
                       )}
                     >
                       {doc ? <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> : <FileText className="h-5 w-5" aria-hidden="true" />}
@@ -204,9 +207,9 @@ export default function FounderDocumentsPage() {
       </section>
 
       {/* 2. Every file, with who can open it. */}
-      <Card className="flex flex-col gap-5">
+      <Card className="flex flex-col gap-6">
         <PanelTitle as="h2" icon={FolderLock} title="All documents" />
-        <div className="flex flex-wrap items-end gap-3 rounded-button bg-background-secondary p-4">
+        <div className="flex flex-wrap items-end gap-4 rounded-button bg-background-secondary p-4">
           <div className="w-full sm:w-56">
             <Select label="Add another document" options={TYPE_OPTIONS} value={uploadType} onChange={(v) => setUploadType(v as DocumentType)} />
           </div>
@@ -226,9 +229,9 @@ export default function FounderDocumentsPage() {
         ) : documents && documents.length > 0 ? (
           <ul className="flex flex-col divide-y divide-border">
             {documents.map((doc) => (
-              <li key={doc.id} className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-3">
+              <li key={doc.id} className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex min-w-0 items-center gap-4">
                     <FileText className="h-5 w-5 shrink-0 text-text-secondary" aria-hidden="true" />
                     <div className="flex min-w-0 flex-col">
                       <span className="truncate body-5 text-text-primary">{doc.fileName}</span>

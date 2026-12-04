@@ -12,22 +12,22 @@ export const TRUST_TIERS: Record<TrustTier, { label: string; description: string
   V0: {
     label: "Self declared",
     description: "Entered by the member, not yet backed by a document.",
-    className: "bg-trust-v0-bg text-trust-v0-text",
+    className: "before:bg-trust-v0-solid",
   },
   V1: {
     label: "Document supported",
     description: "Backed by a document the member uploaded.",
-    className: "bg-trust-v1-bg text-trust-v1-text",
+    className: "before:bg-trust-v1-solid",
   },
   V2: {
     label: "Corroborated",
     description: "Confirmed by an independent source. Not automated yet.",
-    className: "bg-trust-v2-bg text-trust-v2-text",
+    className: "before:bg-trust-v2-solid",
   },
   V3: {
     label: "Registry matched",
     description: "Matched against an official registry. Not automated yet.",
-    className: "bg-trust-v3-bg text-trust-v3-text",
+    className: "before:bg-trust-v3-solid",
   },
 };
 
@@ -35,7 +35,12 @@ export function TrustTierBadge({ tier, showLabel = true, className }: { tier: Tr
   const meta = TRUST_TIERS[tier];
   return (
     <span
-      className={cn("inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold", meta.className, className)}
+      className={cn(
+        // A quiet chip with the level's colour as a small dot; the level's name carries the meaning.
+        "inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-surface px-2 py-0.5 text-xs font-semibold text-text-primary before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:content-['']",
+        meta.className,
+        className,
+      )}
       title={meta.description}
     >
       {tier}

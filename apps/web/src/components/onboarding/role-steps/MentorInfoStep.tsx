@@ -109,7 +109,7 @@ export function MentorInfoStep({ defaultValues, onBack, isEditing = false }: Men
   const moreFilled = hasAny([values.industries, values.yearsExperience, values.languages, values.pastStartups]);
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-10">
+    <form onSubmit={onSubmit} className="flex flex-col gap-12">
       <StepHeader
         title="Your mentor profile"
         minutes={3}
@@ -142,7 +142,7 @@ export function MentorInfoStep({ defaultValues, onBack, isEditing = false }: Men
       </FieldSection>
 
       <FieldSection title="What you help with">
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           <ChoiceChips
             label="Areas"
             required

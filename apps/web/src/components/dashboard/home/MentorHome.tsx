@@ -45,8 +45,9 @@ export function MentorHome({ firstName }: { firstName: string }) {
   const isNew = !bookingsLoading && received.length === 0;
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-12">
       <PageHeader
+        photo="mentorHome"
         title={`Welcome back, ${firstName}`}
         description={
           pending.length > 0
@@ -58,11 +59,11 @@ export function MentorHome({ firstName }: { firstName: string }) {
         actions={
           <>
             {mentor && (
-              <Button variant="secondary" size="sm" asChild>
+              <Button variant="secondary" asChild>
                 <Link href={`/mentors/${mentor.id}`}>View public profile</Link>
               </Button>
             )}
-            <Button size="sm" asChild>
+            <Button asChild>
               <Link href="/mentors/bookings">All sessions</Link>
             </Button>
           </>

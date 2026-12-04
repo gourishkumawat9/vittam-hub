@@ -1,5 +1,10 @@
+import { UserRole, type RegisterableRole } from "@vittamhub/types";
 import { Award, BarChart3, Bell, Building2, CalendarClock, ClipboardList, Compass, GraduationCap, Handshake, IdCard, Inbox, Kanban, MessageCircle, MessageSquare, Network, Rocket, School, Send, Target, UserCircle } from "@vittamhub/ui/icons";
 import type { IconComponent } from "@vittamhub/ui/icons";
+
+
+import { TEAM_PHONE, type EarlyAccessAudience } from "@/data/contact";
+import type { PhotoName } from "@/data/photos";
 
 export type AudienceId = "founders" | "investors" | "mentors" | "incubators" | "universities";
 
@@ -7,10 +12,14 @@ export interface AudienceCapability {
   icon: IconComponent;
   title: string;
   description: string;
+  /** Built, but it needs founders to see this role, which they can't yet (FOUNDER_VISIBLE_ROLES): labelled "Opening soon" until then. */
+  opensWith?: UserRole;
 }
 
 export interface Audience {
   id: AudienceId;
+  /** Photograph beside the hero (data/photos.ts). Sets the scene; never presented as a member. */
+  photo: PhotoName;
   /** Short name for the nav, cards and footer. */
   label: string;
   /** "a founder", "an investor": for sentences like "Ready to join as …?" */
@@ -26,6 +35,10 @@ export interface Audience {
   metaDescription: string;
   /** Lowercase role for /register?role=… (matched case-insensitively there). */
   registerRole: string;
+  /** The account type this page signs people up for; while its sign-up is closed the page says "opening soon". */
+  role: RegisterableRole;
+  /** Who the early-access email is from, while sign-up is closed. */
+  earlyAccess?: EarlyAccessAudience;
   ctaLabel: string;
   capabilities: AudienceCapability[];
   steps: { title: string; description: string }[];
@@ -41,6 +54,7 @@ export interface Audience {
 export const AUDIENCES: Audience[] = [
   {
     id: "founders",
+    photo: "foundersHero",
     label: "Founders",
     singular: "a founder",
     eyebrow: "For founders",
@@ -49,10 +63,11 @@ export const AUDIENCES: Audience[] = [
     cardBlurb: "Tell your startup's story once, show your progress, and reach investors through structured connect requests.",
     heroTitle: "Build the profile your startup deserves.",
     heroIntro:
-      "One profile for your whole journey, from idea to unicorn. Show your progress, find mentors and programmes, and reach the right investors with a structured connect request instead of a cold email.",
+      "One profile for your whole journey, from idea to unicorn. Show your progress, get introduced to a mentor who fits, and be ready to reach investors with a structured connect request as they join.",
     metaDescription:
       "Build a verified startup profile, track your Trust Score, find mentors and incubators, and reach investors through structured connect requests.",
     registerRole: "founder",
+    role: UserRole.FOUNDER,
     ctaLabel: "Create your founder profile",
     capabilities: [
       {
@@ -66,19 +81,22 @@ export const AUDIENCES: Audience[] = [
         description: "A transparent score with a full breakdown and next steps. It rises with verification and evidence, never with claims alone.",
       },
       {
+        icon: GraduationCap,
+        title: "Mentor introductions",
+        description:
+          "Tell the VittamHub team what you need help with and we match you with a mentor who fits, such as a professor from an IIM or IIT or an industry expert. There's no limit on how often you ask.",
+      },
+      {
         icon: Send,
         title: "Connect requests",
         description: "Reach an investor with a short introduction, your funding requirement and, if you like, a pitch deck, summary or demo link.",
-      },
-      {
-        icon: GraduationCap,
-        title: "Mentor sessions",
-        description: "Ask a mentor who knows your space for a session. Mentor requests have no monthly limit.",
+        opensWith: UserRole.INVESTOR,
       },
       {
         icon: Building2,
         title: "Incubators and universities",
         description: "Browse incubation and acceleration programmes with their eligibility and application windows, and university startup cells.",
+        opensWith: UserRole.INCUBATOR,
       },
       {
         icon: BarChart3,
@@ -93,13 +111,26 @@ export const AUDIENCES: Audience[] = [
         title: "Get verified automatically",
         description: "Your verification status and Trust Score update on their own as you add details. There's no review queue to wait in.",
       },
-      { title: "Reach investors", description: "Send connect requests. When an investor accepts, chat and meetings open up." },
+      {
+        title: "Get support, then investors",
+        description: "Ask us for a mentor today. When investor connect opens, send connect requests; chat and meetings open when an investor accepts.",
+      },
     ],
     faq: [
       {
         question: "Is VittamHub free for founders?",
         answer:
-          "Yes. The Free plan includes your profile, discovery search, your Trust Score and a monthly allowance of investor connect requests. Paid plans haven't launched, and every account will hear about them before anything changes.",
+          "Yes. The Free plan includes your profile, your Trust Score, mentor matching and the community, and a monthly allowance of investor connect requests once investor connect opens. Paid plans haven't launched, and every account will hear about them before anything changes.",
+      },
+      {
+        question: "How do I find a mentor?",
+        answer:
+          `Through the VittamHub team, for now. Open Mentorship in your dashboard: it writes most of the email for you, with your stage and sector filled in, or call ${TEAM_PHONE.display}. We aim to match you with highly qualified mentors, such as professors from the IIMs and IITs and industry experts, based on what you need right now.`,
+      },
+      {
+        question: "When can I reach investors?",
+        answer:
+          "Investors can already sign up and find startups in discovery. Sending them connect requests opens soon. Build your profile now: it's what investors see when they find you.",
       },
       {
         question: "Why can't I message an investor directly?",
@@ -119,6 +150,7 @@ export const AUDIENCES: Audience[] = [
   },
   {
     id: "investors",
+    photo: "investorsHero",
     label: "Investors",
     singular: "an investor",
     eyebrow: "For investors",
@@ -131,6 +163,8 @@ export const AUDIENCES: Audience[] = [
     metaDescription:
       "Discover startups by stage and industry, receive structured connect requests, and manage your watchlist, pipeline and meetings in one place.",
     registerRole: "investor",
+    role: UserRole.INVESTOR,
+    earlyAccess: "investor",
     ctaLabel: "Create your investor profile",
     capabilities: [
       {
@@ -142,6 +176,7 @@ export const AUDIENCES: Audience[] = [
         icon: Inbox,
         title: "Structured requests",
         description: "Each request arrives with an introduction, the funding requirement and any deck, summary or demo link. Accept, decline, ignore or ask for more.",
+        opensWith: UserRole.INVESTOR,
       },
       {
         icon: Bell,
@@ -162,6 +197,7 @@ export const AUDIENCES: Audience[] = [
         icon: MessageCircle,
         title: "Messages and meetings",
         description: "Once you accept a request, message the founder and schedule meetings without leaving VittamHub.",
+        opensWith: UserRole.INVESTOR,
       },
     ],
     steps: [
@@ -193,6 +229,7 @@ export const AUDIENCES: Audience[] = [
   },
   {
     id: "mentors",
+    photo: "mentorsHero",
     label: "Mentors",
     singular: "a mentor",
     eyebrow: "For mentors",
@@ -204,6 +241,8 @@ export const AUDIENCES: Audience[] = [
       "Create a mentor profile with your expertise, industries and the sessions you offer. Founders send you session requests saying what they want to discuss, and you choose which ones to accept.",
     metaDescription: "Create a mentor profile, choose the sessions you offer, and accept session requests from founders.",
     registerRole: "mentor",
+    role: UserRole.MENTOR,
+    earlyAccess: "mentor",
     ctaLabel: "Create your mentor profile",
     capabilities: [
       {
@@ -215,6 +254,7 @@ export const AUDIENCES: Audience[] = [
         icon: CalendarClock,
         title: "Session requests",
         description: "Founders tell you what they want to discuss and which times suit them. Accept or decline each request.",
+        opensWith: UserRole.MENTOR,
       },
       {
         icon: ClipboardList,
@@ -250,6 +290,7 @@ export const AUDIENCES: Audience[] = [
   },
   {
     id: "incubators",
+    photo: "incubatorsHero",
     label: "Incubators",
     singular: "an incubator",
     eyebrow: "For incubators and accelerators",
@@ -261,6 +302,8 @@ export const AUDIENCES: Audience[] = [
       "Create a profile for your incubator or accelerator, list each programme with its eligibility, duration and application window, and send founders straight to your application form.",
     metaDescription: "List your incubation and acceleration programmes, eligibility and application windows where founders look for support.",
     registerRole: "incubator",
+    role: UserRole.INCUBATOR,
+    earlyAccess: "incubator",
     ctaLabel: "Create your programme profile",
     capabilities: [
       {
@@ -277,6 +320,7 @@ export const AUDIENCES: Audience[] = [
         icon: Compass,
         title: "Directory listing",
         description: "Appear in the incubator directory founders browse when they look for support at their stage.",
+        opensWith: UserRole.INCUBATOR,
       },
       {
         icon: Network,
@@ -312,6 +356,7 @@ export const AUDIENCES: Audience[] = [
   },
   {
     id: "universities",
+    photo: "universitiesHero",
     label: "Universities",
     singular: "a university",
     eyebrow: "For universities",
@@ -323,6 +368,8 @@ export const AUDIENCES: Audience[] = [
       "Create a profile for your institution and its startup or incubation cell, show the departments and programmes you offer, and help student founders find mentors, incubators and investors.",
     metaDescription: "Showcase your university's startup cell, departments and programmes, and connect student founders to the ecosystem.",
     registerRole: "university",
+    role: UserRole.UNIVERSITY,
+    earlyAccess: "university",
     ctaLabel: "Create your institution profile",
     capabilities: [
       {
@@ -334,6 +381,7 @@ export const AUDIENCES: Audience[] = [
         icon: Compass,
         title: "Directory listing",
         description: "Appear in the university directory founders browse.",
+        opensWith: UserRole.UNIVERSITY,
       },
       {
         icon: Network,

@@ -43,3 +43,6 @@ apps/api/src/database/prisma/*.db
 *.tsbuildinfo
 .vercel
 .env*
+
+# Local Redis snapshots
+dump.rdb

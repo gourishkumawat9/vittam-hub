@@ -112,9 +112,9 @@ export default function DocumentVaultPage() {
 
       <div className="grid items-start gap-6 lg:grid-cols-3">
         {/* Every file, newest first. */}
-        <Card className="flex flex-col gap-5 lg:col-span-2">
+        <Card className="flex flex-col gap-6 lg:col-span-2">
           <PanelTitle as="h2" icon={FolderLock} title="Your files" />
-          <div className="flex flex-wrap items-end gap-3 rounded-button bg-background-secondary p-4">
+          <div className="flex flex-wrap items-end gap-4 rounded-button bg-background-secondary p-4">
             <div className="w-full sm:w-56">
               <Select label="Document type" options={TYPE_OPTIONS} value={uploadType} onChange={(v) => setUploadType(v as DocumentType)} />
             </div>
@@ -135,8 +135,8 @@ export default function DocumentVaultPage() {
           ) : all.length > 0 ? (
             <ul className="flex flex-col divide-y divide-border">
               {all.map((doc) => (
-                <li key={doc.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
-                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                <li key={doc.id} className="flex flex-wrap items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">
+                  <div className="flex min-w-0 flex-1 items-center gap-4">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-button bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200">
                       <FileText className="h-4 w-4" aria-hidden="true" />
                     </span>
@@ -186,11 +186,11 @@ export default function DocumentVaultPage() {
           {CREDENTIALS.map((slot) => {
             const doc = latestOf(slot.type);
             return (
-              <Card key={slot.type} className={cn("flex items-start gap-3", !doc && "border-dashed")}>
+              <Card key={slot.type} className={cn("flex items-start gap-4", !doc && "border-dashed")}>
                 <span
                   className={cn(
                     "flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
-                    doc ? "bg-success-50 text-success-600 dark:bg-success-500/10" : "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200",
+                    doc ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200" : "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200",
                   )}
                 >
                   {doc ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : <BadgeCheck className="h-4 w-4" aria-hidden="true" />}
@@ -223,11 +223,11 @@ export default function DocumentVaultPage() {
               </Card>
             );
           })}
-          <Card className="flex items-start gap-3 bg-background-secondary">
+          <Card className="flex items-start gap-4 bg-background-secondary">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-primary" aria-hidden="true" />
             <p className="caption-5">
               Your Verified badge asks for a government ID and a filled-in profile.{" "}
-              <Link href="/settings#verification" className="font-medium text-brand-primary hover:underline">
+              <Link href="/settings#verification" className="font-medium text-action-ink hover:underline">
                 See what&apos;s left in Settings
               </Link>
             </p>

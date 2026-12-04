@@ -17,7 +17,7 @@ export function scoreBand(band: string): { label: string; badge: "success" | "br
 }
 
 export function scoreColor(score: number): string {
-  if (score >= 70) return "text-success-600";
+  if (score >= 70) return "text-brand-800 dark:text-brand-200";
   if (score >= 40) return "text-brand-700";
   return "text-text-primary";
 }

@@ -26,7 +26,7 @@ function reasonFor(error: unknown): string {
 export function usePublishProfile() {
   const router = useRouter();
   const publish = usePublishOnboarding();
-  const reset = useOnboardingStore((s) => s.reset);
+  const closeAfterPublish = useOnboardingStore((s) => s.closeAfterPublish);
   const { toast } = useToast();
   const [error, setError] = useState<string | null>(null);
 
@@ -48,8 +48,9 @@ export function usePublishProfile() {
       description: options.isEditing ? undefined : "You can change anything on it later from Edit profile.",
     });
     router.push(options.redirectTo(profile));
-    // Cleared after the navigation is under way, so the step doesn't flash empty first.
-    reset();
+    // Cleared after the navigation is under way, so the step doesn't flash empty first,
+    // and kept from loading again while the wizard is still on screen.
+    closeAfterPublish();
   };
 
   return { publishProfile, isPublishing: publish.isPending, error };

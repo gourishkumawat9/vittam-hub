@@ -26,7 +26,7 @@ function Score({
   const meta = scoreBand(band);
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="flex items-baseline justify-between gap-4">
         <span className="body-5 text-text-primary">{label}</span>
         <Badge variant={meta.badge}>{meta.label}</Badge>
       </div>
@@ -36,17 +36,17 @@ function Score({
       </p>
       <ProgressBar value={score} />
       <details className="group">
-        <summary className="caption-4 cursor-pointer list-none text-brand-700 transition-colors duration-300 ease-base hover:text-brand-800 dark:text-brand-300 [&::-webkit-details-marker]:hidden">
+        <summary className="caption-4 cursor-pointer list-none text-action-ink transition-colors duration-300 ease-base hover:text-action-hover [&::-webkit-details-marker]:hidden">
           <span className="group-open:hidden">See what counts</span>
           <span className="hidden group-open:inline">Hide details</span>
         </summary>
         <p className="caption-5 mt-2">{note}</p>
         <ul className="mt-2 flex flex-col gap-1.5">
           {factors.map((factor) => (
-            <li key={factor.key} className="flex items-center justify-between gap-3 text-xs">
+            <li key={factor.key} className="flex items-center justify-between gap-4 text-xs">
               <span className="flex min-w-0 items-center gap-2">
                 {factor.earned ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-success-600" aria-label="Earned" />
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brand-700 dark:text-brand-300" aria-label="Earned" />
                 ) : (
                   <Circle className="h-3.5 w-3.5 shrink-0 text-neutral-300 dark:text-neutral-600" aria-label="Not yet" />
                 )}

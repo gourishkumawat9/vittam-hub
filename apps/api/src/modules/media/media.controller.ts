@@ -1,9 +1,10 @@
-import { Body, Controller, Post, UseGuards, UsePipes } from "@nestjs/common";
+import { Body, Controller, Get, Post, UseGuards, UsePipes } from "@nestjs/common";
 import { ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler";
 import { z } from "zod";
 
 import { CurrentUser } from "../../common/decorators/current-user.decorator";
+import { Public } from "../../common/decorators/public.decorator";
 import { ACCOUNT_THROTTLER, UserThrottlerGuard } from "../../common/guards/user-throttler.guard";
 import { ZodValidationPipe } from "../../common/pipes/zod-validation.pipe";
 import type { AuthenticatedUser } from "../../common/types/authenticated-user";
@@ -31,6 +32,14 @@ type UploadUrlRequest = z.infer<typeof uploadUrlRequestSchema>;
 @Controller("v1/media")
 export class MediaController {
   constructor(private readonly mediaService: MediaService) {}
+
+  /** Whether uploads work on this server, so the website can show "opens soon" rather than an error. */
+  @Get("status")
+  @Public()
+  @ApiOperation({ summary: "Whether file uploads are available" })
+  status() {
+    return { uploadsEnabled: this.mediaService.uploadsEnabled() };
+  }
 
   /**
    * Every link issued here lets its holder store one file of up to 20 MB, so

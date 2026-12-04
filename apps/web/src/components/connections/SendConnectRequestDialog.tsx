@@ -115,7 +115,7 @@ export function SendConnectRequestDialog({ investor, open, onOpenChange }: SendC
             {...register("fundingRequirementAmount")}
           />
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <label className="text-sm font-medium text-text-primary">Pitch deck (optional)</label>
               <label className="flex cursor-pointer items-center gap-1.5 rounded-button border border-border px-3 py-2 text-xs font-medium text-text-primary hover:bg-background-secondary">

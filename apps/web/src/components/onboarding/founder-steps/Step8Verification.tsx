@@ -1,12 +1,13 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { uploadFile } from "@vittamhub/api-client";
+import { uploadFile, useUploadsEnabled } from "@vittamhub/api-client";
 import { DocumentType, startupDocumentPlan, verificationStepSchema, type VerificationStepInput } from "@vittamhub/types";
 import { CheckCircle2, FileText, Loader2, Upload } from "@vittamhub/ui/icons";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { UploadsOffNotice } from "@/components/documents/UploadsOffNotice";
 import { useAutosave } from "@/hooks/useAutosave";
 import { usePersona } from "@/hooks/usePersona";
 import { draftSection, useOnboardingStore } from "@/store/onboarding-store";
@@ -75,6 +76,8 @@ export function Step8Verification({ defaultValues, onNext, onBack }: StepProps) 
   const startup = draftSection<{ registrationStatus?: string; revenueStatus?: string; fundingStatus?: string }>(draft, "startupInfo");
   const plan = startupDocumentPlan({ ...startup, persona });
   const [uploadingType, setUploadingType] = useState<DocumentType | null>(null);
+  // Off until file storage is switched on for the site (UploadsOffNotice says so).
+  const uploadsEnabled = useUploadsEnabled();
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   const { handleSubmit, watch, setValue } = useForm<VerificationStepInput>({
@@ -114,9 +117,9 @@ export function Step8Verification({ defaultValues, onNext, onBack }: StepProps) 
     const isUploading = uploadingType === type;
     return (
       <li key={type} className="flex items-center justify-between gap-4 px-4 py-3.5">
-        <div className="flex min-w-0 items-start gap-3">
+        <div className="flex min-w-0 items-start gap-4">
           {uploaded ? (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-label="Uploaded" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-label="Uploaded" />
           ) : (
             <FileText className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
           )}
@@ -124,7 +127,7 @@ export function Step8Verification({ defaultValues, onNext, onBack }: StepProps) 
             <p className="title-4">{DOCUMENT_LABELS[type]}</p>
             {/* The reason comes before the ask: a bare list of document names read like a form to fill in. */}
             <p className="caption-5 mt-0.5">{DOCUMENT_BENEFITS[type]}</p>
-            {uploaded && <p className="mt-1 truncate text-xs font-medium text-success-700">{uploaded.fileName}</p>}
+            {uploaded && <p className="mt-1 truncate text-xs font-medium text-brand-800">{uploaded.fileName}</p>}
           </div>
         </div>
         <label className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-button border border-border px-3 py-1.5 text-xs font-semibold text-text-primary transition-colors hover:bg-background-secondary focus-within:ring-2 focus-within:ring-brand-primary">
@@ -135,7 +138,7 @@ export function Step8Verification({ defaultValues, onNext, onBack }: StepProps) 
             type="file"
             accept="application/pdf,image/png,image/jpeg,image/webp"
             className="sr-only"
-            disabled={uploadingType !== null}
+            disabled={uploadingType !== null || !uploadsEnabled}
             onChange={(e) => {
               const file = e.target.files?.[0];
               e.target.value = "";
@@ -159,6 +162,8 @@ export function Step8Verification({ defaultValues, onNext, onBack }: StepProps) 
         title="Documents"
         description="Nothing here blocks publishing. Documents are stored privately and used for automated checks and your Verified badge, never shown on your public page."
       />
+
+      <UploadsOffNotice what="documents" />
 
       <FieldSection title={`Start with these · ${plan.title}`} description={TIER_HINT[plan.tier]}>
         <ul className="flex flex-col divide-y divide-border rounded-card border border-border">{plan.key.map(renderRow)}</ul>

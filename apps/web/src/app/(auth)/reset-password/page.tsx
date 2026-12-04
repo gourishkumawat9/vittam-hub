@@ -28,15 +28,15 @@ export default function ResetPasswordPage() {
   if (mutation.isSuccess) {
     return (
       <AuthShell>
-        <div className="flex flex-col items-center gap-3 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-success-50">
-            <CheckCircle2 className="h-6 w-6 text-success-600" />
+        <div className="flex flex-col items-center gap-4 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50">
+            <CheckCircle2 className="h-6 w-6 text-brand-700 dark:text-brand-300" />
           </span>
-          <h1 className="font-heading text-xl font-semibold text-text-primary">Password updated</h1>
+          <h1 className="heading-4">Password updated</h1>
           <p className="text-sm text-text-secondary">You can now log in with your new password.</p>
           <Link
             href="/login"
-            className="mt-2 rounded-button bg-brand-primary px-5 py-2.5 text-sm font-semibold text-white"
+            className="mt-2 rounded-button bg-action px-6 py-2.5 text-sm font-semibold text-white hover:bg-action-hover"
           >
             Go to login
           </Link>
@@ -48,10 +48,10 @@ export default function ResetPasswordPage() {
   if (!token) {
     return (
       <AuthShell>
-        <div className="flex flex-col items-center gap-3 text-center">
-          <h1 className="font-heading text-xl font-semibold text-text-primary">Invalid reset link</h1>
+        <div className="flex flex-col items-center gap-4 text-center">
+          <h1 className="heading-4">Invalid reset link</h1>
           <p className="text-sm text-text-secondary">This password reset link is missing or malformed.</p>
-          <Link href="/forgot-password" className="mt-2 text-sm font-medium text-brand-primary hover:underline">
+          <Link href="/forgot-password" className="mt-2 text-sm font-medium text-action-ink hover:underline">
             Request a new link
           </Link>
         </div>
@@ -63,7 +63,7 @@ export default function ResetPasswordPage() {
     <AuthShell>
       <div className="flex flex-col gap-6">
         <div>
-          <h1 className="font-heading text-xl font-semibold text-text-primary">Choose a new password</h1>
+          <h1 className="heading-4">Choose a new password</h1>
         </div>
         <form
           onSubmit={handleSubmit((data) => mutation.mutate({ ...data, token }))}

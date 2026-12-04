@@ -31,7 +31,7 @@ const ICONS: Record<ToastVariant, typeof CheckCircle2> = {
 };
 
 const toastVariants = cva(
-  "pointer-events-auto relative flex w-full items-start gap-3 rounded-card border bg-surface p-4 shadow-lg",
+  "pointer-events-auto relative flex w-full items-start gap-4 rounded-card border bg-surface p-4 shadow-lg",
   {
     variants: {
       variant: {

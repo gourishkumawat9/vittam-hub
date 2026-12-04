@@ -1,6 +1,6 @@
 "use client";
 
-import { uploadFile } from "@vittamhub/api-client";
+import { uploadFile, useUploadsEnabled } from "@vittamhub/api-client";
 import { Building2, Camera, Loader2, Trash2, User } from "@vittamhub/ui/icons";
 import { useId, useRef, useState } from "react";
 
@@ -28,6 +28,8 @@ interface AvatarUploadProps {
  */
 export function AvatarUpload({ value, onChange, label, hint, kind = "photo" }: AvatarUploadProps) {
   const isLogo = kind === "logo";
+  // Off until file storage is switched on for the site: the picker then says so instead of failing.
+  const uploadsEnabled = useUploadsEnabled();
   const inputRef = useRef<HTMLInputElement>(null);
   const hintId = useId();
   const [picked, setPicked] = useState<File | null>(null);
@@ -71,7 +73,7 @@ export function AvatarUpload({ value, onChange, label, hint, kind = "photo" }: A
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          disabled={isUploading}
+          disabled={isUploading || !uploadsEnabled}
           aria-label={value ? `Change ${isLogo ? "logo" : "photo"}` : `Add ${isLogo ? "a logo" : "a photo"}`}
           aria-describedby={hintId}
           className={cn(
@@ -102,7 +104,7 @@ export function AvatarUpload({ value, onChange, label, hint, kind = "photo" }: A
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              disabled={isUploading}
+              disabled={isUploading || !uploadsEnabled}
               className="inline-flex items-center gap-2 rounded-button border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-background-secondary disabled:opacity-50"
             >
               <Camera className="h-4 w-4" aria-hidden="true" />
@@ -120,7 +122,9 @@ export function AvatarUpload({ value, onChange, label, hint, kind = "photo" }: A
             )}
           </div>
           <p id={hintId} className="text-xs text-text-secondary">
-            {hint ?? (isLogo ? "A square logo works best. JPG, PNG or WebP." : "A clear, front-facing photo builds trust. JPG, PNG or WebP.")}
+            {!uploadsEnabled
+              ? `${isLogo ? "Logo" : "Photo"} uploads open soon. You can add one later from your profile.`
+              : hint ?? (isLogo ? "A square logo works best. JPG, PNG or WebP." : "A clear, front-facing photo builds trust. JPG, PNG or WebP.")}
           </p>
         </div>
 

@@ -35,7 +35,7 @@ export function useLiveProfileStrength(): ProfileStrength | null {
 }
 
 function tone(percent: number) {
-  if (percent >= 80) return { label: "Strong", bar: "bg-success-600", text: "text-success-700 dark:text-success-400" };
+  if (percent >= 80) return { label: "Strong", bar: "bg-brand-700", text: "text-brand-800 dark:text-brand-200" };
   if (percent >= 50) return { label: "Getting there", bar: "bg-brand-600", text: "text-brand-700 dark:text-brand-300" };
   return { label: "Just started", bar: "bg-brand-500", text: "text-brand-700 dark:text-brand-300" };
 }
@@ -107,7 +107,7 @@ export function ProfileStrengthPanel({
                       className="flex w-full items-center justify-between gap-2 rounded-button px-2 py-1.5 text-left text-xs text-text-secondary transition-colors hover:bg-surface hover:text-text-primary"
                     >
                       {question.label}
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-action-ink" aria-hidden="true" />
                     </button>
                   ) : (
                     <span className="block px-2 py-1.5 text-xs text-text-secondary">{question.label}</span>

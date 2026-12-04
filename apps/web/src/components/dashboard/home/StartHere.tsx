@@ -18,13 +18,13 @@ export function StartHere({ title = "Start here", steps }: { title?: string; ste
   const done = steps.filter((step) => step.done).length;
   return (
     <Card className="flex flex-col gap-4 border-brand-200 bg-brand-50 dark:border-brand-800 dark:bg-brand-950/40">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-4">
         <h2 className="title-3">{title}</h2>
         <span className="caption-4 font-numeric">
           {done} of {steps.length} done
         </span>
       </div>
-      <ol className="grid gap-3 md:grid-cols-3">
+      <ol className="grid gap-4 md:grid-cols-3">
         {steps.map((step, index) => (
           <li key={step.title}>
             <Link
@@ -33,7 +33,7 @@ export function StartHere({ title = "Start here", steps }: { title?: string; ste
             >
               <span className="flex items-center gap-2">
                 {step.done ? (
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-success-600" aria-label="Done" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-brand-700 dark:text-brand-300" aria-label="Done" />
                 ) : (
                   <Circle className="h-5 w-5 shrink-0 text-brand-400" aria-label={`Step ${index + 1}`} />
                 )}

@@ -108,7 +108,7 @@ export function InvestorInfoStep({ defaultValues, onBack, isEditing = false }: I
   const moreFilled = hasAny([values.bio, values.investmentThesis, values.portfolioCompanies, values.preferredGeography, values.website, values.sebiCategory]);
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-10">
+    <form onSubmit={onSubmit} className="flex flex-col gap-12">
       <StepHeader
         title={isOrganisation ? "Your firm" : "How you invest"}
         minutes={2}
@@ -187,7 +187,7 @@ export function InvestorInfoStep({ defaultValues, onBack, isEditing = false }: I
             <Input label="Largest cheque (₹)" required type="number" inputMode="numeric" min={0} error={errors.checkSizeMaxAmount?.message} {...register("checkSizeMaxAmount")} />
           </div>
         )}
-        <button type="button" onClick={() => setExact(!exact)} className="self-start text-sm font-medium text-brand-primary hover:underline">
+        <button type="button" onClick={() => setExact(!exact)} className="self-start text-sm font-medium text-action-ink hover:underline">
           {exact ? "Pick a range instead" : "Enter exact amounts instead"}
         </button>
       </FieldSection>

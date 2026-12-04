@@ -4,6 +4,7 @@ import type { CommunityFeedFilters, CreatePostInput, UserRole } from "@vittamhub
 import { buildPaginatedResult, paginationToOffset } from "@vittamhub/utils";
 
 import { isDemoViewer } from "../../common/demo/demo-scope";
+import { rolesHiddenFrom } from "../../common/visibility/member-visibility";
 import { PrismaService } from "../../database/prisma/prisma.service";
 
 /** A few minutes of slack for a slow form and a device clock that runs fast. */
@@ -64,7 +65,8 @@ export class PostsService {
   async feed(filters: CommunityFeedFilters, userId: string) {
     const where: Prisma.PostWhereInput = {
       // Demo accounts post into their own feed; real users never see demo posts (common/demo/demo-scope.ts).
-      author: { isDemo: await isDemoViewer(this.prisma, userId) },
+      // A founder doesn't see posts by members founders can't see yet (common/visibility/member-visibility.ts).
+      author: { isDemo: await isDemoViewer(this.prisma, userId), role: { notIn: await rolesHiddenFrom(this.prisma, userId) } },
       ...(filters.type?.length ? { type: { in: filters.type } } : {}),
       ...(filters.startupId ? { startupId: filters.startupId } : {}),
       ...(filters.bookmarkedOnly ? { bookmarks: { some: { userId } } } : {}),

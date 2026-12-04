@@ -21,6 +21,55 @@ type DemoAccount = {
 const now = () => new Date();
 
 /**
+ * The demo accounts' made-up logos (startups, investor fund, incubator,
+ * university) and the startups' covers and product pictures, served by the
+ * website from public/images/demo. They show what a startup profile looks
+ * like once a founder adds pictures; each product picture says it is a demo
+ * startup made up for VittamHub (CLAUDE.md §2).
+ */
+const demoImage = (file: string) => `${(process.env.APP_URL ?? "https://vittamhub.com").replace(/\/$/, "")}/images/demo/${file}`;
+
+/**
+ * The rest of a demo startup's profile: the wizard's optional sections
+ * (product, team, traction, funding) and a few milestones, so the public
+ * profile shows every section a founder can fill in. All of it is made up and
+ * reads as demo content (CLAUDE.md §2); the public page also says so.
+ */
+type DemoStory = {
+  product: { productName: string; description: string; screenshot: string };
+  team: { fullName: string; role: string; category: "FOUNDER" | "COFOUNDER" | "ADVISOR" }[];
+  milestones: { type: "IDEA_CREATED" | "PROTOTYPE" | "MVP" | "AWARD"; title: string; description?: string; achievedAt: string }[];
+  traction?: Omit<Prisma.StartupTractionUncheckedCreateInput, "startupId">;
+  funding?: Omit<Prisma.StartupFundingUncheckedCreateInput, "startupId">;
+};
+
+async function withDemoStory<T extends { id: string }>(tx: Prisma.TransactionClient, startup: T, story: DemoStory): Promise<T> {
+  const startupId = startup.id;
+  const product = {
+    productName: story.product.productName,
+    description: story.product.description,
+    screenshots: [demoImage(story.product.screenshot)],
+  };
+  await tx.startupProduct.upsert({ where: { startupId }, update: product, create: { ...product, startupId } });
+  if (story.traction) {
+    await tx.startupTraction.upsert({ where: { startupId }, update: story.traction, create: { ...story.traction, startupId } });
+  }
+  if (story.funding) {
+    await tx.startupFunding.upsert({ where: { startupId }, update: story.funding, create: { ...story.funding, startupId } });
+  }
+  // Added once, then left alone: people trying the demo add their own milestones and team members.
+  if ((await tx.startupTeamMember.count({ where: { startupId } })) === 0) {
+    await tx.startupTeamMember.createMany({ data: story.team.map((member) => ({ ...member, startupId })) });
+  }
+  if ((await tx.startupMilestone.count({ where: { startupId } })) === 0) {
+    await tx.startupMilestone.createMany({
+      data: story.milestones.map((milestone) => ({ ...milestone, achievedAt: new Date(milestone.achievedAt), startupId })),
+    });
+  }
+  return startup;
+}
+
+/**
  * What the wizard's first step asks everyone for. Filled in so that "Edit
  * profile" on a demo account opens complete and can be saved straight away:
  * with these blank, saving any edit failed on "Personal details: Required".
@@ -52,7 +101,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     email: `founder@${DEMO_EMAIL_DOMAIN}`,
     fullName: "Demo Founder",
     role: UserRole.FOUNDER,
-    profile: (tx, ownerId) => {
+    profile: async (tx, ownerId) => {
       const data = {
         name: "Demo Startup",
         tagline: "AI study planner for college students (demo profile)",
@@ -67,15 +116,55 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
         foundedYear: 2026,
         location: "Jaipur, India",
         headquarters: "Jaipur, India",
+        logoUrl: demoImage("demo-startup-logo.svg"),
+        // Made up like the logo. Shared logins: a cover someone changed while trying the profile comes back at the next boot.
+        coverImageUrl: demoImage("demo-startup-cover.webp"),
+        problemStatement:
+          "Students get a syllabus on day one and a pile of deadlines by week six. Most study plans are made once and dropped the first time a student falls behind.",
+        solution:
+          "Upload the syllabus and the app spreads every topic across the semester. Miss a session and it moves the rest of the week, so the plan stays one a student can keep.",
+        uniqueValueProposition: "The plan changes when the student does: it re-plans the week after every missed session instead of piling work up.",
+        businessModelSummary: "Free for students during the beta. A paid student plan and a campus licence for colleges come next.",
+        mission: "Help every student finish the semester without an all-nighter.",
+        teamSize: 2,
         isFundraising: true,
         verificationStatus: "VERIFIED" as const,
         verifiedAt: now(),
         publishedAt: now(),
       };
-      return tx.startup.upsert({
+      const startup = await tx.startup.upsert({
         where: { ownerId },
         update: data,
         create: { ...data, ownerId, slug: "demo-startup" },
+      });
+      return withDemoStory(tx, startup, {
+        product: {
+          productName: "Demo Study Planner",
+          description: "A week planner on the web and a phone app that shows today's sessions and moves missed ones.",
+          screenshot: "demo-startup-product.webp",
+        },
+        team: [
+          { fullName: "Demo Founder", role: "Founder, product", category: "FOUNDER" },
+          { fullName: "Demo Co-founder", role: "Co-founder, engineering", category: "COFOUNDER" },
+        ],
+        milestones: [
+          { type: "IDEA_CREATED", title: "Started from our own exam timetable", achievedAt: "2026-01-15" },
+          { type: "PROTOTYPE", title: "First prototype tested with classmates", achievedAt: "2026-04-10" },
+          {
+            type: "MVP",
+            title: "Beta opened to students at one college",
+            description: "Web planner and phone app, free during the beta.",
+            achievedAt: "2026-08-20",
+          },
+        ],
+        traction: { totalUsers: 180, retentionRatePercent: new Prisma.Decimal(46), growthRatePercent: new Prisma.Decimal(12), awards: ["Campus hackathon, runner-up (demo)"] },
+        funding: {
+          fundingTypes: ["ANGEL", "GRANT"],
+          currentRaiseAmount: new Prisma.Decimal(2500000),
+          fundingGoalAmount: new Prisma.Decimal(2500000),
+          useOfFunds: "Two engineers for a year and pilots at three more colleges.",
+          runwayMonths: 6,
+        },
       });
     },
   },
@@ -83,7 +172,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     email: `founder2@${DEMO_EMAIL_DOMAIN}`,
     fullName: "Demo Founder Two",
     role: UserRole.FOUNDER,
-    profile: (tx, ownerId) => {
+    profile: async (tx, ownerId) => {
       const data = {
         name: "Demo Fintech Startup",
         tagline: "UPI savings app for first-time earners (demo profile)",
@@ -98,15 +187,29 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
         foundedYear: 2026,
         location: "Bengaluru, India",
         headquarters: "Bengaluru, India",
+        logoUrl: demoImage("demo-fintech-startup-logo.svg"),
+        // Made up like the logo. Shared logins: a cover someone changed while trying the profile comes back at the next boot.
+        coverImageUrl: demoImage("demo-fintech-startup-cover.webp"),
+        problemStatement: "First-time earners pay for almost everything by UPI and rarely see the small amounts add up, so saving never starts.",
+        solution: "Every UPI payment is rounded up to the next ten rupees and the change goes to a savings goal the person picks.",
         isFundraising: false,
         verificationStatus: "VERIFIED" as const,
         verifiedAt: now(),
         publishedAt: now(),
       };
-      return tx.startup.upsert({
+      const startup = await tx.startup.upsert({
         where: { ownerId },
         update: data,
         create: { ...data, ownerId, slug: "demo-fintech-startup" },
+      });
+      return withDemoStory(tx, startup, {
+        product: {
+          productName: "Demo Round-up",
+          description: "A concept app: round-ups on UPI payments, a savings goal and a weekly summary.",
+          screenshot: "demo-fintech-startup-product.webp",
+        },
+        team: [{ fullName: "Demo Founder Two", role: "Founder", category: "FOUNDER" }],
+        milestones: [{ type: "IDEA_CREATED", title: "Idea from a first salary that vanished by the 20th", achievedAt: "2026-06-01" }],
       });
     },
   },
@@ -117,6 +220,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     profile: (tx, ownerId) => {
       const data = {
         firmName: "Demo Angel Fund",
+        logoUrl: demoImage("demo-angel-fund-logo.svg"),
         investorType: "ANGEL" as const,
         bio: "Demo investor profile for trying VittamHub. Backs early student and consumer startups.",
         checkSizeMinAmount: new Prisma.Decimal(500000),
@@ -164,6 +268,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     profile: async (tx, ownerId) => {
       const data = {
         organizationName: "Demo Incubator",
+        logoUrl: demoImage("demo-incubator-logo.svg"),
         description:
           "Demo incubator profile for trying VittamHub. Takes student and first-time founders in edtech and fintech from idea to a working MVP.",
         industries: ["EDTECH", "FINTECH"],
@@ -210,6 +315,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     profile: async (tx, ownerId) => {
       const data = {
         institutionName: "Demo University",
+        logoUrl: demoImage("demo-university-logo.svg"),
         affiliationType: "STATE_PRIVATE_UNIVERSITY",
         city: "Jaipur",
         state: "Rajasthan",

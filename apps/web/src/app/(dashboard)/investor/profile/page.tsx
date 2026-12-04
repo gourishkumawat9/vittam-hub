@@ -30,7 +30,7 @@ function toggle<T>(list: T[] | undefined, item: T): T[] {
 /** One titled block of the form. */
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <Card className="flex flex-col gap-5">
+    <Card className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
         <h2 className="title-2">{title}</h2>
         {description && <p className="caption-5">{description}</p>}
@@ -248,7 +248,7 @@ export default function InvestorProfilePage() {
         <aside className="flex flex-col gap-4 lg:sticky lg:top-24" aria-label="Preview and save">
           <PanelTitle icon={Eye} title="How founders see you" />
           <InvestorCard investor={preview} preview />
-          <Card className="flex flex-col gap-3">
+          <Card className="flex flex-col gap-4">
             <Button type="submit" isLoading={updateProfile.isPending} disabled={!isDirty}>
               Save changes
             </Button>
@@ -262,7 +262,7 @@ export default function InvestorProfilePage() {
           </Card>
           <Link
             href="/settings#verification"
-            className="flex items-center gap-2 rounded-card border border-border px-4 py-3 text-sm text-text-secondary transition-colors hover:bg-background-secondary hover:text-text-primary"
+            className="flex items-center gap-2 rounded-card border border-border px-4 py-4 text-sm text-text-secondary transition-colors hover:bg-background-secondary hover:text-text-primary"
           >
             <ShieldCheck className="h-4 w-4 shrink-0 text-brand-primary" aria-hidden="true" />
             See what your Verified badge still needs
