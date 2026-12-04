@@ -17,6 +17,20 @@ export function roleHome(role: string): string {
   return ROLE_HOME[role] ?? "/community";
 }
 
+const ACCOUNT_TYPE: Record<string, string> = {
+  FOUNDER: "a startup founder account",
+  INVESTOR: "an investor account",
+  MENTOR: "a mentor account",
+  INCUBATOR: "an incubator account",
+  UNIVERSITY: "a university account",
+  ADMIN: "an admin account",
+};
+
+/** "an investor account", for sentences that tell someone which kind of account they're in. */
+export function accountTypePhrase(role: string): string {
+  return ACCOUNT_TYPE[role.toUpperCase()] ?? "a VittamHub account";
+}
+
 /**
  * The other roles founders can see in the product today. A plain-string copy
  * of FOUNDER_VISIBLE_ROLES in @vittamhub/types (middleware.test.ts checks the

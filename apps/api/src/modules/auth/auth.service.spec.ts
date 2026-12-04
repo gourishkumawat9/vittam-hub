@@ -448,15 +448,46 @@ describe("AuthService", () => {
       expect(prisma.user.create).not.toHaveBeenCalled();
     });
 
-    it("signs an existing account in without changing its role, whatever account type the sign-up page sent", async () => {
+    it("signs an existing account in from the sign-up page when it is the account type picked there", async () => {
       const { service, prisma, usersService } = setup();
       usersService.findByOAuthAccount.mockResolvedValue(fakeUser({ role: "FOUNDER" }));
 
-      const result = await service.findOrCreateOAuthUser(GOOGLE_PROFILE, META, "MENTOR");
+      // A student is a founder account too.
+      const result = await service.findOrCreateOAuthUser(GOOGLE_PROFILE, META, "STUDENT");
 
       expect(result.mfaRequired).toBe(false);
       expect(prisma.user.create).not.toHaveBeenCalled();
-      expect(prisma.user.update).not.toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ role: expect.anything() }) }));
+    });
+
+    it("doesn't open an investor account for someone who picked startup founder on the sign-up page", async () => {
+      const { service, prisma, usersService } = setup();
+      usersService.findByOAuthAccount.mockResolvedValue(fakeUser({ role: "INVESTOR" }));
+
+      await expect(service.findOrCreateOAuthUser(GOOGLE_PROFILE, META, "STARTUP_FOUNDER")).rejects.toMatchObject({
+        reason: "oauth_other_role",
+        existingRole: "INVESTOR",
+      });
+      expect(prisma.refreshToken.create).not.toHaveBeenCalled();
+      expect(prisma.user.update).not.toHaveBeenCalled();
+    });
+
+    it("doesn't link or open an existing account of another type found by its email", async () => {
+      const { service, prisma, usersService } = setup();
+      usersService.findByOAuthAccount.mockResolvedValue(null);
+      usersService.findByEmail.mockResolvedValue(fakeUser({ role: "INVESTOR", emailVerifiedAt: new Date() }));
+
+      await expect(service.findOrCreateOAuthUser(GOOGLE_PROFILE, META, "STARTUP_FOUNDER")).rejects.toMatchObject({ reason: "oauth_other_role" });
+      expect(prisma.oAuthAccount.create).not.toHaveBeenCalled();
+      expect(prisma.refreshToken.create).not.toHaveBeenCalled();
+    });
+
+    it("still signs any account in from the login page, where no account type is picked", async () => {
+      const { service, usersService } = setup();
+      usersService.findByOAuthAccount.mockResolvedValue(fakeUser({ role: "INVESTOR" }));
+
+      const result = await service.findOrCreateOAuthUser(GOOGLE_PROFILE, META);
+
+      expect(result.mfaRequired).toBe(false);
     });
   });
 

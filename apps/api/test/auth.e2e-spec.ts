@@ -202,6 +202,36 @@ describe("Auth (e2e)", () => {
       expect((await refresh(reg.cookies)).status).toBe(401);
     });
 
+    it("logging in to another account on the same browser ends the session it replaces", async () => {
+      const investor = await registerViaApi(app, { role: "INVESTOR" });
+      const founder = await registerViaApi(app, { role: "FOUNDER" });
+
+      // The browser still holds the investor's cookies when the founder logs in.
+      const switched = await request(app.getHttpServer())
+        .post("/v1/auth/login")
+        .set("Cookie", cookieHeader(investor.cookies))
+        .set("X-CSRF-Token", CSRF_TOKEN)
+        .send({ email: founder.email, password: founder.password });
+      expect(switched.status).toBe(200);
+      expect(switched.body.data.user.role).toBe("FOUNDER");
+
+      expect((await refresh(investor.cookies)).status).toBe(401);
+      expect((await refresh(normalizeSetCookie(switched.headers["set-cookie"]))).status).toBe(200);
+    });
+
+    it("a failed login leaves the session already on the browser alone", async () => {
+      const investor = await registerViaApi(app, { role: "INVESTOR" });
+
+      const failed = await request(app.getHttpServer())
+        .post("/v1/auth/login")
+        .set("Cookie", cookieHeader(investor.cookies))
+        .set("X-CSRF-Token", CSRF_TOKEN)
+        .send({ email: investor.email, password: "Wrong-password-123!" });
+      expect(failed.status).toBe(401);
+
+      expect((await refresh(investor.cookies)).status).toBe(200);
+    });
+
     it("a token retired by rotation can't renew after logout, even moments later", async () => {
       const reg = await registerViaApi(app);
       const refreshed = await refresh(reg.cookies);

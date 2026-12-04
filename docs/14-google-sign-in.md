@@ -13,11 +13,21 @@ reports Google as configured (`GET /v1/auth/providers`).
   and a new account gets that persona and its role. Google has already
   verified the email, so there is no verify-email step: the person lands in
   `/onboarding`, where the profile strength meter counts name, email and
-  account type, and asks for mobile number and nationality next.
+  account type, and asks for mobile number and nationality next. If the
+  address already has an account of the type picked, Google just signs it in.
+  If it has another type (picked "Startup founder", but the address is an
+  investor account), nothing is opened: the person goes back to
+  `/register?error=oauth_other_role&account=investor`, which says which
+  account the address has and offers to log in to it.
 - **Login page.** An existing account (matched on the Google account, then on
   the Google-verified email) signs in. An address with no account is sent to
   `/register?error=oauth_no_account` to pick an account type and continue with
   Google again, so nobody is silently made a founder.
+- **Still signed in.** Log in and sign-up no longer forward a browser that is
+  still signed in to that account's dashboard. They say which account it is
+  (read from the session cookie on the server) and offer to go to it or use
+  another one. Signing in or up as someone else ends the replaced session on
+  the server too (`AuthController.endReplacedSession`).
 - Existing rules still apply: two-factor accounts still pass their second
   factor, demo accounts can't use Google, and an unconfirmed email/password
   account with the same address is taken over by the Google owner (see
