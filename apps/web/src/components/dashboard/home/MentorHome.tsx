@@ -47,7 +47,7 @@ export function MentorHome({ firstName }: { firstName: string }) {
   return (
     <div className="flex flex-col gap-12">
       <PageHeader
-        photo="mentorsHero"
+        photo="mentorHome"
         title={`Welcome back, ${firstName}`}
         description={
           pending.length > 0

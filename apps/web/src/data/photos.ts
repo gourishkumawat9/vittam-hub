@@ -1,8 +1,8 @@
 /**
  * Photographs used across the site and the dashboards.
  *
- * Every one was made for VittamHub (December 2026, from the owner's image
- * list): Indian settings, light and calm, no words or logos in the picture.
+ * Every one was made for VittamHub (December 2026, from the owner's two
+ * image lists): Indian settings, light and calm, no words or logos in the picture.
  *
  * Every photo shows what its page is for (an idea being built, a mentor's
  * conversation, a programme, a campus, a deal), never a landmark or a
@@ -31,7 +31,7 @@ function photo(name: string, alt: string, width: number, height: number, focus?:
 }
 
 export const PHOTOS = {
-  /** A founder building the first version. For founders, About, Discover. */
+  /** A founder building the first version. For founders. */
   foundersHero: photo(
     "founders-hero",
     "Hands fitting a panel onto a small satellite prototype on a lab bench, beside design sketches",
@@ -46,7 +46,7 @@ export const PHOTOS = {
     1600,
     600,
   ),
-  /** A mentor guiding a founder. Founders' mentorship page, mentors directory. */
+  /** A mentor guiding a founder. Founders' mentorship page. */
   mentorshipHeader: photo(
     "mentorship-header",
     "An older woman and a young man at a round table, going over product sketches together",
@@ -54,7 +54,7 @@ export const PHOTOS = {
     1066,
     "50% 55%",
   ),
-  /** An experienced hand at the drawing board. For mentors, a mentor's home. */
+  /** An experienced hand at the drawing board. For mentors. */
   mentorsHero: photo(
     "mentors-hero",
     "A woman pinning up an architectural drawing while a young man looks on, with a scale model on the desk",
@@ -62,7 +62,7 @@ export const PHOTOS = {
     1200,
     "45% 50%",
   ),
-  /** A prototype shown to an investor. For investors, investor home, finding investors. */
+  /** A prototype shown to an investor. For investors. */
   investorsHero: photo(
     "investors-hero",
     "A water-filter prototype shown to a visitor on a rooftop, beside a laptop with a simple chart",
@@ -77,14 +77,14 @@ export const PHOTOS = {
     1600,
     600,
   ),
-  /** A cohort at work. Incubators and accelerators. */
+  /** A cohort at work. For incubators and accelerators. */
   incubatorsHero: photo(
     "incubators-hero",
     "A workshop room with sketches pinned to the wall and a cart prototype on the bench",
     1600,
     1200,
   ),
-  /** Campus. Universities and their startup cells. */
+  /** Campus. For universities, and the university directory. */
   universitiesHero: photo(
     "universities-hero",
     "Students walking across a college courtyard after rain",
@@ -92,10 +92,89 @@ export const PHOTOS = {
     1200,
     "50% 45%",
   ),
-  /** Events and talks. Founder home, the community. */
+  /** Events and talks. The community. */
   communityMeetup: photo(
     "community-meetup",
     "An audience at a meetup, seen from behind, listening to a speaker beside a blank screen",
+    1600,
+    1066,
+    "50% 60%",
+  ),
+  /** A founder's own desk. Founder home. */
+  founderHome: photo(
+    "founder-home",
+    "A young founder at a desk by a jaali window, with a laptop, a notebook of boxes and arrows, and sticky notes on the wall",
+    1600,
+    1066,
+    "40% 50%",
+  ),
+  /** An investor's desk, a chair waiting for a founder. Investor home. */
+  investorHome: photo(
+    "investor-home",
+    "A person in a light blue shirt reviewing charts on a tablet at a bright office desk, with an empty chair opposite",
+    1600,
+    1066,
+    "55% 50%",
+  ),
+  /** A mentor on a call. Mentor home. */
+  mentorHome: photo(
+    "mentor-home",
+    "An older mentor on a video call at a desk at home, sketching a growth curve in a notebook",
+    1600,
+    1066,
+    "50% 45%",
+  ),
+  /** A pitch rehearsal. Incubator home. */
+  incubatorHome: photo(
+    "incubator-home",
+    "A founder presenting beside a blank screen while three mentors in the front row take notes",
+    1600,
+    1066,
+    "45% 55%",
+  ),
+  /** A campus innovation lab. University home. */
+  universityHome: photo(
+    "university-home",
+    "Two students at a workbench in a campus innovation lab, with a 3D printer between them",
+    1600,
+    1066,
+    "50% 60%",
+  ),
+  /** Many startups in one place. About. */
+  about: photo(
+    "about",
+    "A bright co-working space with founders and mentors at work along a long shared table and at a whiteboard",
+    1600,
+    1200,
+  ),
+  /** A demo day. Investors' Discover. */
+  discover: photo(
+    "discover",
+    "Visitors walking along a row of startup prototypes on tables at a campus demo day",
+    1600,
+    1066,
+    "40% 55%",
+  ),
+  /** Mentor office hours. The mentors directory. */
+  mentorsDirectory: photo(
+    "mentors-directory",
+    "Mentors and founders talking at small round tables in a bright room",
+    1600,
+    1066,
+    "50% 60%",
+  ),
+  /** A deck taking shape. A founder's Investors page. */
+  findInvestors: photo(
+    "find-investors",
+    "Hands arranging printed pitch deck pages of simple charts on a wooden table",
+    1600,
+    1066,
+    "60% 45%",
+  ),
+  /** A co-working floor. The incubator directory. */
+  incubatorsDirectory: photo(
+    "incubators-directory",
+    "An incubator's open co-working floor seen from a mezzanine, with small teams at white desks",
     1600,
     1066,
     "50% 60%",

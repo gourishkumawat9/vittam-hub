@@ -37,7 +37,7 @@ export default function IncubatorsDirectoryPageGate() {
 function ComingSoon() {
   return (
     <div className="flex flex-col gap-12">
-      <PageHeader photo="incubatorsHero" title="Incubators and accelerators" description="The incubator and accelerator directory opens to founders soon." />
+      <PageHeader photo="incubatorsDirectory" title="Incubators and accelerators" description="The incubator and accelerator directory opens to founders soon." />
       <ComingSoonPanel
         title="Programmes open to founders soon"
         description={<p>When it opens, you&apos;ll see which incubators and accelerators are taking applications, who can apply and until when, and apply through their own form.</p>}
@@ -72,7 +72,7 @@ function IncubatorsDirectoryPage({ preview }: { preview: boolean }) {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
-        photo="incubatorsHero"
+        photo="incubatorsDirectory"
         title="Incubators and accelerators"
         description="Programmes that take startups in. Each page shows when applications open, how long the programme runs and who can apply."
       />

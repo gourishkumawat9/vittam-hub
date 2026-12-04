@@ -25,7 +25,7 @@ export default function MentorsDirectoryPage() {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
-        photo="mentorshipHeader"
+        photo="mentorsDirectory"
         title="Mentors"
         description="Search by expertise and request a session with your question. A mentor sets the time once they accept."
       />
