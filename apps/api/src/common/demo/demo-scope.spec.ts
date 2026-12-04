@@ -27,8 +27,8 @@ describe("demo sandbox", () => {
   });
 
   it("filters listings to the viewer's own side", async () => {
-    expect(sameSandbox(await isDemoViewer(prisma, "demo1"))).toEqual({ owner: { isDemo: true } });
-    expect(sameSandbox(await isDemoViewer(prisma, "real1"))).toEqual({ owner: { isDemo: false } });
+    expect(sameSandbox(await isDemoViewer(prisma, "demo1"))).toEqual({ owner: { isDemo: true, suspendedAt: null } });
+    expect(sameSandbox(await isDemoViewer(prisma, "real1"))).toEqual({ owner: { isDemo: false, suspendedAt: null } });
   });
 
   it("lets demo talk to demo and real talk to real, never across", async () => {

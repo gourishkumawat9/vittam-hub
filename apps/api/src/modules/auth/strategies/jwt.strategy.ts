@@ -89,7 +89,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         userId: payload.sub,
         revokedAt: null,
         expiresAt: { gt: new Date() },
-        user: { deletedAt: null },
+        // A suspended account (modules/admin) is signed out at once, like a deleted one.
+        user: { deletedAt: null, suspendedAt: null },
       },
       select: { user: { select: { email: true, role: true } } },
     });

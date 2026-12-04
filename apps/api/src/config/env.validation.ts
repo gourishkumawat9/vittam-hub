@@ -59,6 +59,11 @@ export const envSchema = z.object({
   // The roles founders can see and reach (FOUNDER_VISIBLE_ROLES in @vittamhub/types,
   // none in December 2026). Meant for tests; leave unset on a real host.
   FOUNDER_VISIBLE_ROLES: z.string().optional(),
+  // Who may open the admin panel: comma-separated email addresses. Unset = nobody
+  // (the panel fails closed). Each address gets a dedicated admin account at boot
+  // (modules/admin/admin-accounts.bootstrap.ts). Set it in the host's settings,
+  // never in the code. See docs/15-admin-panel.md.
+  ADMIN_EMAILS: z.string().optional(),
   // Turns on demo logins for every stakeholder (modules/demo). Unset = demo logins off.
   DEMO_ACCOUNTS_PASSWORD: z.string().optional(),
   EMAIL_FROM: z.string().optional(),
@@ -109,6 +114,7 @@ const PRODUCTION_RECOMMENDED: Array<{ key: keyof Env; consequence: string }> = [
   { key: "STORAGE_PUBLIC_BUCKET", consequence: "logo and avatar uploads cannot work" },
   { key: "STORAGE_PUBLIC_CDN_URL", consequence: "uploaded-document URL validation cannot work" },
   { key: "SENTRY_DSN", consequence: "no error monitoring — failures are only visible in raw logs" },
+  { key: "ADMIN_EMAILS", consequence: "nobody can open the admin panel" },
 ];
 
 export function validateEnv(config: Record<string, unknown>): Env {

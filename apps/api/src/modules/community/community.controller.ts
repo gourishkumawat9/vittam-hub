@@ -47,13 +47,13 @@ export class CommunityController {
   @UsePipes(new ZodValidationPipe(createPostInputSchema))
   @ApiOperation({ summary: "Create a post (founders post updates, admins post announcements)" })
   createPost(@CurrentUser() user: AuthenticatedUser, @Body() input: CreatePostInput) {
-    return this.postsService.create(user.sub, user.role, input);
+    return this.postsService.create(user, input);
   }
 
   @Delete("posts/:id")
   @ApiOperation({ summary: "Delete one of the caller's own posts (an admin can remove any post)" })
   removePost(@CurrentUser() user: AuthenticatedUser, @Param("id") id: string) {
-    return this.postsService.remove(user.sub, user.role, id);
+    return this.postsService.remove(user, id);
   }
 
   @Get("posts/:id/comments")
