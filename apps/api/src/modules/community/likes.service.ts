@@ -31,6 +31,10 @@ export class LikesService {
         isDemoViewer(this.prisma, userId),
       ]);
       if (!comment || comment.post.author.isDemo !== viewerIsDemo) throw new NotFoundException("Comment not found");
+      // And on a post this viewer can open (a founder can't reach a hidden member's post through its comments).
+      await findVisiblePost(this.prisma, comment.postId, userId).catch(() => {
+        throw new NotFoundException("Comment not found");
+      });
     }
 
     const where = { userId, postId: target.postId ?? null, commentId: target.commentId ?? null };

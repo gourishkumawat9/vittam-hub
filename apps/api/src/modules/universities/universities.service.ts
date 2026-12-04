@@ -5,6 +5,7 @@ import { buildPaginatedResult, paginationToOffset } from "@vittamhub/utils";
 
 import { isDemoViewer, sameSandbox } from "../../common/demo/demo-scope";
 import { LISTED_VERIFICATION, VERIFIED_FIRST } from "../../common/verification/listed-profiles";
+import { rolesHiddenFrom, visibleOwner } from "../../common/visibility/member-visibility";
 import { PrismaService } from "../../database/prisma/prisma.service";
 
 /** Mirrors MentorsService's shape (search + get-by-id) — see docs/07-backend-architecture.md. */
@@ -14,10 +15,10 @@ export class UniversitiesService {
 
   /** `callerId` keeps demo and real accounts apart — see common/demo/demo-scope.ts. */
   async list(filters: UniversitySearchFilters, callerId?: string | null) {
-    const viewerIsDemo = await isDemoViewer(this.prisma, callerId);
+    const [viewerIsDemo, hiddenRoles] = await Promise.all([isDemoViewer(this.prisma, callerId), rolesHiddenFrom(this.prisma, callerId)]);
     const where: Prisma.UniversityProfileWhereInput = {
       isPublic: true,
-      AND: [sameSandbox(viewerIsDemo)],
+      AND: [sameSandbox(viewerIsDemo), visibleOwner(hiddenRoles)],
       verificationStatus: LISTED_VERIFICATION,
       ...(filters.departments?.length ? { departments: { hasSome: filters.departments } } : {}),
       ...(filters.programsOffered?.length ? { programsOffered: { hasSome: filters.programsOffered } } : {}),

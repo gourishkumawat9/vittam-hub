@@ -1,7 +1,8 @@
 import { Prisma } from "@prisma/client";
 import { DEFAULT_PERSONA_FOR_ROLE, IncubatorKind, InvestorType, MemberPersona, UserRole } from "@vittamhub/types";
 
-import type { PrismaService } from "../../database/prisma/prisma.service";
+/** The service or a transaction: these only read, and saveDraft reads inside its lock. */
+type Db = Prisma.TransactionClient;
 
 type Draft = Record<string, unknown>;
 
@@ -25,7 +26,7 @@ function pick<T extends Record<string, unknown>>(row: T, keys: readonly (keyof T
   return plain(Object.fromEntries(keys.map((key) => [key, row[key]])));
 }
 
-async function personalDetails(prisma: PrismaService, userId: string): Promise<Draft> {
+async function personalDetails(prisma: Db, userId: string): Promise<Draft> {
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { fullName: true, avatarUrl: true, profile: true },
@@ -55,7 +56,7 @@ async function personalDetails(prisma: PrismaService, userId: string): Promise<D
   });
 }
 
-async function startupSections(prisma: PrismaService, userId: string): Promise<Draft> {
+async function startupSections(prisma: Db, userId: string): Promise<Draft> {
   const startup = await prisma.startup.findFirst({
     where: { ownerId: userId, deletedAt: null },
     include: { product: true, market: true, traction: true, funding: true, preference: true, teamMembers: { orderBy: { createdAt: "asc" } } },
@@ -160,12 +161,12 @@ async function startupSections(prisma: PrismaService, userId: string): Promise<D
 }
 
 /** Your role at the organisation, kept on your own profile. */
-async function designationOf(prisma: PrismaService, userId: string): Promise<Draft> {
+async function designationOf(prisma: Db, userId: string): Promise<Draft> {
   const profile = await prisma.userProfile.findUnique({ where: { userId }, select: { designation: true } });
   return plain({ designation: profile?.designation });
 }
 
-async function roleSection(prisma: PrismaService, userId: string, role: string): Promise<Draft> {
+async function roleSection(prisma: Db, userId: string, role: string): Promise<Draft> {
   switch (role) {
     case UserRole.FOUNDER:
       return startupSections(prisma, userId);
@@ -284,7 +285,7 @@ async function roleSection(prisma: PrismaService, userId: string, role: string):
  * "Add product details" on their dashboard was asked to type their whole
  * startup in again.
  */
-export async function draftFromPublishedProfile(prisma: PrismaService, userId: string, role: string): Promise<Draft> {
+export async function draftFromPublishedProfile(prisma: Db, userId: string, role: string): Promise<Draft> {
   const [personal, sections] = await Promise.all([personalDetails(prisma, userId), roleSection(prisma, userId, role)]);
   return { personalDetails: personal, ...sections };
 }
@@ -295,7 +296,7 @@ export async function draftFromPublishedProfile(prisma: PrismaService, userId: s
  * (an investment firm is not an angel; an accelerator is not an incubator),
  * so no one types the same thing twice. Null when there is nothing to fill.
  */
-export async function draftFromSignUp(prisma: PrismaService, userId: string, role: string): Promise<Draft | null> {
+export async function draftFromSignUp(prisma: Db, userId: string, role: string): Promise<Draft | null> {
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { fullName: true, avatarUrl: true, profile: { select: { mobileNumber: true, nationality: true, persona: true } } },
