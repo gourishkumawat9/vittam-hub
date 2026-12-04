@@ -2,7 +2,7 @@
 
 import { useCurrentUser } from "@vittamhub/api-client";
 import { foundersCanSee, UserRole } from "@vittamhub/types";
-import { BarChart3, Bookmark, Briefcase, Building2, Calendar, CalendarClock, ChevronDown, Compass, FolderLock, GraduationCap, Handshake, Inbox, Kanban, LayoutDashboard, MessageCircle, Network, School, Search, Settings, Shield, Target, UserRound, Users } from "@vittamhub/ui/icons";
+import { BarChart3, Bookmark, Briefcase, Building2, Calendar, CalendarClock, ChevronDown, Compass, FolderLock, GraduationCap, Handshake, History, Inbox, Kanban, LayoutDashboard, MessageCircle, MessageSquareText, Network, School, Search, Settings, Shield, Target, UserRound, Users, Users2 } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -103,7 +103,19 @@ const ROLE_NAV: Record<string, NavGroup[]> = {
   ],
   INCUBATOR: [{ items: [{ href: "/home", label: "Home", icon: LayoutDashboard }] }, DIRECTORIES, { items: [SETTINGS] }],
   UNIVERSITY: [{ items: [{ href: "/home", label: "Home", icon: LayoutDashboard }] }, DIRECTORIES, { items: [SETTINGS] }],
-  ADMIN: [{ items: [{ href: "/admin", label: "Admin", icon: Shield }, SETTINGS] }],
+  ADMIN: [
+    {
+      label: "Admin",
+      items: [
+        { href: "/admin", label: "Overview", icon: LayoutDashboard },
+        { href: "/admin/members", label: "Members", icon: Users2 },
+        { href: "/admin/community", label: "Community posts", icon: MessageSquareText },
+        { href: "/admin/activity", label: "Activity log", icon: History },
+        { href: "/admin/settings", label: "Platform settings", icon: Shield },
+      ],
+    },
+    { items: [COMMUNITY, SETTINGS] },
+  ],
 };
 
 /** Roles paused until after the growth stage (service providers, job seekers) keep a way into the community. */

@@ -4,7 +4,6 @@ import type {
   LoginInput,
   MfaChallengeInput,
   MfaEnrollResponse,
-  MfaRecoveryCodesResponse,
   MfaVerifyInput,
   RegisterInput,
   RequestPasswordResetInput,
@@ -46,7 +45,8 @@ export const authApi = {
 
   beginMfaEnrollment: () => apiRequest<MfaEnrollResponse>("/v1/auth/mfa/enroll", { method: "POST" }),
   confirmMfaEnrollment: (input: MfaVerifyInput) =>
-    apiRequest<{ enabled: boolean } & MfaRecoveryCodesResponse>("/v1/auth/mfa/enroll/confirm", {
+    // The API answers { enabled, recoveryCodes } (AuthController.confirmMfaEnrollment).
+    apiRequest<{ enabled: boolean; recoveryCodes: string[] }>("/v1/auth/mfa/enroll/confirm", {
       method: "POST",
       body: input,
     }),

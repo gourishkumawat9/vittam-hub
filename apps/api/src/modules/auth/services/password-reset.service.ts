@@ -29,7 +29,8 @@ export class PasswordResetService {
   async requestReset(email: string): Promise<void> {
     const user = await this.prisma.user.findUnique({ where: { email } });
     // Demo accounts are shared and take their password from the server's settings, never from a reset link.
-    if (!user || user.deletedAt || user.isDemo) return;
+    // A suspended account can't sign in, so a new password would only lead to the same refusal.
+    if (!user || user.deletedAt || user.suspendedAt || user.isDemo) return;
 
     const recent = await this.prisma.passwordResetToken.findMany({
       where: { userId: user.id, createdAt: { gt: new Date(Date.now() - 24 * HOUR_MS) } },
@@ -64,7 +65,7 @@ export class PasswordResetService {
     const tokenHash = this.hash(rawToken);
     const resetToken = await this.prisma.passwordResetToken.findUnique({ where: { tokenHash }, include: { user: true } });
 
-    if (!resetToken || resetToken.consumedAt || resetToken.expiresAt < new Date() || resetToken.user.deletedAt) {
+    if (!resetToken || resetToken.consumedAt || resetToken.expiresAt < new Date() || resetToken.user.deletedAt || resetToken.user.suspendedAt) {
       throw invalid();
     }
 
