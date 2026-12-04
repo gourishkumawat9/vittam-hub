@@ -9,8 +9,10 @@ import { rememberSignupPersona } from "./oauth-signup.cookie";
 /** Carries a short reason code to the login page (see OAuthRedirectFilter). */
 export class OAuthSignInException extends UnauthorizedException {
   constructor(
-    readonly reason: "oauth_unavailable" | "oauth_email" | "oauth_failed" | "oauth_closed" | "oauth_no_account",
+    readonly reason: "oauth_unavailable" | "oauth_email" | "oauth_failed" | "oauth_closed" | "oauth_no_account" | "oauth_other_role",
     message: string,
+    /** For `oauth_other_role`: the account type the address already has, so the sign-up page can say which. */
+    readonly existingRole?: string,
   ) {
     super(message);
   }

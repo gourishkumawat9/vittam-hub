@@ -6,9 +6,9 @@ import {
   useUnreadNotificationCount,
 } from "@vittamhub/api-client";
 import { EmptyState } from "@vittamhub/ui";
+import { Bell, CheckCheck } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bell, CheckCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -58,13 +58,13 @@ export function NotificationBell() {
             transition={{ duration: 0.16 }}
             className="absolute right-0 top-11 z-dropdown w-80 rounded-card border border-border bg-surface shadow-lg"
           >
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+            <div className="flex items-center justify-between border-b border-border px-4 py-4">
               <span className="text-sm font-semibold text-text-primary">Notifications</span>
               {count > 0 && (
                 <button
                   type="button"
                   onClick={() => markAllRead.mutate()}
-                  className="flex items-center gap-1 text-xs font-medium text-brand-primary hover:underline"
+                  className="flex items-center gap-1 text-xs font-medium text-action-ink hover:underline"
                 >
                   <CheckCheck className="h-3.5 w-3.5" /> Mark all read
                 </button>
@@ -74,7 +74,7 @@ export function NotificationBell() {
               {notifications && notifications.length > 0 ? (
                 notifications.map((notification) => {
                   const content = (
-                    <div className={`px-4 py-3 transition-colors hover:bg-background-secondary ${notification.readAt ? "" : "bg-brand-50"}`}>
+                    <div className={`px-4 py-4 transition-colors hover:bg-background-secondary ${notification.readAt ? "" : "bg-brand-50"}`}>
                       <p className="text-sm font-medium text-text-primary">{notification.title}</p>
                       <p className="mt-0.5 text-xs text-text-secondary">{notification.body}</p>
                       <p className="mt-1 text-[11px] text-text-secondary">{formatRelativeTime(notification.createdAt)}</p>
@@ -95,7 +95,7 @@ export function NotificationBell() {
                 <button
                   type="button"
                   onClick={() => setPageSize((size) => size + PAGE_SIZE_STEP)}
-                  className="px-4 py-3 text-center text-xs font-medium text-brand-primary hover:underline"
+                  className="px-4 py-4 text-center text-xs font-medium text-action-ink hover:underline"
                 >
                   Load more
                 </button>

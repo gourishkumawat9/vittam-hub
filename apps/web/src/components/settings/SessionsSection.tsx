@@ -2,7 +2,7 @@
 
 import { useRevokeOtherSessions, useRevokeSession, useSessions } from "@vittamhub/api-client";
 import { Badge, Button, Card, Skeleton, useToast } from "@vittamhub/ui";
-import { MonitorSmartphone } from "lucide-react";
+import { MonitorSmartphone } from "@vittamhub/ui/icons";
 import { useState } from "react";
 
 import { formatDateTime } from "@/lib/datetime";
@@ -51,7 +51,7 @@ export function SessionsSection({ isDemo }: { isDemo: boolean }) {
       {isError && (
         <p className="text-sm text-text-secondary">
           We couldn&apos;t load your devices.{" "}
-          <button type="button" onClick={() => refetch()} className="font-medium text-brand-700 underline-offset-2 hover:underline">
+          <button type="button" onClick={() => refetch()} className="font-medium text-action-ink underline-offset-2 hover:underline">
             Try again
           </button>
         </p>
@@ -60,8 +60,8 @@ export function SessionsSection({ isDemo }: { isDemo: boolean }) {
       {sessions && (
         <ul className="flex flex-col divide-y divide-border">
           {sessions.map((session) => (
-            <li key={session.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 first:pt-0 last:pb-0">
-              <div className="flex min-w-0 items-center gap-3">
+            <li key={session.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 first:pt-0 last:pb-0">
+              <div className="flex min-w-0 items-center gap-4">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
                   <MonitorSmartphone className="h-4 w-4" aria-hidden="true" />
                 </span>

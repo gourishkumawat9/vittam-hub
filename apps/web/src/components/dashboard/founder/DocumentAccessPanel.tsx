@@ -2,8 +2,8 @@
 
 import { useConnections, useDocumentGrants, useGrantDocumentAccess, useRevokeDocumentGrant } from "@vittamhub/api-client";
 import { Badge, Button, Select } from "@vittamhub/ui";
+import { Eye, ShieldAlert, X } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
-import { Eye, ShieldAlert, X } from "lucide-react";
 import { useState } from "react";
 
 /**
@@ -29,7 +29,7 @@ export function DocumentAccessPanel({ documentId }: { documentId: string }) {
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-card border border-border bg-background-secondary p-3">
+    <div className="flex flex-col gap-4 rounded-card border border-border bg-background-secondary p-4">
       <div className="flex flex-wrap items-end gap-2">
         <div className="min-w-48 flex-1">
           <Select
@@ -58,7 +58,7 @@ export function DocumentAccessPanel({ documentId }: { documentId: string }) {
             const expired = new Date(grant.expiresAt) < new Date();
             const active = !grant.revokedAt && !expired;
             return (
-              <li key={grant.id} className="flex items-center justify-between gap-3 py-2 text-xs">
+              <li key={grant.id} className="flex items-center justify-between gap-4 py-2 text-xs">
                 <div className="flex flex-col gap-0.5">
                   <span className="font-medium text-text-primary">{grant.grantedTo.fullName}</span>
                   <span className="flex items-center gap-2 text-text-secondary">

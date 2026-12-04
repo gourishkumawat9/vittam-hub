@@ -2,8 +2,8 @@
 
 import { useConnections } from "@vittamhub/api-client";
 import { EmptyState } from "@vittamhub/ui";
+import { Inbox, MessageCircle } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
-import { Inbox, MessageCircle } from "lucide-react";
 import Link from "next/link";
 
 import { ConnectionStatusBadge } from "@/components/connections/ConnectionStatusBadge";
@@ -48,17 +48,17 @@ export default function ConnectionRequestsPage() {
           <h2 className="heading-6">Answered</h2>
           <div className="flex flex-col divide-y divide-border rounded-card border border-border">
             {history.map((connection) => (
-              <div key={connection.id} className="flex items-center justify-between gap-4 px-4 py-3">
+              <div key={connection.id} className="flex items-center justify-between gap-4 px-4 py-4">
                 <div>
                   <p className="text-sm font-medium text-text-primary">{connection.startup?.name ?? connection.requester.fullName}</p>
                   <p className="text-xs text-text-secondary">Responded {formatRelativeTime(connection.respondedAt ?? connection.createdAt)}</p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
                   <ConnectionStatusBadge status={connection.status} />
                   {connection.status === "ACCEPTED" && (
                     <Link
                       href={`/connections/${connection.id}`}
-                      className="flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300"
+                      className="flex items-center gap-1 text-xs font-semibold text-action-ink hover:underline"
                     >
                       <MessageCircle className="h-3.5 w-3.5" /> Message
                     </Link>

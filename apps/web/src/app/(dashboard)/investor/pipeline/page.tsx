@@ -3,8 +3,8 @@
 import { usePipeline, useUpdatePipelineEntry, type PipelineEntryWithStartup } from "@vittamhub/api-client";
 import { PipelineStage } from "@vittamhub/types";
 import { Badge, Button, Skeleton } from "@vittamhub/ui";
+import { Compass, GripVertical, Kanban } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
-import { Compass, GripVertical, Kanban } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -50,14 +50,14 @@ function PipelineCard({ entry, onMove, moving }: { entry: PipelineEntryWithStart
       draggable
       onDragStart={(e) => e.dataTransfer.setData("text/plain", entry.id)}
       className={cn(
-        "group flex cursor-grab flex-col gap-3 rounded-card border border-border bg-surface p-3 shadow-sm transition-shadow hover:shadow-md active:cursor-grabbing",
+        "group flex cursor-grab flex-col gap-4 rounded-card border border-border bg-surface p-4 shadow-sm transition-shadow hover:shadow-md active:cursor-grabbing",
         moving && "opacity-60",
       )}
     >
       <div className="flex items-start gap-2">
         <GripVertical className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary opacity-40 group-hover:opacity-100" aria-hidden="true" />
         <div className="flex min-w-0 flex-col gap-0.5">
-          <Link href={`/startups/${startup.slug}`} className="truncate body-5 text-text-primary hover:text-brand-primary hover:underline">
+          <Link href={`/startups/${startup.slug}`} className="truncate body-5 text-text-primary hover:text-action-hover hover:underline">
             {startup.name}
           </Link>
           <p className="caption-5 line-clamp-2">{startup.tagline}</p>
@@ -128,8 +128,8 @@ export default function PipelinePage() {
       />
 
       {!isLoading && all.length === 0 && (
-        <div className="flex flex-col items-start gap-3 rounded-card border border-dashed border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
+        <div className="flex flex-col items-start gap-4 rounded-card border border-dashed border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-4">
             <Kanban className="mt-0.5 h-5 w-5 shrink-0 text-text-secondary" aria-hidden="true" />
             <div>
               <p className="body-5 text-text-primary">Your board is empty</p>
@@ -156,7 +156,7 @@ export default function PipelinePage() {
               onDragLeave={() => setDragOverStage(null)}
               onDrop={handleDrop(stage)}
               className={cn(
-                "flex w-64 shrink-0 flex-col gap-3 rounded-card border p-3 transition-colors",
+                "flex w-64 shrink-0 flex-col gap-4 rounded-card border p-4 transition-colors",
                 dragOverStage === stage ? "border-brand-primary bg-brand-50 dark:bg-brand-950" : "border-border bg-background-secondary",
               )}
             >

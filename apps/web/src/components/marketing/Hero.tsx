@@ -1,7 +1,7 @@
 "use client";
 
+import { ArrowDown, ArrowRight, Check } from "@vittamhub/ui/icons";
 import { motion, useTransform } from "framer-motion";
-import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 
 import { useParallax } from "@/hooks/useParallax";
@@ -9,8 +9,12 @@ import { useParallax } from "@/hooks/useParallax";
 import { GradientOrbs } from "./hero/GradientOrbs";
 import { HeroFilm } from "./hero/HeroFilm";
 
-/** True today, and the three things a founder weighs before signing up. */
-const REASSURANCES = ["Free for founders", "Connect requests, not cold emails", "Set up in about five minutes"];
+/** True today, and the things a founder weighs before signing up. */
+const REASSURANCES = [
+  "Free for founders",
+  "No company registration needed",
+  "Mentor introductions on request",
+];
 
 const fadeUp = {
   initial: { opacity: 0, y: 16 },
@@ -32,15 +36,15 @@ export function Hero() {
 
       <div className="mx-auto grid max-w-content items-center gap-10 px-6 pb-16 pt-6 sm:pt-10 lg:grid-cols-2 lg:gap-16 lg:pb-20 lg:pt-24">
         {/* Left column — copy + CTAs */}
-        <div className="flex flex-col items-center gap-7 text-center lg:items-start lg:text-left">
+        <div className="flex flex-col items-center gap-8 text-center lg:items-start lg:text-left">
           <motion.div
             initial={fadeUp.initial}
             animate={fadeUp.animate}
             transition={{ duration: 0.4 }}
             className="flex flex-col items-center gap-2 lg:items-start"
           >
-            <p className="rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-primary shadow-xs">
-              Nurturing future startups
+            <p className="rounded-full border border-border bg-surface px-4 py-1 text-sm font-semibold text-brand-700 shadow-xs dark:text-brand-300">
+              Just an idea? Not registered yet? Start here.
             </p>
             <p className="text-sm font-medium text-text-secondary">Visibility for tomorrow&apos;s unicorns</p>
           </motion.div>
@@ -49,9 +53,9 @@ export function Hero() {
             initial={fadeUp.initial}
             animate={fadeUp.animate}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="max-w-xl font-heading text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]"
+            className="max-w-xl font-display text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
           >
-            The digital identity for every startup.
+            From first idea to first investor.
           </motion.h1>
 
           <motion.p
@@ -60,19 +64,19 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.16 }}
             className="max-w-lg text-lg text-text-secondary"
           >
-            Build trust, showcase your journey, and connect with investors, mentors and other founders on one verified
-            platform.
+            Build your startup&apos;s profile before you&apos;ve registered a company. Get matched with a mentor who fits,
+            share your progress with other founders, and get found by investors.
           </motion.p>
 
           <motion.div
             initial={fadeUp.initial}
             animate={fadeUp.animate}
             transition={{ duration: 0.5, delay: 0.24 }}
-            className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start"
+            className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start"
           >
             <Link
               href="/register"
-              className="inline-flex items-center justify-center gap-2 rounded-button bg-brand-primary px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 rounded-button bg-action px-6 py-3.5 text-sm font-semibold text-white hover:bg-action-hover shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98]"
             >
               Get started
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -91,11 +95,11 @@ export function Hero() {
             initial={fadeUp.initial}
             animate={fadeUp.animate}
             transition={{ duration: 0.5, delay: 0.32 }}
-            className="flex flex-wrap justify-center gap-x-5 gap-y-2 lg:justify-start"
+            className="flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-start"
           >
             {REASSURANCES.map((item) => (
               <li key={item} className="flex items-center gap-1.5 text-sm text-text-secondary">
-                <Check className="h-4 w-4 text-success-600" aria-hidden="true" />
+                <Check className="h-4 w-4 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                 {item}
               </li>
             ))}

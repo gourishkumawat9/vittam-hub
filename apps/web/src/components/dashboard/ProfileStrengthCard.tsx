@@ -2,7 +2,7 @@
 
 import { useCurrentUser, useProfileStrength } from "@vittamhub/api-client";
 import { Card, Skeleton } from "@vittamhub/ui";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Gauge } from "@vittamhub/ui/icons";
 import Link from "next/link";
 
 import { StrengthBar } from "@/components/onboarding/ProfileStrengthMeter";
@@ -29,7 +29,7 @@ export function ProfileStrengthCard({ className }: { className?: string }) {
   return (
     <Card id="profile-strength" className={`flex scroll-mt-20 flex-col gap-4 ${className ?? ""}`}>
       <PanelTitle
-        icon={Sparkles}
+        icon={Gauge}
         title="Profile strength"
         right={<span className="text-xs text-text-secondary">{`${strength.answered} of ${strength.total} answered`}</span>}
       />
@@ -47,24 +47,24 @@ export function ProfileStrengthCard({ className }: { className?: string }) {
       </ul>
 
       {strength.next.length > 0 ? (
-        <div className="flex flex-col gap-1 border-t border-border pt-3">
+        <div className="flex flex-col gap-1 border-t border-border pt-4">
           <p className="text-xs font-semibold text-text-primary">Answer next</p>
           <ul className="flex flex-col">
             {strength.next.map((question) => (
               <li key={question.key}>
                 <Link
                   href={questionHref(user.role, question.step)}
-                  className="flex w-full items-center justify-between gap-3 rounded-button px-2 py-1.5 text-left text-xs text-text-secondary transition-colors hover:bg-background-secondary hover:text-text-primary"
+                  className="flex w-full items-center justify-between gap-4 rounded-button px-2 py-1.5 text-left text-xs text-text-primary transition-colors hover:bg-action-soft hover:text-action-ink"
                 >
                   {question.label}
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-action-ink" aria-hidden="true" />
                 </Link>
               </li>
             ))}
           </ul>
         </div>
       ) : (
-        <p className="text-xs text-success-600">Every question is answered. Your profile is complete.</p>
+        <p className="text-xs text-brand-700 dark:text-brand-300">Every question is answered. Your profile is complete.</p>
       )}
     </Card>
   );

@@ -122,10 +122,10 @@ export function CompareStartupsDialog({ startups, open, onOpenChange }: CompareS
                             <div className="w-16">
                               <ProgressBar value={row.getNumericValue?.(s) ?? 0} />
                             </div>
-                            <span className={cn("text-text-primary", isBest && "font-semibold text-success-700")}>{row.getValue(s)}</span>
+                            <span className={cn("text-text-primary", isBest && "font-semibold text-brand-800 dark:text-brand-200")}>{row.getValue(s)}</span>
                           </div>
                         ) : (
-                          <span className={cn("text-text-primary", isBest && "font-semibold text-success-700")}>{row.getValue(s)}</span>
+                          <span className={cn("text-text-primary", isBest && "font-semibold text-brand-800 dark:text-brand-200")}>{row.getValue(s)}</span>
                         )}
                       </td>
                     );

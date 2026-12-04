@@ -523,6 +523,106 @@ describe("Security rules (e2e)", () => {
     });
   });
 
+  // ─── Founders see only startups at launch ─────────────────────────────
+
+  describe("at launch, founders can't find or reach other members (FOUNDER_VISIBLE_ROLES)", () => {
+    // test/support/env.ts lets founders see everyone so the other suites can test connect
+    // requests and bookings; here the launch rule applies, as on a real host.
+    const opened = process.env.FOUNDER_VISIBLE_ROLES;
+    beforeEach(() => {
+      delete process.env.FOUNDER_VISIBLE_ROLES;
+    });
+    afterEach(() => {
+      process.env.FOUNDER_VISIBLE_ROLES = opened;
+    });
+
+    async function publishedMentor() {
+      const mentor = await registerViaApi(app, { role: "MENTOR" });
+      const published = await send("post", "/v1/onboarding/publish", mentor, {
+        personalDetails: PERSONAL_DETAILS,
+        mentorInfo: {
+          headline: "Pricing for early SaaS",
+          expertise: ["Pricing"],
+          availability: "Evenings",
+          sessionTypes: ["ONE_ON_ONE"],
+          mentorType: "INDUSTRY_EXPERT",
+          stagesHelped: ["MVP"],
+          meetingMode: "ONLINE",
+          feeType: "FREE",
+        },
+      });
+      if (published.status !== 201) throw new Error(`mentor publish failed: ${JSON.stringify(published.body)}`);
+      const mentorUser = await testDb.user.findUniqueOrThrow({ where: { email: mentor.email } });
+      const profile = await testDb.mentorProfile.findFirstOrThrow({ where: { ownerId: mentorUser.id } });
+      return { mentor, mentorUserId: mentorUser.id, mentorProfileId: profile.id };
+    }
+
+    it("lists no investors, mentors, incubators or universities to a founder, in directories or search", async () => {
+      const { founder } = await founderWithStartup();
+      const { investor } = await investorWithProfile();
+      await publishedMentor();
+
+      expect((await get("/v1/investors", founder)).body.data.items).toHaveLength(0);
+      expect((await get("/v1/mentors", founder)).body.data.items).toHaveLength(0);
+      expect((await get("/v1/recommendations", founder)).body.data?.recommendedInvestors ?? []).toHaveLength(0);
+
+      const search = (await get("/v1/search?query=e", founder)).body.data;
+      expect(search.investors).toHaveLength(0);
+      expect(search.mentors).toHaveLength(0);
+      expect(search.startups.length).toBeGreaterThan(0);
+
+      // Everyone else still sees everyone.
+      expect((await get("/v1/mentors", investor)).body.data.items).toHaveLength(1);
+    });
+
+    it("refuses a founder's connect request, mentor booking, follow and relationship claim", async () => {
+      const { founder } = await founderWithStartup();
+      const { investorUserId } = await investorWithProfile();
+      const { mentorProfileId, mentorUserId } = await publishedMentor();
+
+      expect((await send("post", "/v1/connections", founder, { recipientId: investorUserId, introduction: "Hello." })).status).toBe(403);
+      expect((await send("post", `/v1/mentors/${mentorProfileId}/book`, founder, { message: "Help with pricing" })).status).toBe(403);
+      expect((await send("post", `/v1/follows/${investorUserId}`, founder)).status).toBe(404);
+      expect((await send("post", `/v1/follows/${mentorUserId}`, founder)).status).toBe(404);
+      const investorProfile = await testDb.investor.findFirstOrThrow({ where: { ownerId: investorUserId } });
+      const claim = await send("post", "/v1/relationships", founder, {
+        targetType: "Investor",
+        targetId: investorProfile.id,
+        relationshipType: "PORTFOLIO_INVESTMENT",
+      });
+      expect([400, 404]).toContain(claim.status);
+
+      expect(await testDb.connection.count()).toBe(0);
+      expect(await testDb.mentorBookingRequest.count()).toBe(0);
+      expect(await testDb.follow.count()).toBe(0);
+      expect(await testDb.relationshipClaim.count()).toBe(0);
+    });
+
+    it("leaves investors' posts out of a founder's feed, while an investor can still answer a founder", async () => {
+      const { founder } = await founderWithStartup();
+      const { investor } = await investorWithProfile();
+
+      const investorPost = await send("post", "/v1/community/posts", investor, { type: "FOUNDER_POST", body: "Investor post" });
+      const founderPost = await send("post", "/v1/community/posts", founder, { type: "FOUNDER_POST", body: "Founder post" });
+      expect(investorPost.status).toBe(201);
+      expect(founderPost.status).toBe(201);
+
+      const founderFeed = (await get("/v1/community/feed", founder)).body.data.items as { body: string }[];
+      expect(founderFeed.map((post) => post.body)).toEqual(["Founder post"]);
+      const investorFeed = (await get("/v1/community/feed", investor)).body.data.items as { body: string }[];
+      expect(investorFeed.map((post) => post.body).sort()).toEqual(["Founder post", "Investor post"]);
+
+      // A founder can't reach the investor's post by its id either.
+      const investorPostId = investorPost.body.data.id as string;
+      expect((await send("post", `/v1/community/posts/${investorPostId}/comments`, founder, { body: "Hi" })).status).toBe(404);
+      expect((await send("post", `/v1/community/posts/${investorPostId}/like`, founder)).status).toBe(404);
+
+      // One way: the investor can comment on the founder's post.
+      const founderPostId = founderPost.body.data.id as string;
+      expect((await send("post", `/v1/community/posts/${founderPostId}/comments`, investor, { body: "Tell me more" })).status).toBe(201);
+    });
+  });
+
   describe("mentor sessions", () => {
     /** A founder with a startup, a published mentor, and a request from one to the other that the mentor has accepted. */
     async function acceptedSession() {

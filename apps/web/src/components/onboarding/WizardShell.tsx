@@ -1,8 +1,8 @@
 "use client";
 
 import { Drawer, ProgressBar, Skeleton } from "@vittamhub/ui";
+import { ArrowLeft, Check, Cloud, CloudOff, LayoutDashboard, ListTree, Loader2, Plus } from "@vittamhub/ui/icons";
 import { motion } from "framer-motion";
-import { ArrowLeft, Check, Cloud, CloudOff, LayoutDashboard, ListTree, Loader2, Plus } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useState } from "react";
@@ -62,7 +62,7 @@ function AutosaveIndicator({ status, isEditing }: { status: AutosaveStatus; isEd
       )}
       {status === "saved" && (
         <>
-          <Cloud className="h-3.5 w-3.5 text-success-600" /> Saved
+          <Cloud className="h-3.5 w-3.5 text-brand-700 dark:text-brand-300" /> Saved
         </>
       )}
       {status === "error" && (
@@ -105,7 +105,7 @@ function StepNav({
         disabled={isLocked}
         aria-current={isActive ? "step" : undefined}
         className={cn(
-          "flex items-center gap-2.5 rounded-button px-3 py-2 text-left text-sm transition-colors duration-200 ease-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
+          "flex items-center gap-2 rounded-button px-3 py-2 text-left text-sm transition-colors duration-200 ease-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
           isActive ? "bg-brand-50 font-semibold text-brand-800 dark:bg-white/10 dark:text-brand-200" : "text-text-secondary hover:bg-background-secondary",
           isLocked && !isActive && "cursor-not-allowed opacity-50",
         )}
@@ -114,7 +114,7 @@ function StepNav({
           <span
             className={cn(
               "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-              step.done ? "border-success-600 bg-success-600 text-white" : "border-border bg-surface text-text-secondary",
+              step.done ? "border-brand-700 bg-brand-700 text-white" : "border-border bg-surface text-text-secondary",
             )}
           >
             {step.done ? <Check className="h-3 w-3" aria-label="Added" /> : <Plus className="h-3 w-3" aria-hidden="true" />}
@@ -123,7 +123,7 @@ function StepNav({
           <span
             className={cn(
               "font-numeric flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
-              isComplete ? "bg-success-600 text-white" : isActive ? "bg-brand-700 text-white" : "bg-border text-text-secondary",
+              isComplete ? "bg-brand-700 text-white" : isActive ? "bg-brand-700 text-white" : "bg-border text-text-secondary",
             )}
           >
             {isComplete ? <Check className="h-3 w-3" aria-label="Done" /> : index + 1}
@@ -199,9 +199,9 @@ export function WizardShell({
   return (
     <div className="min-h-screen bg-background-secondary">
       <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Logo />
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             {ready && !failed && <ProfileStrengthPill />}
             <AutosaveIndicator status={autosaveStatus} isEditing={isEditing} />
             {isEditing && exitHref && (
@@ -274,7 +274,7 @@ export function WizardShell({
                   <button
                     type="button"
                     onClick={() => onStepSelect(lastStepIndex)}
-                    className="rounded-button bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-800"
+                    className="rounded-button bg-action px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-action-hover"
                   >
                     {steps.length > 2 ? "Review and save" : "Continue to save"}
                   </button>
@@ -317,10 +317,10 @@ export function WizardShell({
           initial={{ opacity: 0, x: 12 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="min-w-0 flex-1 rounded-card border border-border bg-surface p-5 sm:p-8"
+          className="min-w-0 flex-1 rounded-card border border-border bg-surface p-6 sm:p-8"
         >
           {failed ? (
-            <div className="flex flex-col items-start gap-3 py-6">
+            <div className="flex flex-col items-start gap-4 py-6">
               <h2 className="heading-6">Your answers didn&apos;t load</h2>
               <p className="text-sm text-text-secondary">Nothing is lost. Check your connection and try again.</p>
               {onRetry && (

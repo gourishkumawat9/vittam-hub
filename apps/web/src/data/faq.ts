@@ -1,3 +1,5 @@
+import { TEAM_PHONE } from "./contact";
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -12,7 +14,12 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: "Is VittamHub free for founders?",
     answer:
-      "Yes. Creating your startup profile, being listed in discovery, finding mentors and joining the community cost nothing. The free plan includes a set number of investor connect requests each month, and your dashboard shows how many you have left. Paid plans aren't live yet.",
+      "Yes. Creating your startup profile, being listed in discovery, mentor matching and the community cost nothing. Once investor connect opens, the free plan includes a set number of connect requests each month, and your dashboard shows how many you have left. Paid plans aren't live yet.",
+  },
+  {
+    question: "Who can join?",
+    answer:
+      "Founders at any stage, including ideas that aren't registered as a company yet, and investors, mentors, incubators, accelerators and universities. For now founders get mentors through the VittamHub team, and connect requests to investors open soon.",
   },
   {
     question: "Can I message an investor directly?",
@@ -30,9 +37,9 @@ export const HOME_FAQ: FaqItem[] = [
       "Verification documents are kept in private storage, never on your public profile. A pitch deck you attach to a connect request opens only for you and that investor, through a link that expires.",
   },
   {
-    question: "How do mentor sessions work?",
+    question: "How do I find a mentor?",
     answer:
-      "You send a mentor a request with what you want to talk about and when you're free. If they accept, they set the time and share a meeting link. After the session either of you marks it done, and both of you can leave a short review.",
+      `Mentorship is for founders, and it's free to ask. Open Mentorship in your dashboard: it writes most of the email for you, with your stage and sector filled in, or call ${TEAM_PHONE.display}. The VittamHub team aims to match you with highly qualified mentors, such as professors from the IIMs and IITs and industry experts, based on what you need right now.`,
   },
   {
     question: "Do I need a finished profile to start?",

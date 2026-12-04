@@ -3,7 +3,7 @@
 import { useFollowStartup, useInvestorRecommendations, useMyInvestorProfile, useWatchlist } from "@vittamhub/api-client";
 import type { Startup } from "@vittamhub/types";
 import { Avatar, Badge, Button, Card, EmptyState, ErrorState } from "@vittamhub/ui";
-import { Activity, Bookmark, BookmarkCheck, Compass, MapPin, PieChart, ShieldCheck, Sparkles, Target, TrendingUp } from "lucide-react";
+import { Activity, Bookmark, BookmarkCheck, Compass, MapPin, PieChart, ShieldCheck, Target, TrendingUp } from "@vittamhub/ui/icons";
 import Link from "next/link";
 
 import { CardGridSkeleton } from "@/components/dashboard/CardGridSkeleton";
@@ -15,10 +15,10 @@ function StartupCard({ startup, saved }: { startup: Startup; saved: boolean }) {
   const follow = useFollowStartup();
   return (
     <Card className="flex flex-col gap-4">
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-4">
         <Avatar name={startup.name} src={startup.logoUrl} size="md" className="rounded-button" />
         <div className="min-w-0 flex-1">
-          <Link href={`/startups/${startup.slug}`} className="title-3 block truncate hover:text-brand-primary">
+          <Link href={`/startups/${startup.slug}`} className="title-3 block truncate hover:text-action-hover">
             {startup.name}
           </Link>
           <p className="caption-5 line-clamp-2">{startup.tagline}</p>
@@ -29,7 +29,7 @@ function StartupCard({ startup, saved }: { startup: Startup; saved: boolean }) {
         <Badge variant="neutral">{INDUSTRY_LABEL[startup.industry] ?? startup.industry}</Badge>
         {startup.isFundraising && <Badge variant="success">Raising</Badge>}
       </div>
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3">
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-4">
         <span className="caption-5 flex min-w-0 items-center gap-1">
           {startup.location && (
             <>
@@ -62,7 +62,7 @@ function Shelf({
   savedIds,
 }: {
   id: string;
-  icon: typeof Sparkles;
+  icon: typeof Target;
   title: string;
   why: string;
   startups: Startup[];
@@ -71,7 +71,7 @@ function Shelf({
   if (startups.length === 0) return null;
   return (
     <section aria-labelledby={`${id}-heading`} className="flex flex-col gap-4">
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-4">
         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-button bg-brand-50 text-brand-primary dark:bg-brand-950">
           <Icon className="h-4 w-4" aria-hidden="true" />
         </span>
@@ -94,7 +94,7 @@ function CountList({
   empty,
 }: {
   title: string;
-  icon: typeof Sparkles;
+  icon: typeof Target;
   rows: { label: string; count: number }[];
   hint: string;
   empty: string;
@@ -104,9 +104,9 @@ function CountList({
     <Card className="flex flex-col gap-4">
       <PanelTitle icon={icon} title={title} />
       {rows.length > 0 ? (
-        <ul className="flex flex-col gap-2.5">
+        <ul className="flex flex-col gap-2">
           {rows.map((row) => (
-            <li key={row.label} className="grid grid-cols-[minmax(0,8rem)_1fr_1.5rem] items-center gap-3 text-sm">
+            <li key={row.label} className="grid grid-cols-[minmax(0,8rem)_1fr_1.5rem] items-center gap-4 text-sm">
               <span className="truncate text-text-secondary">{row.label}</span>
               <span className="h-2 overflow-hidden rounded-full bg-background-secondary">
                 <span className="block h-full rounded-full bg-brand-primary" style={{ width: `${(row.count / max) * 100}%` }} />
@@ -176,7 +176,7 @@ export default function RecommendationsPage() {
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="flex min-w-0 flex-col gap-10">
           {nothing ? (
-            <EmptyState icon={Sparkles} title="Nothing to suggest yet" description="Suggestions come from startups' profiles and activity. As founders publish profiles, they show here." />
+            <EmptyState icon={Target} title="Nothing to suggest yet" description="Suggestions come from startups' profiles and activity. As founders publish profiles, they show here." />
           ) : (
             <>
               <Shelf
@@ -246,7 +246,7 @@ export default function RecommendationsPage() {
             <Card className="flex flex-col gap-2 bg-background-secondary">
               <p className="body-5 text-text-primary">Want suggestions like your portfolio?</p>
               <p className="caption-5">Record your investments in Portfolio and startups in the same industries show up here.</p>
-              <Link href="/investor/portfolio" className="caption-4 text-brand-primary hover:underline">
+              <Link href="/investor/portfolio" className="caption-4 text-action-ink hover:underline">
                 Open portfolio
               </Link>
             </Card>

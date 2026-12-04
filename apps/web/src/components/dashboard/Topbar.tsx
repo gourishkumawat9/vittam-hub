@@ -2,7 +2,7 @@
 
 import { useCurrentUser, useLogout } from "@vittamhub/api-client";
 import { Avatar, Drawer } from "@vittamhub/ui";
-import { LogOut, Menu, Settings, UserCircle } from "lucide-react";
+import { LogOut, Menu, Settings, UserCircle } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -90,7 +90,7 @@ export function Topbar() {
             </button>
             {menuOpen && (
               <div className="absolute right-0 top-11 z-dropdown w-60 overflow-hidden rounded-card border border-border bg-surface shadow-lg">
-                <div className="border-b border-border px-4 py-3">
+                <div className="border-b border-border px-4 py-4">
                   <p className="truncate text-sm font-medium text-text-primary">{user.fullName}</p>
                   <p className="truncate text-xs text-text-secondary">{user.email}</p>
                 </div>

@@ -1,7 +1,9 @@
+import { FOUNDER_VISIBLE_ROLES } from "@vittamhub/types";
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 
-import { SIGNED_IN_AREAS } from "@/lib/role-home";
+
+import { FOUNDER_VISIBLE_ROLE_NAMES, SIGNED_IN_AREAS } from "@/lib/role-home";
 
 import { config, middleware } from "./middleware";
 
@@ -34,8 +36,22 @@ describe("middleware", () => {
     expect(visit("/investor", { vh_session: jwt({ role: "INVESTOR", exp: 1 }) })).toBe("/login?redirectTo=%2Finvestor");
   });
 
-  it("sends a signed-in investor from /login to the investor dashboard, not the founder one", () => {
-    expect(visit("/login", { vh_session: jwt({ role: "INVESTOR", exp: inAnHour }) })).toBe("/investor");
+  it("lets someone still signed in to an investor account open log-in and sign-up, instead of landing on the investor dashboard", () => {
+    const investor = { vh_session: jwt({ role: "INVESTOR", email: "investor@example.com", exp: inAnHour }) };
+    expect(visit("/login", investor)).toBeNull();
+    expect(visit("/register", investor)).toBeNull();
+    expect(visit("/register?role=founder", investor)).toBeNull();
+  });
+
+  it("sends each role from another role's sign-up wizard back to /onboarding, which opens their own", () => {
+    const founder = { vh_session: jwt({ role: "FOUNDER", exp: inAnHour }) };
+    expect(visit("/onboarding/investor", founder)).toBe("/onboarding");
+    expect(visit("/onboarding/mentor", founder)).toBe("/onboarding");
+    expect(visit("/onboarding/founder", founder)).toBeNull();
+    expect(visit("/onboarding", founder)).toBeNull();
+    const investor = { vh_session: jwt({ role: "INVESTOR", exp: inAnHour }) };
+    expect(visit("/onboarding/founder", investor)).toBe("/onboarding");
+    expect(visit("/onboarding/investor", investor)).toBeNull();
   });
 
   it("keeps founders out of the investor and admin areas", () => {
@@ -43,6 +59,24 @@ describe("middleware", () => {
     expect(visit("/investor/discover", founder)).toBe("/founder");
     expect(visit("/admin", founder)).toBe("/founder");
     expect(visit("/founder", founder)).toBeNull();
+  });
+
+  it("keeps the edge copy of who founders can see in step with the types package", () => {
+    expect([...FOUNDER_VISIBLE_ROLE_NAMES].sort()).toEqual([...FOUNDER_VISIBLE_ROLES].sort());
+  });
+
+  it("keeps founders out of the pages of members they can't see yet", () => {
+    const founder = { vh_session: jwt({ role: "FOUNDER", exp: inAnHour }) };
+    expect(visit("/mentors", founder)).toBe("/founder/mentorship");
+    expect(visit("/mentors/bookings", founder)).toBe("/founder/mentorship");
+    expect(visit("/mentors/some-mentor-id", founder)).toBe("/founder/mentorship");
+    // Incubator and university pages decide in the page (demo founders still preview them).
+    expect(visit("/incubators", founder)).toBeNull();
+    expect(visit("/founder/mentorship", founder)).toBeNull();
+    // Every other role keeps the directories.
+    const incubator = { vh_session: jwt({ role: "INCUBATOR", exp: inAnHour }) };
+    expect(visit("/mentors", incubator)).toBeNull();
+    expect(visit("/universities/some-id", incubator)).toBeNull();
   });
 
   it("lets admins open every area", () => {

@@ -2,7 +2,7 @@
 
 import { useCurrentUser, useDocuments } from "@vittamhub/api-client";
 import { profileStrength, SIGNUP_SHARE_PERCENT, type ProfileStrength } from "@vittamhub/types";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Gauge } from "@vittamhub/ui/icons";
 import { useMemo } from "react";
 
 import { usePersona } from "@/hooks/usePersona";
@@ -35,7 +35,7 @@ export function useLiveProfileStrength(): ProfileStrength | null {
 }
 
 function tone(percent: number) {
-  if (percent >= 80) return { label: "Strong", bar: "bg-success-600", text: "text-success-700 dark:text-success-400" };
+  if (percent >= 80) return { label: "Strong", bar: "bg-brand-700", text: "text-brand-800 dark:text-brand-200" };
   if (percent >= 50) return { label: "Getting there", bar: "bg-brand-600", text: "text-brand-700 dark:text-brand-300" };
   return { label: "Just started", bar: "bg-brand-500", text: "text-brand-700 dark:text-brand-300" };
 }
@@ -83,7 +83,7 @@ export function ProfileStrengthPanel({
   return (
     <section aria-label="Profile strength" className={cn("flex flex-col gap-4 rounded-card border border-brand-100 bg-gradient-to-b from-brand-50 to-surface p-4 dark:border-white/10 dark:from-white/5", className)}>
       <div className="flex items-center gap-2 text-xs font-semibold text-brand-700 dark:text-brand-300">
-        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+        <Gauge className="h-3.5 w-3.5" aria-hidden="true" />
         Profile strength
       </div>
       <StrengthBar percent={strength.percent} />
@@ -107,7 +107,7 @@ export function ProfileStrengthPanel({
                       className="flex w-full items-center justify-between gap-2 rounded-button px-2 py-1.5 text-left text-xs text-text-secondary transition-colors hover:bg-surface hover:text-text-primary"
                     >
                       {question.label}
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-action-ink" aria-hidden="true" />
                     </button>
                   ) : (
                     <span className="block px-2 py-1.5 text-xs text-text-secondary">{question.label}</span>
@@ -128,7 +128,7 @@ export function ProfileStrengthPill() {
   if (!strength) return null;
   return (
     <span className="font-numeric flex items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 dark:bg-white/10 dark:text-brand-300 lg:hidden">
-      <Sparkles className="h-3 w-3" aria-hidden="true" />
+      <Gauge className="h-3 w-3" aria-hidden="true" />
       {strength.percent}% complete
     </span>
   );

@@ -2,7 +2,7 @@
 
 import { useIncubators } from "@vittamhub/api-client";
 import { Avatar, Card, Skeleton } from "@vittamhub/ui";
-import { CalendarRange } from "lucide-react";
+import { CalendarRange } from "@vittamhub/ui/icons";
 import Link from "next/link";
 
 import { PanelLink, PanelTitle } from "../PageHeader";
@@ -30,19 +30,19 @@ export function OpenCallsCard({ title = "Open calls", emptyHint, limit = 3 }: { 
     <Card className="flex flex-col gap-4">
       <PanelTitle icon={CalendarRange} title={title} right={<PanelLink href="/incubators">All incubators</PanelLink>} />
       {isLoading ? (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           {Array.from({ length: limit }).map((_, i) => (
             <Skeleton key={i} className="h-12 w-full" />
           ))}
         </div>
       ) : calls.length > 0 ? (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-4">
           {calls.map(({ incubator, programme, status }) => (
             <li key={programme.id}>
-              <Link href={`/incubators/${incubator.id}`} className="group flex items-center gap-3">
+              <Link href={`/incubators/${incubator.id}`} className="group flex items-center gap-4">
                 <Avatar name={incubator.organizationName} src={incubator.logoUrl} size="sm" className="rounded-button" />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="body-5 truncate text-text-primary group-hover:text-brand-primary">{programme.name}</span>
+                  <span className="body-5 truncate text-text-primary group-hover:text-action-ink">{programme.name}</span>
                   <span className="caption-5 truncate">
                     {incubator.organizationName} · {status.hint}
                   </span>

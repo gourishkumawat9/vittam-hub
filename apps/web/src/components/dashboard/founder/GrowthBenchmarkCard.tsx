@@ -2,7 +2,7 @@
 
 import type { GrowthBenchmark } from "@vittamhub/api-client";
 import { Card } from "@vittamhub/ui";
-import { TrendingUp } from "lucide-react";
+import { TrendingUp } from "@vittamhub/ui/icons";
 
 import { PanelTitle } from "../PageHeader";
 
@@ -13,7 +13,7 @@ function titleCase(value: string) {
 /** Computed live from real peer traction data — never a canned number. See BenchmarkService for the minimum-sample-size honesty rule. */
 export function GrowthBenchmarkCard({ benchmark }: { benchmark: GrowthBenchmark }) {
   return (
-    <Card className="flex flex-col gap-3">
+    <Card className="flex flex-col gap-4">
       <PanelTitle icon={TrendingUp} title="Growth benchmark" />
 
       {benchmark.percentile != null ? (

@@ -1,15 +1,20 @@
-import { MemberPersona, PERSONA_ROLE, REGISTERABLE_ROLES } from "@vittamhub/types";
+import { MemberPersona, PERSONA_ROLE } from "@vittamhub/types";
 import type { Request, Response } from "express";
+
+import { isSignupOpenNow } from "../../../common/signup/signup-open";
 
 const SIGNUP_COOKIE = "vh_oauth_signup";
 const SIGNUP_COOKIE_PATH = "/v1/auth";
 const SIGNUP_TTL_MS = 10 * 60 * 1000;
 
-/** A persona someone may sign up as today (service providers and job seekers are paused, see CLAUDE.md §11). */
+/**
+ * A persona someone may sign up as today: its account type must be open for
+ * sign-up (founders only at launch; see common/signup/signup-open.ts).
+ */
 export function signupPersonaFrom(value: unknown): MemberPersona | undefined {
   if (typeof value !== "string" || !(Object.values(MemberPersona) as string[]).includes(value)) return undefined;
   const persona = value as MemberPersona;
-  return (REGISTERABLE_ROLES as readonly string[]).includes(PERSONA_ROLE[persona]) ? persona : undefined;
+  return isSignupOpenNow(PERSONA_ROLE[persona]) ? persona : undefined;
 }
 
 /**

@@ -1,6 +1,6 @@
 import type { IncubatorWithPrograms } from "@vittamhub/api-client";
 import { Avatar, Badge, Card } from "@vittamhub/ui";
-import { Circle, Eye } from "lucide-react";
+import { Circle, Eye } from "@vittamhub/ui/icons";
 import Link from "next/link";
 
 import { VerifiedBadge } from "@/components/VerifiedBadge";
@@ -32,8 +32,8 @@ export function IncubatorProfilePreview({ incubator }: { incubator: IncubatorWit
   return (
     <Card className="flex flex-col gap-4">
       <PanelTitle icon={Eye} title="How founders see you" />
-      <div className="flex flex-col gap-3 rounded-button border border-border p-4">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-4 rounded-button border border-border p-4">
+        <div className="flex items-center gap-4">
           <Avatar name={incubator.organizationName} src={incubator.logoUrl} size="md" className="rounded-button" />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -64,7 +64,7 @@ export function IncubatorProfilePreview({ incubator }: { incubator: IncubatorWit
           <ul className="flex flex-col gap-1.5">
             {missing.map((item) => (
               <li key={item}>
-                <Link href="/onboarding/incubator" className="flex items-center gap-2 body-6 text-text-secondary transition-colors hover:text-brand-primary">
+                <Link href="/onboarding/incubator" className="flex items-center gap-2 body-6 text-text-secondary transition-colors hover:text-action-hover">
                   <Circle className="h-3.5 w-3.5 shrink-0 text-neutral-300 dark:text-neutral-600" aria-hidden="true" />
                   {item}
                 </Link>

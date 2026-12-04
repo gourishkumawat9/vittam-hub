@@ -11,7 +11,7 @@ import {
   type IncubatorKind,
 } from "@vittamhub/types";
 import { Input, TagsInput, Textarea } from "@vittamhub/ui";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "@vittamhub/ui/icons";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 
 import { AvatarUpload } from "@/components/AvatarUpload";
@@ -89,7 +89,7 @@ export function IncubatorInfoStep({ defaultValues, onBack, isEditing = false }: 
   const moreFilled = hasAny([values.portfolioCompanies, values.yearEstablished, values.currentIncubatees, values.graduatedIncubatees, values.governmentPrograms]);
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-10">
+    <form onSubmit={onSubmit} className="flex flex-col gap-12">
       <StepHeader
         title={isAccelerator ? "Your accelerator" : "Your incubator"}
         minutes={3}
@@ -180,9 +180,9 @@ export function IncubatorInfoStep({ defaultValues, onBack, isEditing = false }: 
 
       <FieldSection title="Programmes" description="Optional. Add the ones founders can apply to now; each shows on your page with its link.">
         {programs.fields.map((field, index) => (
-          <div key={field.id} className="flex flex-col gap-3 rounded-card border border-border p-4">
+          <div key={field.id} className="flex flex-col gap-4 rounded-card border border-border p-4">
             <div className="flex items-start gap-2">
-              <div className="grid flex-1 gap-3 sm:grid-cols-2">
+              <div className="grid flex-1 gap-4 sm:grid-cols-2">
                 <Input label="Programme name" required error={errors.programs?.[index]?.name?.message} {...register(`programs.${index}.name`)} />
                 <Input label="Length (weeks)" type="number" inputMode="numeric" {...register(`programs.${index}.durationWeeks`)} />
                 <Input label="Applications open" type="date" {...register(`programs.${index}.applicationCycleStart`)} />
@@ -192,7 +192,7 @@ export function IncubatorInfoStep({ defaultValues, onBack, isEditing = false }: 
                 type="button"
                 onClick={() => programs.remove(index)}
                 aria-label={`Remove programme ${index + 1}`}
-                className="mt-7 rounded-full p-1.5 text-text-secondary hover:bg-background-secondary hover:text-danger-600"
+                className="mt-8 rounded-full p-1.5 text-text-secondary hover:bg-background-secondary hover:text-danger-600"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

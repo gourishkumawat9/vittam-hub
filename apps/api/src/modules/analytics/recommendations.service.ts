@@ -4,6 +4,7 @@ import type { Industry } from "@vittamhub/types";
 import { isDemoViewer, sameSandbox } from "../../common/demo/demo-scope";
 import { listableStartupWhere, projectStartups } from "../../common/startups/startup-visibility";
 import { LISTED_VERIFICATION, VERIFIED_FIRST } from "../../common/verification/listed-profiles";
+import { viewerCanSeeRole } from "../../common/visibility/member-visibility";
 import { PrismaService } from "../../database/prisma/prisma.service";
 import { InvestorMetricsService } from "../investors/investor-metrics.service";
 import { MatchScoreService } from "../investors/match-score.service";
@@ -117,6 +118,8 @@ export class RecommendationsService {
       include: { funding: true },
     });
     if (!startup) return { recommendedInvestors: [] };
+    // Founders don't see investors yet (FOUNDER_VISIBLE_ROLES), recommendations included.
+    if (!(await viewerCanSeeRole(this.prisma, founderId, "INVESTOR"))) return { recommendedInvestors: [] };
 
     const candidates = await this.prisma.investor.findMany({
       where: {

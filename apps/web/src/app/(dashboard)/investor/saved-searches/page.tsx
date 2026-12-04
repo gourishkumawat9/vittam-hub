@@ -10,8 +10,8 @@ import {
 } from "@vittamhub/api-client";
 import { Industry, StartupStage, type CreateSavedSearchInput, type SavedSearch } from "@vittamhub/types";
 import { Avatar, Badge, Button, Card, Checkbox, EmptyState, ErrorState, Input, Select, Skeleton } from "@vittamhub/ui";
+import { ChevronDown, Compass, Search, SearchCheck, Trash2 } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
-import { ChevronDown, Compass, Search, SearchCheck, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -93,7 +93,7 @@ function SavedSearchCard({ search }: { search: SavedSearch }) {
 
   return (
     <Card className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="title-2">{search.name}</h2>
@@ -135,10 +135,10 @@ function SavedSearchCard({ search }: { search: SavedSearch }) {
           <ul className="flex flex-col divide-y divide-border rounded-button border border-border">
             {shown.map((startup) => (
                 <li key={startup.id}>
-                  <Link href={`/startups/${startup.slug}`} className="group flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-background-secondary">
+                  <Link href={`/startups/${startup.slug}`} className="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-background-secondary">
                     <Avatar name={startup.name} src={startup.logoUrl} size="sm" className="rounded-button" />
                     <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="body-5 truncate text-text-primary group-hover:text-brand-primary">{startup.name}</span>
+                      <span className="body-5 truncate text-text-primary group-hover:text-action-ink">{startup.name}</span>
                       <span className="caption-5 truncate">
                         {[STAGE_LABEL[startup.stage] ?? startup.stage, INDUSTRY_LABEL[startup.industry] ?? startup.industry, startup.headquarters ?? startup.location]
                           .filter(Boolean)
@@ -162,7 +162,7 @@ function SavedSearchCard({ search }: { search: SavedSearch }) {
                   setShowAll((v) => !v);
                 }}
                 aria-expanded={showAll}
-                className="flex items-center gap-1 text-sm font-medium text-brand-primary hover:underline"
+                className="flex items-center gap-1 text-sm font-medium text-action-ink hover:underline"
               >
                 {showAll ? "Show fewer" : `Show ${items.length === results!.totalItems ? "all" : "the first"} ${items.length}`}
                 <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} aria-hidden="true" />
@@ -171,7 +171,7 @@ function SavedSearchCard({ search }: { search: SavedSearch }) {
           </div>
         </>
       ) : (
-        <p className="caption-5 rounded-button bg-background-secondary px-3 py-3">No startup matches yet. New profiles that match show up here.</p>
+        <p className="caption-5 rounded-button bg-background-secondary px-3 py-4">No startup matches yet. New profiles that match show up here.</p>
       )}
     </Card>
   );

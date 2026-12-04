@@ -1,7 +1,7 @@
 import type { MentorBookingWithRelations } from "@vittamhub/api-client";
 import { Avatar, Card } from "@vittamhub/ui";
+import { HeartHandshake } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
-import { HeartHandshake } from "lucide-react";
 import Link from "next/link";
 
 import { PanelLink, PanelTitle } from "../PageHeader";
@@ -51,8 +51,8 @@ export function YourFoundersPanel({ accepted }: { accepted: MentorBookingWithRel
           {relationships.map((rel, index) => (
             <li key={rel.founder.id}>
               {index > 0 && <div className="h-px bg-border" aria-hidden="true" />}
-              <div className="flex items-center justify-between gap-3 py-3">
-                <div className="flex min-w-0 items-center gap-3">
+              <div className="flex items-center justify-between gap-4 py-4">
+                <div className="flex min-w-0 items-center gap-4">
                   <Avatar name={rel.founder.fullName} src={rel.founder.avatarUrl} size="sm" />
                   <div className="min-w-0">
                     <p className="body-5 truncate text-text-primary">{rel.founder.fullName}</p>

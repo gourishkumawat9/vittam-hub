@@ -1,6 +1,7 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { useKnownCurrentUser } from "@vittamhub/api-client";
+import { Menu, X } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,6 +10,7 @@ import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { findAudience } from "@/data/audiences";
 import { useScrolled } from "@/hooks/useScrolled";
+import { roleHome } from "@/lib/role-home";
 import { cn } from "@/lib/utils";
 
 import { NavDropdown, type NavDropdownItem } from "./NavDropdown";
@@ -51,6 +53,8 @@ export function NavBar() {
   const scrolled = useScrolled();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Known only once a page has asked (the startup profile does, the home page doesn't), so signed-out visits cost nothing.
+  const { data: user } = useKnownCurrentUser();
 
   useEffect(() => setMobileOpen(false), [pathname]);
 
@@ -74,7 +78,7 @@ export function NavBar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 xl:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 xl:flex" aria-label="Primary">
           <NavDropdown label="Startups" items={STARTUP_ITEMS} />
           <NavDropdown label="Investors" items={INVESTOR_ITEMS} />
           {SIMPLE_LINKS.map((link) => (
@@ -94,18 +98,29 @@ export function NavBar() {
 
         <div className="hidden items-center gap-2 xl:flex">
           <ThemeToggle />
-          <Link
-            href="/login"
-            className="rounded-button px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-background-secondary"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/register"
-            className="rounded-button bg-brand-primary px-5 py-2.5 text-sm font-medium text-white transition-transform hover:scale-[1.02] active:scale-[0.98]"
-          >
-            Get started
-          </Link>
+          {user ? (
+            <Link
+              href={roleHome(user.role)}
+              className="rounded-button bg-action px-6 py-2.5 text-sm font-medium text-white hover:bg-action-hover transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            >
+              Your dashboard
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="rounded-button px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-background-secondary"
+              >
+                Log in
+              </Link>
+              <Link
+                href="/register"
+                className="rounded-button bg-action px-6 py-2.5 text-sm font-medium text-white hover:bg-action-hover transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              >
+                Get started
+              </Link>
+            </>
+          )}
         </div>
 
         <div className="flex items-center gap-1 xl:hidden">
@@ -133,7 +148,7 @@ export function NavBar() {
             {MOBILE_GROUPS.map((group) => (
               <div key={group.title}>
                 <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary">{group.title}</p>
-                <ul className="mt-3 flex flex-col gap-3">
+                <ul className="mt-4 flex flex-col gap-4">
                   {group.items.map((link) => (
                     <li key={link.href}>
                       <Link href={link.href} className="block text-sm font-medium text-text-secondary" onClick={() => setMobileOpen(false)}>
@@ -146,15 +161,26 @@ export function NavBar() {
             ))}
           </div>
           <div className="mt-6 flex flex-col gap-2">
-            <Link
-              href="/login"
-              className="rounded-button border border-border px-4 py-2.5 text-center text-sm font-medium text-text-primary"
-            >
-              Log in
-            </Link>
-            <Link href="/register" className="rounded-button bg-brand-primary px-4 py-2.5 text-center text-sm font-medium text-white">
-              Get started
-            </Link>
+            {user ? (
+              <Link
+                href={roleHome(user.role)}
+                className="rounded-button bg-action px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-action-hover"
+              >
+                Your dashboard
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="rounded-button border border-border px-4 py-2.5 text-center text-sm font-medium text-text-primary"
+                >
+                  Log in
+                </Link>
+                <Link href="/register" className="rounded-button bg-action px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-action-hover">
+                  Get started
+                </Link>
+              </>
+            )}
           </div>
         </nav>
       )}

@@ -2,8 +2,8 @@
 
 import { useMyStartupProfileViews } from "@vittamhub/api-client";
 import { Card, EmptyState, ErrorState } from "@vittamhub/ui";
+import { Eye } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
-import { Eye } from "lucide-react";
 
 import { ListRowsSkeleton } from "@/components/dashboard/ListRowsSkeleton";
 
@@ -21,9 +21,9 @@ export function RecentProfileViewsCard() {
       ) : isError ? (
         <ErrorState className="py-8" />
       ) : views && views.length > 0 ? (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-4">
           {views.map((view) => (
-            <li key={view.id} className="flex items-center justify-between gap-3 text-sm">
+            <li key={view.id} className="flex items-center justify-between gap-4 text-sm">
               <div>
                 <p className="font-medium text-text-primary">{view.investor.investorProfile?.firmName ?? view.investor.fullName}</p>
                 {view.viewCount > 1 && <p className="text-xs text-text-secondary">Viewed {view.viewCount} times that day</p>}

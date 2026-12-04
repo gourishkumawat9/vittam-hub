@@ -1,8 +1,9 @@
 "use client";
 
+import { useUploadsEnabled } from "@vittamhub/api-client";
 import type { TrustScore } from "@vittamhub/types";
 import { Button, Card } from "@vittamhub/ui";
-import { ArrowRight, CheckCircle2, Target } from "lucide-react";
+import { ArrowRight, CheckCircle2, Target } from "@vittamhub/ui/icons";
 import Link from "next/link";
 
 /**
@@ -90,16 +91,28 @@ const ACTIONS: Record<string, ActionCopy> = {
 
 const MAX_SHOWN = 3;
 
-export function NextActionsCard({ trustScore, onAddMilestone }: { trustScore: TrustScore; onAddMilestone: () => void }) {
+export function NextActionsCard({
+  trustScore,
+  onAddMilestone,
+  notRegisteredYet = false,
+}: {
+  trustScore: TrustScore;
+  onAddMilestone: () => void;
+  /** The founder said the company isn't registered yet, so "show it's registered" isn't something they can do today. */
+  notRegisteredYet?: boolean;
+}) {
+  const uploadsEnabled = useUploadsEnabled();
+  // Only what can be done today: no deck upload while uploads are switched off, no registration proof before there is a company.
+  const doableNow = (key: string) => !(key === "pitchDeck" && !uploadsEnabled) && !(key === "companyRegistered" && notRegisteredYet);
   // Biggest gain first. A signal this card has no words for is left out rather than shown half-explained.
-  const open = trustScore.factors.filter((factor) => !factor.earned && ACTIONS[factor.key]).sort((a, b) => b.weight - a.weight);
+  const open = trustScore.factors.filter((factor) => !factor.earned && ACTIONS[factor.key] && doableNow(factor.key)).sort((a, b) => b.weight - a.weight);
   const actions = open.slice(0, MAX_SHOWN);
 
   if (actions.length === 0) {
     return (
-      <Card className="flex h-full flex-col gap-3">
+      <Card className="flex h-full flex-col gap-4">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-5 w-5 text-success-600" aria-hidden="true" />
+          <CheckCircle2 className="h-5 w-5 text-brand-700 dark:text-brand-300" aria-hidden="true" />
           <h2 className="title-3">Nothing outstanding</h2>
         </div>
         <p className="text-sm text-text-secondary">
@@ -111,7 +124,7 @@ export function NextActionsCard({ trustScore, onAddMilestone }: { trustScore: Tr
 
   return (
     <Card className="flex h-full flex-col gap-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-2">
           <Target className="h-4 w-4 text-text-secondary" aria-hidden="true" />
           <h2 className="title-3">Your next actions</h2>
@@ -127,7 +140,7 @@ export function NextActionsCard({ trustScore, onAddMilestone }: { trustScore: Tr
         {actions.map((factor) => {
           const action = ACTIONS[factor.key]!;
           return (
-            <li key={factor.key} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <li key={factor.key} className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm font-medium text-text-primary">{action.title}</p>

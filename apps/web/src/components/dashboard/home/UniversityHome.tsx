@@ -2,7 +2,7 @@
 
 import { useFollowers, useMyUniversityProfile, useMyVerification } from "@vittamhub/api-client";
 import { Badge, Button, Card, Skeleton } from "@vittamhub/ui";
-import { ArrowRight, BarChart3, Building2, CalendarDays, GraduationCap, Lightbulb, School } from "lucide-react";
+import { ArrowRight, BarChart3, Building2, CalendarDays, GraduationCap, Lightbulb, School } from "@vittamhub/ui/icons";
 import Link from "next/link";
 
 import { VerifiedBadge } from "@/components/VerifiedBadge";
@@ -81,8 +81,9 @@ export function UniversityHome() {
         : { label: "Directory listing", value: "Listed", hint: "Verified profiles are shown first", href: "/settings#verification" };
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-12">
       <PageHeader
+        photo="universityHome"
         title={university?.institutionName ?? "University home"}
         meta={
           university && (
@@ -100,11 +101,11 @@ export function UniversityHome() {
         actions={
           <>
             {university && (
-              <Button variant="secondary" size="sm" asChild>
+              <Button variant="secondary" asChild>
                 <Link href={`/universities/${university.id}`}>View public page</Link>
               </Button>
             )}
-            <Button size="sm" asChild>
+            <Button asChild>
               <Link href={university ? "/community?compose=event" : "/onboarding/university"}>
                 {university ? "Post a campus event" : "Finish your profile"}
               </Link>
@@ -159,9 +160,9 @@ export function UniversityHome() {
               right={programmes.length > 0 && <PanelLink href="/onboarding/university">Edit programmes</PanelLink>}
             />
             {programmes.length > 0 ? (
-              <ul className="grid gap-3 sm:grid-cols-2">
+              <ul className="grid gap-4 sm:grid-cols-2">
                 {programmes.map((programme) => (
-                  <li key={programme} className="flex items-start gap-3 rounded-button border border-border p-4">
+                  <li key={programme} className="flex items-start gap-4 rounded-button border border-border p-4">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-button bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200">
                       <Lightbulb className="h-4 w-4" aria-hidden="true" />
                     </span>
@@ -170,7 +171,7 @@ export function UniversityHome() {
                 ))}
               </ul>
             ) : (
-              <div className="flex flex-col items-start gap-3 rounded-button border border-dashed border-border p-5">
+              <div className="flex flex-col items-start gap-4 rounded-button border border-dashed border-border p-6">
                 <div>
                   <p className="body-5 text-text-primary">No programmes listed</p>
                   <p className="caption-5">Add what students can join, and it shows on your campus page.</p>
@@ -196,12 +197,12 @@ export function UniversityHome() {
 
           <Card className="flex flex-col gap-4">
             <PanelTitle icon={GraduationCap} title="Support your student founders" />
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid gap-4 sm:grid-cols-2">
               {SUPPORT_FOUNDERS.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="group flex h-full items-start gap-3 rounded-button border border-border p-4 transition-colors duration-300 ease-base hover:border-brand-300 hover:bg-brand-50 dark:hover:bg-white/5"
+                    className="group flex h-full items-start gap-4 rounded-button border border-border p-4 transition-colors duration-300 ease-base hover:border-brand-300 hover:bg-brand-50 dark:hover:bg-white/5"
                   >
                     <item.icon className="mt-0.5 h-5 w-5 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
                     <span className="flex min-w-0 flex-1 flex-col gap-1">

@@ -1,12 +1,14 @@
-import { MemberPersona, PERSONA_ROLE, type PersonaGroup, type RegisterableRole } from "@vittamhub/types";
-import { Building2, GraduationCap, Handshake, Landmark, Lightbulb, Rocket, School, Sparkles, Users } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { isSignupOpen, MemberPersona, PERSONA_ROLE, type PersonaGroup, type RegisterableRole } from "@vittamhub/types";
+import { BookOpen, Building2, GraduationCap, Handshake, Landmark, Lightbulb, Rocket, School, Users } from "@vittamhub/ui/icons";
+import type { IconComponent } from "@vittamhub/ui/icons";
+
+import type { EarlyAccessAudience } from "@/data/contact";
 
 export interface PersonaOption {
   persona: MemberPersona;
   role: RegisterableRole;
   group: PersonaGroup;
-  icon: LucideIcon;
+  icon: IconComponent;
   title: string;
   description: string;
 }
@@ -39,7 +41,7 @@ export const PERSONA_OPTIONS: PersonaOption[] = [
     persona: MemberPersona.STUDENT,
     role: PERSONA_ROLE.STUDENT,
     group: "INDIVIDUAL",
-    icon: Sparkles,
+    icon: BookOpen,
     title: "Student",
     description: "You're studying and want to start something.",
   },
@@ -113,3 +115,18 @@ export function personaFromQuery(params: { role?: string | null; persona?: strin
   // A role alone means its first, most common persona.
   return PERSONA_OPTIONS.find((option) => option.role === role) ?? null;
 }
+
+/** Whether this kind of account can sign up today (SIGNUP_OPEN_ROLES). */
+export function personaOpen(option: PersonaOption): boolean {
+  return isSignupOpen(option.role);
+}
+
+/** Who an early-access email is from, for an account type whose sign-up hasn't opened. */
+export const PERSONA_EARLY_ACCESS: Partial<Record<MemberPersona, EarlyAccessAudience>> = {
+  [MemberPersona.MENTOR]: "mentor",
+  [MemberPersona.INDIVIDUAL_INVESTOR]: "investor",
+  [MemberPersona.INVESTMENT_FIRM]: "investor",
+  [MemberPersona.INCUBATOR]: "incubator",
+  [MemberPersona.ACCELERATOR]: "accelerator",
+  [MemberPersona.INSTITUTION]: "university",
+};

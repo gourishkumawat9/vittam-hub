@@ -3,7 +3,7 @@
 import { useUpdateMyVisibility } from "@vittamhub/api-client";
 import { MetricVisibility, ProfileVisibility, type Startup } from "@vittamhub/types";
 import { Card, Select } from "@vittamhub/ui";
-import { Eye } from "lucide-react";
+import { Eye } from "@vittamhub/ui/icons";
 import { useState } from "react";
 
 import { PanelTitle } from "../PageHeader";
@@ -30,9 +30,9 @@ export function VisibilitySettingsCard({ startup }: { startup: Startup }) {
   };
 
   return (
-    <Card className="flex flex-col gap-3">
+    <Card className="flex flex-col gap-4">
       <PanelTitle icon={Eye} title="Who can see this" />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Select
           label="Profile visibility"
           options={VISIBILITY_OPTIONS}

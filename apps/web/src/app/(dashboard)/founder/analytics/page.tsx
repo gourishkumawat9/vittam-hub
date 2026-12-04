@@ -2,7 +2,7 @@
 
 import { useConnectionQuota, useMyStartup, useMyStartupAnalytics } from "@vittamhub/api-client";
 import { Button, Card, EmptyState, ErrorState, Skeleton } from "@vittamhub/ui";
-import { ArrowRight, BarChart3, Flag, Lightbulb } from "lucide-react";
+import { ArrowRight, BarChart3, Flag, Lightbulb } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -60,7 +60,7 @@ function WeeklyViewsChart({ buckets }: { buckets: { label: string; count: number
   const ticks = [top, top / 2, 0];
 
   return (
-    <Card className="flex flex-col gap-5">
+    <Card className="flex flex-col gap-6">
       <PanelTitle
         icon={BarChart3}
         title="Investor views, last 12 weeks"
@@ -160,10 +160,10 @@ function NextStepsCard({ completion, onAddMilestone }: { completion: number; onA
       <PanelTitle icon={Lightbulb} title="Get more views" />
       <ul className="flex flex-col divide-y divide-border">
         {steps.map((step) => (
-          <li key={step.label} className="py-3 first:pt-0">
-            <Link href={step.href} className="group flex items-center justify-between gap-3">
+          <li key={step.label} className="py-4 first:pt-0">
+            <Link href={step.href} className="group flex items-center justify-between gap-4">
               <span className="flex flex-col gap-0.5">
-                <span className="body-5 text-text-primary group-hover:text-brand-primary">{step.label}</span>
+                <span className="body-5 text-text-primary group-hover:text-action-ink">{step.label}</span>
                 <span className="caption-5">{step.hint}</span>
               </span>
               <ArrowRight className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -171,9 +171,9 @@ function NextStepsCard({ completion, onAddMilestone }: { completion: number; onA
           </li>
         ))}
         <li>
-          <button type="button" onClick={onAddMilestone} className="group flex w-full items-center justify-between gap-3 pt-3 text-left">
+          <button type="button" onClick={onAddMilestone} className="group flex w-full items-center justify-between gap-4 pt-4 text-left">
             <span className="flex flex-col gap-0.5">
-              <span className="body-5 text-text-primary group-hover:text-brand-primary">Add a milestone</span>
+              <span className="body-5 text-text-primary group-hover:text-action-ink">Add a milestone</span>
               <span className="caption-5">A dated record of progress on your public profile</span>
             </span>
             <Flag className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />

@@ -2,8 +2,8 @@
 
 import { useCurrentUser, useMyMeetings } from "@vittamhub/api-client";
 import { Badge, Button, Card, EmptyState } from "@vittamhub/ui";
+import { Calendar, MessageSquareText, Video } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
-import { Calendar, MessageSquareText, Video } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 
@@ -108,7 +108,7 @@ export default function MeetingsPage() {
         />
       ) : (
         <>
-          <section className="flex flex-col gap-3" aria-labelledby="upcoming-heading">
+          <section className="flex flex-col gap-4" aria-labelledby="upcoming-heading">
             <h2 id="upcoming-heading" className="title-2">
               Coming up
             </h2>
@@ -120,7 +120,7 @@ export default function MeetingsPage() {
           </section>
 
           {past.length > 0 && (
-            <section className="flex flex-col gap-3" aria-labelledby="past-heading">
+            <section className="flex flex-col gap-4" aria-labelledby="past-heading">
               <h2 id="past-heading" className="title-2">
                 Past
               </h2>

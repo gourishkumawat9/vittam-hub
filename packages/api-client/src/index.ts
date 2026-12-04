@@ -37,6 +37,7 @@ export * from "./hooks/useHiring";
 export * from "./hooks/useIncubators";
 export * from "./hooks/useInvestors";
 export * from "./hooks/useMandates";
+export * from "./hooks/useMedia";
 export * from "./hooks/useMentors";
 export * from "./hooks/useNotifications";
 export * from "./hooks/useOnboarding";

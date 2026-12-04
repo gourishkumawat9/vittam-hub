@@ -2,8 +2,8 @@
 
 import { useCompleteMentorSession, type MentorBookingWithRelations } from "@vittamhub/api-client";
 import { Avatar, Badge, Button, Card, useToast } from "@vittamhub/ui";
+import { CalendarClock, CalendarPlus, CheckCircle2, MessageSquareText, Star, Video } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
-import { CalendarClock, CalendarPlus, CheckCircle2, MessageSquareText, Star, Video } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -64,8 +64,8 @@ export function SessionCard({
 
   return (
     <Card className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-4">
           <Avatar name={other.fullName} src={other.avatarUrl} size="md" />
           <div className="min-w-0">
             <p className="title-3 truncate">{other.fullName}</p>

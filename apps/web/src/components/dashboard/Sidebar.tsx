@@ -1,38 +1,20 @@
 "use client";
 
 import { useCurrentUser } from "@vittamhub/api-client";
-import {
-  BarChart3,
-  Bookmark,
-  Briefcase,
-  Building2,
-  Calendar,
-  CalendarClock,
-  ChevronDown,
-  Compass,
-  FolderLock,
-  GraduationCap,
-  Handshake,
-  Inbox,
-  Kanban,
-  LayoutDashboard,
-  MessageCircle,
-  Network,
-  School,
-  Search,
-  Settings,
-  Shield,
-  Sparkles,
-  Target,
-  UserRound,
-  Users,
-} from "lucide-react";
+import { foundersCanSee, UserRole } from "@vittamhub/types";
+import { BarChart3, Bookmark, Briefcase, Building2, Calendar, CalendarClock, ChevronDown, Compass, FolderLock, GraduationCap, Handshake, Inbox, Kanban, LayoutDashboard, MessageCircle, Network, School, Search, Settings, Shield, Target, UserRound, Users } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 
-type NavItem = { href: string; label: string; icon: typeof LayoutDashboard };
+type NavItem = {
+  href: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  /** Marked "Soon" while founders can't see this role yet (FOUNDER_VISIBLE_ROLES): the page explains what's coming. */
+  opensWith?: UserRole;
+};
 type NavGroup = { label?: string; items: NavItem[]; /** Folded away until opened, or until one of its pages is open. */ collapsible?: boolean };
 
 const SETTINGS: NavItem = { href: "/settings", label: "Settings", icon: Settings };
@@ -58,7 +40,7 @@ const ROLE_NAV: Record<string, NavGroup[]> = {
     {
       label: "Fundraising",
       items: [
-        { href: "/founder/investors", label: "Investors", icon: Handshake },
+        { href: "/founder/investors", label: "Investors", icon: Handshake, opensWith: UserRole.INVESTOR },
         { href: "/founder/analytics", label: "Analytics", icon: BarChart3 },
         { href: "/founder/documents", label: "Documents", icon: FolderLock },
       ],
@@ -66,10 +48,10 @@ const ROLE_NAV: Record<string, NavGroup[]> = {
     {
       label: "Support",
       items: [
-        { href: "/mentors", label: "Mentors", icon: GraduationCap },
-        { href: "/mentors/bookings", label: "Mentor sessions", icon: CalendarClock },
-        { href: "/incubators", label: "Incubators", icon: Building2 },
-        { href: "/universities", label: "Universities", icon: School },
+        // Mentor matching runs by email for now: the team introduces each founder to a mentor who fits.
+        { href: "/founder/mentorship", label: "Mentorship", icon: GraduationCap },
+        { href: "/incubators", label: "Incubators", icon: Building2, opensWith: UserRole.INCUBATOR },
+        { href: "/universities", label: "Universities", icon: School, opensWith: UserRole.UNIVERSITY },
         COMMUNITY,
       ],
     },
@@ -99,7 +81,7 @@ const ROLE_NAV: Record<string, NavGroup[]> = {
       collapsible: true,
       items: [
         { href: "/investor/analytics", label: "Analytics", icon: BarChart3 },
-        { href: "/investor/recommendations", label: "Recommendations", icon: Sparkles },
+        { href: "/investor/recommendations", label: "Recommendations", icon: Target },
         { href: "/investor/mandates", label: "Mandates", icon: Target },
         { href: "/investor/saved-searches", label: "Saved searches", icon: Search },
         { href: "/investor/co-investors", label: "Co-investors", icon: Network },
@@ -134,7 +116,7 @@ function NavLink({ item, active, onNavigate }: { item: NavItem; active: boolean;
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex items-center gap-3 rounded-button px-3 py-2 text-sm transition-colors duration-300 ease-base",
+        "flex items-center gap-4 rounded-button px-3 py-2 text-sm transition-colors duration-300 ease-base",
         active
           ? "bg-brand-100 font-semibold text-brand-800 dark:bg-brand-primary/15 dark:text-brand-200"
           : "font-medium text-text-secondary hover:bg-text-primary/5 hover:text-text-primary",
@@ -142,6 +124,9 @@ function NavLink({ item, active, onNavigate }: { item: NavItem; active: boolean;
     >
       <item.icon className={cn("h-4 w-4 shrink-0", active ? "text-brand-700 dark:text-brand-300" : "")} aria-hidden="true" />
       <span className="truncate">{item.label}</span>
+      {item.opensWith && !foundersCanSee(item.opensWith) && (
+        <span className="ml-auto shrink-0 rounded-md border border-border px-1.5 text-[11px] font-medium leading-5 text-text-secondary">Soon</span>
+      )}
     </Link>
   );
 }

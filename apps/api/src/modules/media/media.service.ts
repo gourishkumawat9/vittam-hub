@@ -96,6 +96,11 @@ export class MediaService {
     return REQUIRED_STORAGE_VARS.filter((key) => !this.configService.get<string>(key));
   }
 
+  /** Whether files can be uploaded on this server. The website asks first, so it can say "opens soon" instead of failing. */
+  uploadsEnabled(): boolean {
+    return this.missingStorageVars().length === 0;
+  }
+
   /**
    * Fail closed when storage isn't configured.
    *
@@ -111,8 +116,10 @@ export class MediaService {
   private assertStorageConfigured(): void {
     const missing = this.missingStorageVars();
     if (missing.length > 0) {
+      // Which settings are missing goes to the log (here and at boot), never to the person uploading.
+      this.logger.warn(`Upload refused: object storage is not configured. Missing: ${missing.join(", ")}`);
       throw new ServiceUnavailableException(
-        `File storage is not configured on this environment, so uploads are disabled. Missing: ${missing.join(", ")}.`,
+        "File uploads aren't switched on yet. Everything else works, and you can add this file later.",
       );
     }
   }

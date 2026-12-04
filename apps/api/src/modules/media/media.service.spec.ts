@@ -38,10 +38,17 @@ describe("MediaService storage configuration", () => {
     await expect(service.createUploadUrl("application/pdf", "documents", USER_ID, 1024)).rejects.toThrow(ServiceUnavailableException);
   });
 
-  it("names the missing variables so the failure is actionable", async () => {
+  it("tells the person plainly, without naming the server's settings (those go to the log)", async () => {
     const service = setup({ STORAGE_PUBLIC_CDN_URL: undefined });
 
-    await expect(service.createUploadUrl("application/pdf", "documents", USER_ID, 1024)).rejects.toThrow(/STORAGE_PUBLIC_CDN_URL/);
+    const refusal = service.createUploadUrl("application/pdf", "documents", USER_ID, 1024);
+    await expect(refusal).rejects.toThrow(/aren't switched on yet/);
+    await expect(service.createUploadUrl("application/pdf", "documents", USER_ID, 1024)).rejects.not.toThrow(/STORAGE_/);
+  });
+
+  it("says whether uploads are available", () => {
+    expect(setup().uploadsEnabled()).toBe(true);
+    expect(setup({ STORAGE_BUCKET: undefined }).uploadsEnabled()).toBe(false);
   });
 
   it("refuses to sign a download URL when storage is not configured", async () => {

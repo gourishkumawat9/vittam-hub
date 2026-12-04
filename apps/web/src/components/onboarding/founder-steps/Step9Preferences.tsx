@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { uploadFile } from "@vittamhub/api-client";
+import { uploadFile, useUploadsEnabled } from "@vittamhub/api-client";
 import {
   DocumentType,
   LookingForType,
@@ -12,11 +12,12 @@ import {
   type VerificationStepInput,
 } from "@vittamhub/types";
 import { Input } from "@vittamhub/ui";
-import { Building, Building2, Check, FileText, GraduationCap, Handshake, Loader2, Upload } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { Building, Building2, Check, FileText, GraduationCap, Handshake, Loader2, Upload } from "@vittamhub/ui/icons";
+import type { IconComponent } from "@vittamhub/ui/icons";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { UploadsOffNotice } from "@/components/documents/UploadsOffNotice";
 import { useAutosave } from "@/hooks/useAutosave";
 import { cn } from "@/lib/utils";
 import { draftSection, useOnboardingStore } from "@/store/onboarding-store";
@@ -24,7 +25,7 @@ import { draftSection, useOnboardingStore } from "@/store/onboarding-store";
 import { WizardNav } from "../WizardNav";
 import { FieldSection, StepHeader } from "../fields";
 
-const OPTIONS: { value: LookingForType; label: string; hint: string; icon: LucideIcon }[] = [
+const OPTIONS: { value: LookingForType; label: string; hint: string; icon: IconComponent }[] = [
   { value: LookingForType.INVESTORS, label: "Investors", hint: "Angels and funds that back your stage", icon: Handshake },
   { value: LookingForType.MENTORS, label: "Mentors", hint: "Operators who have done it before", icon: GraduationCap },
   { value: LookingForType.INCUBATORS, label: "Incubators", hint: "Space, support and a cohort", icon: Building },
@@ -81,6 +82,8 @@ export function Step9Preferences({ defaultValues, onNext, onBack }: StepProps) {
     (savedVerification.documents ?? []).find((doc) => doc.type === DocumentType.PITCH_DECK),
   );
   const [deckUploading, setDeckUploading] = useState(false);
+  // Off until file storage is switched on for the site (UploadsOffNotice says so).
+  const uploadsEnabled = useUploadsEnabled();
   const [deckError, setDeckError] = useState<string | null>(null);
 
   const raiseAmount = raise.trim() === "" ? undefined : Number(raise);
@@ -123,7 +126,7 @@ export function Step9Preferences({ defaultValues, onNext, onBack }: StepProps) {
   });
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-10">
+    <form onSubmit={onSubmit} className="flex flex-col gap-12">
       <StepHeader
         title="What you need"
         minutes={1}
@@ -131,7 +134,7 @@ export function Step9Preferences({ defaultValues, onNext, onBack }: StepProps) {
       />
 
       <FieldSection title="Who are you looking for?" description="Pick all that apply.">
-        <div role="group" aria-label="Who are you looking for?" className="grid gap-3 sm:grid-cols-2">
+        <div role="group" aria-label="Who are you looking for?" className="grid gap-4 sm:grid-cols-2">
           {OPTIONS.map((option) => {
             const isSelected = lookingFor.includes(option.value);
             return (
@@ -142,7 +145,7 @@ export function Step9Preferences({ defaultValues, onNext, onBack }: StepProps) {
                 aria-checked={isSelected}
                 onClick={() => toggle(option.value)}
                 className={cn(
-                  "flex items-start gap-3 rounded-card border p-4 text-left transition-colors duration-200 ease-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
+                  "flex items-start gap-4 rounded-card border p-4 text-left transition-colors duration-200 ease-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
                   isSelected ? "border-brand-600 bg-brand-50 dark:bg-white/10" : "border-border hover:border-brand-300 hover:bg-background-secondary",
                 )}
               >
@@ -195,7 +198,8 @@ export function Step9Preferences({ defaultValues, onNext, onBack }: StepProps) {
 
             <div className="flex flex-col gap-1.5">
               <span className="text-sm font-medium text-text-primary">Pitch deck</span>
-              <div className="flex items-center gap-3 rounded-button border border-border px-3 py-2.5">
+              <UploadsOffNotice what="your pitch deck" />
+              <div className="flex items-center gap-4 rounded-button border border-border px-3 py-2.5">
                 <FileText className="h-5 w-5 shrink-0 text-text-secondary" aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate text-sm text-text-primary">{deck ? deck.fileName : "No deck yet"}</span>
                 <label className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-button border border-border px-3 py-1.5 text-xs font-semibold text-text-primary transition-colors hover:bg-background-secondary focus-within:ring-2 focus-within:ring-brand-primary">
@@ -206,7 +210,7 @@ export function Step9Preferences({ defaultValues, onNext, onBack }: StepProps) {
                     type="file"
                     accept="application/pdf"
                     className="sr-only"
-                    disabled={deckUploading}
+                    disabled={deckUploading || !uploadsEnabled}
                     onChange={(event) => {
                       const file = event.target.files?.[0];
                       event.target.value = "";

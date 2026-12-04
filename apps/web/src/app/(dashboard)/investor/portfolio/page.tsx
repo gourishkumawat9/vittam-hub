@@ -2,8 +2,8 @@
 
 import { usePortfolio, usePortfolioDashboard, useRecordExit, useSetFollowUp, type InvestmentWithStartup } from "@vittamhub/api-client";
 import { Badge, Button, Card, CardHeader, CardTitle, EmptyState, Input } from "@vittamhub/ui";
+import { Briefcase, CalendarClock, TrendingUp } from "@vittamhub/ui/icons";
 import { formatCompactMoney, formatRelativeTime } from "@vittamhub/utils";
-import { Briefcase, CalendarClock, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -18,8 +18,8 @@ function PortfolioCard({ investment }: { investment: InvestmentWithStartup }) {
   const isExited = !!investment.exitedAt;
 
   return (
-    <Card className="flex flex-col gap-3">
-      <div className="flex items-start justify-between gap-3">
+    <Card className="flex flex-col gap-4">
+      <div className="flex items-start justify-between gap-4">
         <div>
           <h3 className="font-heading text-sm font-semibold text-text-primary">{investment.startup.name}</h3>
           <p className="text-xs text-text-secondary">Invested {new Date(investment.investedAt).toLocaleDateString()}</p>
@@ -30,7 +30,7 @@ function PortfolioCard({ investment }: { investment: InvestmentWithStartup }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 rounded-card bg-background-secondary p-3 text-xs">
+      <div className="grid grid-cols-2 gap-2 rounded-card bg-background-secondary p-4 text-xs">
         <span className="text-text-secondary">Team size</span>
         <span className="text-right font-medium text-text-primary">{investment.startup.teamSize}</span>
         <span className="text-text-secondary">Monthly revenue</span>
@@ -63,11 +63,11 @@ function PortfolioCard({ investment }: { investment: InvestmentWithStartup }) {
         )}
       </div>
 
-      <Link href={`/startups/${investment.startup.slug}`} className="text-xs font-medium text-brand-primary hover:underline">
+      <Link href={`/startups/${investment.startup.slug}`} className="text-xs font-medium text-action-ink hover:underline">
         View latest updates →
       </Link>
 
-      <div className="flex flex-wrap items-end gap-2 border-t border-border pt-3">
+      <div className="flex flex-wrap items-end gap-2 border-t border-border pt-4">
         <Input
           label="Follow-up date"
           type="date"

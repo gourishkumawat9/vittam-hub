@@ -2,7 +2,7 @@
 
 import { useConfirmVerificationEmail, useCurrentUser, useResendVerificationEmail } from "@vittamhub/api-client";
 import { Button, OtpInput } from "@vittamhub/ui";
-import { CheckCircle2, MailCheck } from "lucide-react";
+import { CheckCircle2, MailCheck } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -57,11 +57,11 @@ export default function VerifyEmailPage() {
   if (justVerified || user.emailVerifiedAt) {
     return (
       <AuthShell>
-        <div className="flex flex-col items-center gap-3 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-success-50">
-            <CheckCircle2 className="h-6 w-6 text-success-600" />
+        <div className="flex flex-col items-center gap-4 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50">
+            <CheckCircle2 className="h-6 w-6 text-brand-700 dark:text-brand-300" />
           </span>
-          <h1 className="font-heading text-xl font-semibold text-text-primary">
+          <h1 className="heading-4">
             {justVerified ? "Email verified" : "Your email is already verified"}
           </h1>
           {justVerified ? (
@@ -83,7 +83,7 @@ export default function VerifyEmailPage() {
           <MailCheck className="h-6 w-6 text-brand-700" />
         </span>
         <div>
-          <h1 className="font-heading text-xl font-semibold text-text-primary">Verify your email</h1>
+          <h1 className="heading-4">Verify your email</h1>
           <p className="mt-1.5 text-sm text-text-secondary">
             Enter the 6-digit code we sent to <span className="font-medium text-text-primary">{user.email}</span>
           </p>
@@ -103,7 +103,7 @@ export default function VerifyEmailPage() {
             type="button"
             onClick={() => resendMutation.mutate()}
             disabled={resendMutation.isPending || resendMutation.isSuccess}
-            className="text-sm font-medium text-brand-primary hover:underline disabled:no-underline disabled:opacity-60"
+            className="text-sm font-medium text-action-ink hover:underline disabled:no-underline disabled:opacity-60"
           >
             {resendMutation.isSuccess ? "A new code is on its way" : resendMutation.isPending ? "Sending…" : "Send a new code"}
           </button>

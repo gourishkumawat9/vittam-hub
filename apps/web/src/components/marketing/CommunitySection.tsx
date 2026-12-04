@@ -1,8 +1,8 @@
 "use client";
 
 import { Badge } from "@vittamhub/ui";
+import { Heart, MessageCircle } from "@vittamhub/ui/icons";
 import { motion } from "framer-motion";
-import { Heart, MessageCircle } from "lucide-react";
 import Link from "next/link";
 
 import { COMMUNITY_POSTS } from "@/data/community";
@@ -19,12 +19,12 @@ export function CommunitySection() {
         action={<Badge variant="neutral">Example posts</Badge>}
       />
       <div className="mt-4 flex justify-center lg:justify-start">
-        <Link href="/register" className="text-sm font-semibold text-brand-primary hover:underline">
+        <Link href="/register" className="text-sm font-semibold text-action-ink hover:underline">
           Join the community →
         </Link>
       </div>
 
-      <div className="mt-12 grid gap-5 lg:grid-cols-3">
+      <div className="mt-12 grid gap-6 lg:grid-cols-3">
         {COMMUNITY_POSTS.map((post, index) => (
           <motion.div
             key={post.id}
@@ -34,7 +34,7 @@ export function CommunitySection() {
             transition={{ duration: 0.4, delay: index * 0.08 }}
             className="flex flex-col rounded-card border border-border bg-surface p-6 shadow-sm"
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 font-heading text-xs font-bold text-brand-700">
                 {post.initials}
               </div>
@@ -48,7 +48,7 @@ export function CommunitySection() {
 
             <p className="mt-4 flex-1 text-sm text-text-primary">{post.content}</p>
 
-            <div className="mt-5 flex items-center gap-5 border-t border-border pt-4 text-xs text-text-secondary">
+            <div className="mt-6 flex items-center gap-6 border-t border-border pt-4 text-xs text-text-secondary">
               <span className="flex items-center gap-1.5">
                 <Heart className="h-3.5 w-3.5" aria-hidden="true" />
                 {post.likes}

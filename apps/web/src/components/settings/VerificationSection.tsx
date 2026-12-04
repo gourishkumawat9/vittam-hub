@@ -1,12 +1,13 @@
 "use client";
 
-import { uploadFile, useMyVerification, useUploadDocument } from "@vittamhub/api-client";
+import { uploadFile, useMyVerification, useUploadDocument, useUploadsEnabled } from "@vittamhub/api-client";
 import type { DocumentType, User, VerificationRequirement } from "@vittamhub/types";
 import { Badge, Card, Skeleton } from "@vittamhub/ui";
-import { CheckCircle2, Circle, Loader2, Upload } from "lucide-react";
+import { CheckCircle2, Circle, Loader2, Upload } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { useState } from "react";
 
+import { UploadsOffNotice } from "@/components/documents/UploadsOffNotice";
 import { editProfileLink } from "@/lib/role-home";
 
 const STATUS: Record<string, { label: string; variant: "success" | "brand" | "neutral" }> = {
@@ -30,12 +31,14 @@ export function VerificationSection({ user }: { user: User }) {
   const { data: progress, isLoading } = useMyVerification();
   const uploadDocument = useUploadDocument();
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
+  // Off until file storage is switched on for the site (UploadsOffNotice says so).
+  const uploadsEnabled = useUploadsEnabled();
   const [error, setError] = useState<string | null>(null);
   const editProfile = editProfileLink(user.role);
 
   if (isLoading) {
     return (
-      <Card className="flex flex-col gap-3">
+      <Card className="flex flex-col gap-4">
         <Skeleton className="h-5 w-40" />
         <Skeleton className="h-16 w-full" />
       </Card>
@@ -77,12 +80,14 @@ export function VerificationSection({ user }: { user: User }) {
           : "Your profile is already listed. The badge is added on its own once everything below is in place, and verified profiles are shown first."}
       </p>
 
+      <UploadsOffNotice what="documents" />
+
       <ul className="flex flex-col divide-y divide-border border-y border-border">
         {progress.requirements.map((requirement) => (
-          <li key={requirement.key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 text-sm">
+          <li key={requirement.key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 text-sm">
             <span className="flex min-w-0 items-start gap-2">
               {requirement.met ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-600" aria-hidden />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden />
               ) : (
                 <Circle className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary" aria-hidden />
               )}
@@ -104,7 +109,7 @@ export function VerificationSection({ user }: { user: User }) {
                   type="file"
                   accept={ACCEPTED_FILES}
                   className="sr-only"
-                  disabled={uploadingKey !== null}
+                  disabled={uploadingKey !== null || !uploadsEnabled}
                   onChange={(event) => {
                     const file = event.target.files?.[0];
                     event.target.value = "";
@@ -114,7 +119,7 @@ export function VerificationSection({ user }: { user: User }) {
               </label>
             )}
             {!requirement.met && !requirement.documentType && editProfile && (
-              <Link href={editProfile.href} className="font-medium text-brand-700 underline-offset-2 hover:underline">
+              <Link href={editProfile.href} className="font-medium text-action-ink underline-offset-2 hover:underline">
                 {editProfile.label}
               </Link>
             )}

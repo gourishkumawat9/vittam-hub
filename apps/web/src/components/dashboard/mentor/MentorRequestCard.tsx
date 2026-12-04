@@ -2,8 +2,8 @@
 
 import { useRespondToMentorBooking, type MentorBookingWithRelations } from "@vittamhub/api-client";
 import { Avatar, Badge, Button, Card, useToast } from "@vittamhub/ui";
+import { CalendarClock } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
-import { CalendarClock } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -45,8 +45,8 @@ export function MentorRequestCard({ booking }: { booking: MentorBookingWithRelat
 
   return (
     <Card className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-4">
           <Avatar name={booking.founder.fullName} src={booking.founder.avatarUrl} size="md" />
           <div className="min-w-0">
             <p className="title-3 truncate">{booking.founder.fullName}</p>
@@ -87,7 +87,7 @@ export function MentorRequestCard({ booking }: { booking: MentorBookingWithRelat
         </p>
       )}
 
-      <div className="mt-auto flex items-center justify-between gap-3">
+      <div className="mt-auto flex items-center justify-between gap-4">
         <span className="caption-5">Requested {formatRelativeTime(booking.createdAt)}</span>
         <div className="flex gap-2">
           <Button size="sm" variant="secondary" onClick={() => answer("DECLINE")} isLoading={pending === "DECLINE"} disabled={pending !== null}>

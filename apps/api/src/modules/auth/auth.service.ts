@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 
-import { ConflictException, Injectable, Logger, UnauthorizedException } from "@nestjs/common";
+import { ConflictException, ForbiddenException, Injectable, Logger, UnauthorizedException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { JwtService } from "@nestjs/jwt";
 import { Prisma, type User } from "@prisma/client";
@@ -15,6 +15,7 @@ import {
 import * as argon2 from "argon2";
 
 import { TooManyRequestsException } from "../../common/exceptions/too-many-requests.exception";
+import { isSignupOpenNow, SIGNUP_CLOSED_MESSAGE } from "../../common/signup/signup-open";
 import { PrismaService } from "../../database/prisma/prisma.service";
 import { EmailQueueService } from "../jobs/email-queue.service";
 import { UsersService } from "../users/users.service";
@@ -74,6 +75,8 @@ export class AuthService {
 
   async register(input: RegisterInput, meta: RequestMeta) {
     await this.captchaService.verify(input.captchaToken, meta.ipAddress);
+    // Only some account types are open at launch; the website shows the rest as "Coming soon".
+    if (!isSignupOpenNow(input.role)) throw new ForbiddenException(SIGNUP_CLOSED_MESSAGE);
 
     const alreadyRegistered = new ConflictException("An account with this email already exists");
     const existing = await this.usersService.findByEmail(input.email);
@@ -181,7 +184,8 @@ export class AuthService {
    * Signs in with a provider account, or creates a VittamHub account for it.
    *
    * An existing account (matched on the provider account, then on the
-   * provider-verified email) signs in whichever page the button was on. A new
+   * provider-verified email) signs in from the login page, and from the
+   * sign-up page when it is the account type the person picked there. A new
    * account needs the account type the person picked on the sign-up page
    * (`signupPersona`); started from the login page there is none, so they are
    * sent to pick one rather than silently made a founder.
@@ -192,15 +196,20 @@ export class AuthService {
     }
 
     const existingByOAuth = await this.usersService.findByOAuthAccount(profile.provider, profile.providerAccountId);
-    if (existingByOAuth) return this.finishOAuthSignIn(existingByOAuth, meta);
+    if (existingByOAuth) {
+      this.assertSignupPersonaMatches(existingByOAuth, signupPersona);
+      return this.finishOAuthSignIn(existingByOAuth, meta);
+    }
 
     const existingByEmail = await this.usersService.findByEmail(profile.email);
     if (existingByEmail) {
       this.assertOAuthAllowed(existingByEmail);
+      this.assertSignupPersonaMatches(existingByEmail, signupPersona);
       return this.finishOAuthSignIn(await this.linkOAuthAccount(existingByEmail, profile), meta);
     }
 
-    if (!signupPersona) {
+    // No account type picked (started from the login page), or one that isn't open for sign-up yet.
+    if (!signupPersona || !isSignupOpenNow(PERSONA_ROLE[signupPersona])) {
       throw new OAuthSignInException("oauth_no_account", `No account uses this ${profile.provider} address yet`);
     }
 
@@ -227,6 +236,18 @@ export class AuthService {
     }
 
     return this.finishOAuthSignIn(user, meta);
+  }
+
+  /**
+   * Someone on the sign-up page picked "Startup founder" and continued with a
+   * Google address that already belongs to an investor account. Signing them
+   * in to it anyway took them to the investor dashboard with no word about
+   * why, so the sign-up page now tells them which account the address has.
+   * The same account type (a founder signing up again) just signs in.
+   */
+  private assertSignupPersonaMatches(user: User, signupPersona: MemberPersona | undefined): void {
+    if (!signupPersona || PERSONA_ROLE[signupPersona] === user.role || user.deletedAt) return;
+    throw new OAuthSignInException("oauth_other_role", `This address already has a ${user.role} account`, user.role);
   }
 
   private assertOAuthAllowed(user: User): void {

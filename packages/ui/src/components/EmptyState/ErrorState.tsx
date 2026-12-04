@@ -1,10 +1,9 @@
-import { AlertTriangle } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-
+import { AlertTriangle } from "../../icons";
+import type { IconComponent } from "../../icons";
 import { cn } from "../../lib/cn";
 
 export interface ErrorStateProps {
-  icon?: LucideIcon;
+  icon?: IconComponent;
   title?: string;
   description?: string;
   onRetry?: () => void;
@@ -22,7 +21,7 @@ export function ErrorState({
   className,
 }: ErrorStateProps) {
   return (
-    <div className={cn("flex flex-col items-center gap-3 rounded-card border border-dashed border-danger-200 px-6 py-16 text-center", className)}>
+    <div className={cn("flex flex-col items-center gap-4 rounded-card border border-dashed border-danger-200 px-6 py-16 text-center", className)}>
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-danger-50">
         <Icon className="h-6 w-6 text-danger-600" aria-hidden="true" />
       </div>

@@ -1,5 +1,5 @@
 import { Badge } from "@vittamhub/ui";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck } from "@vittamhub/ui/icons";
 
 /**
  * The Verified badge beside a profile's name. Directories list every
@@ -9,7 +9,7 @@ import { BadgeCheck } from "lucide-react";
 export function VerifiedBadge({ status, className }: { status?: string | null; className?: string }) {
   if (status !== "VERIFIED") return null;
   return (
-    <Badge variant="success" className={className}>
+    <Badge variant="verified" className={className}>
       <BadgeCheck className="h-3 w-3" aria-hidden />
       Verified
     </Badge>

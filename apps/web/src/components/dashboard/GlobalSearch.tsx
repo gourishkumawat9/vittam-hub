@@ -1,10 +1,12 @@
 "use client";
 
-import { useGlobalSearch } from "@vittamhub/api-client";
-import { Building2, Compass, GraduationCap, School, Search, TrendingUp } from "lucide-react";
+import { useCurrentUser, useGlobalSearch } from "@vittamhub/api-client";
+import { Building2, Compass, GraduationCap, School, Search, TrendingUp } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+
+import { searchResultsFor } from "@/lib/visibility";
 
 const DEBOUNCE_MS = 300;
 
@@ -49,7 +51,11 @@ export function GlobalSearch() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const { data, isFetching } = useGlobalSearch({ query: debouncedQuery }, open && debouncedQuery.trim().length > 0);
+  const { data: user } = useCurrentUser();
+  const { data: results, isFetching } = useGlobalSearch({ query: debouncedQuery }, open && debouncedQuery.trim().length > 0);
+  // Founders don't see investors, mentors, incubators or universities yet (FOUNDER_VISIBLE_ROLES).
+  const data = searchResultsFor(results, user);
+  const foundersOnly = user?.role === "FOUNDER" && !user.isDemo;
 
   const hasResults =
     !!data &&
@@ -81,8 +87,8 @@ export function GlobalSearch() {
               inputRef.current?.blur();
             }
           }}
-          aria-label="Search startups, investors, mentors, incubators and universities"
-          placeholder="Search startups, investors, mentors…"
+          aria-label={foundersOnly ? "Search startups" : "Search startups, investors, mentors, incubators and universities"}
+          placeholder={foundersOnly ? "Search startups…" : "Search startups, investors, mentors…"}
           className="w-full bg-transparent text-sm text-text-primary placeholder:text-text-secondary focus:outline-none"
         />
         {shortcutHint && !query && (
@@ -98,7 +104,7 @@ export function GlobalSearch() {
       {open && debouncedQuery.trim().length > 0 && (
         <div className="absolute left-0 top-11 z-dropdown w-full min-w-[22rem] rounded-card border border-border bg-surface shadow-lg">
           {isFetching ? (
-            <p className="px-4 py-3 text-xs text-text-secondary">Searching…</p>
+            <p className="px-4 py-4 text-xs text-text-secondary">Searching…</p>
           ) : hasResults ? (
             <div className="flex max-h-96 flex-col gap-1 overflow-y-auto py-2">
               {data!.startups.length > 0 && (
@@ -155,7 +161,7 @@ export function GlobalSearch() {
               </button>
             </div>
           ) : (
-            <p className="px-4 py-3 text-xs text-text-secondary">No results for &ldquo;{debouncedQuery}&rdquo;.</p>
+            <p className="px-4 py-4 text-xs text-text-secondary">No results for &ldquo;{debouncedQuery}&rdquo;.</p>
           )}
         </div>
       )}

@@ -3,6 +3,7 @@ import { EventEmitter2 } from "@nestjs/event-emitter";
 import type { CreateMentorBookingInput, MentorBookingResponseAction, ScheduleMentorSessionInput } from "@vittamhub/types";
 
 import { inSameSandbox } from "../../common/demo/demo-scope";
+import { viewerCanSeeRole } from "../../common/visibility/member-visibility";
 import { PrismaService } from "../../database/prisma/prisma.service";
 
 const RESPONSE_ACTION_TO_STATUS: Record<MentorBookingResponseAction, "ACCEPTED" | "DECLINED"> = {
@@ -29,6 +30,10 @@ export class MentorBookingService {
   ) {}
 
   async book(founderId: string, mentorProfileId: string, input: CreateMentorBookingInput) {
+    // Founders don't see mentors yet (FOUNDER_VISIBLE_ROLES): mentorship runs through the team by email.
+    if (!(await viewerCanSeeRole(this.prisma, founderId, "MENTOR"))) {
+      throw new ForbiddenException("Booking mentors in the app opens soon. For now, ask the VittamHub team for a mentor from your Mentorship page.");
+    }
     const mentorProfile = await this.prisma.mentorProfile.findUnique({ where: { id: mentorProfileId } });
     // Demo and real accounts never interact (common/demo/demo-scope.ts).
     if (!mentorProfile || !(await inSameSandbox(this.prisma, founderId, mentorProfile.ownerId))) throw new NotFoundException("Mentor not found");

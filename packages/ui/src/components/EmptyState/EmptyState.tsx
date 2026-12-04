@@ -1,9 +1,8 @@
-import type { LucideIcon } from "lucide-react";
-
+import type { IconComponent } from "../../icons";
 import { cn } from "../../lib/cn";
 
 export interface EmptyStateProps {
-  icon: LucideIcon;
+  icon: IconComponent;
   title: string;
   description?: string;
   action?: React.ReactNode;
@@ -13,7 +12,7 @@ export interface EmptyStateProps {
 /** Standard "nothing here yet" state — every list/table/dashboard panel should render this instead of a blank div. */
 export function EmptyState({ icon: Icon, title, description, action, className }: EmptyStateProps) {
   return (
-    <div className={cn("flex flex-col items-center gap-3 rounded-card border border-dashed border-border px-6 py-16 text-center", className)}>
+    <div className={cn("flex flex-col items-center gap-4 rounded-card border border-dashed border-border px-6 py-16 text-center", className)}>
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-background-secondary">
         <Icon className="h-6 w-6 text-text-secondary" aria-hidden="true" />
       </div>

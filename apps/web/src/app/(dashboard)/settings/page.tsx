@@ -2,7 +2,7 @@
 
 import { useCurrentUser } from "@vittamhub/api-client";
 import { Avatar, Card, Skeleton } from "@vittamhub/ui";
-import { KeyRound, Laptop, Palette, ShieldCheck, Trash2, UserRound } from "lucide-react";
+import { KeyRound, Laptop, Palette, ShieldCheck, Trash2, UserRound } from "@vittamhub/ui/icons";
 import { useEffect, useState } from "react";
 
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -87,7 +87,7 @@ export default function SettingsPage() {
 
       <div className="grid items-start gap-8 lg:grid-cols-12">
         <nav aria-label="Settings sections" className="hidden flex-col gap-4 lg:sticky lg:top-24 lg:col-span-3 lg:flex">
-          <div className="flex items-center gap-3 px-3">
+          <div className="flex items-center gap-4 px-3">
             <Avatar name={user.fullName} src={user.avatarUrl} size="md" />
             <div className="min-w-0">
               <p className="body-5 truncate text-text-primary">{user.fullName}</p>
@@ -101,7 +101,7 @@ export default function SettingsPage() {
                   href={`#${section.id}`}
                   aria-current={active === section.id ? "true" : undefined}
                   className={cn(
-                    "flex items-center gap-2.5 rounded-button px-3 py-2 text-sm font-medium transition-colors",
+                    "flex items-center gap-2 rounded-button px-3 py-2 text-sm font-medium transition-colors",
                     active === section.id
                       ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200"
                       : "text-text-secondary hover:bg-background-secondary hover:text-text-primary",
@@ -118,7 +118,7 @@ export default function SettingsPage() {
 
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-9 xl:col-span-8">
           {user.isDemo && (
-            <p className="rounded-card border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-text-primary dark:border-brand-800 dark:bg-brand-950/40" role="note">
+            <p className="rounded-card border border-brand-200 bg-brand-50 px-4 py-4 text-sm text-text-primary dark:border-brand-800 dark:bg-brand-950/40" role="note">
               This is a shared demo account for trying VittamHub. Its password, sign-ins and the account itself can&apos;t be changed. Create your own
               account to use these settings.
             </p>

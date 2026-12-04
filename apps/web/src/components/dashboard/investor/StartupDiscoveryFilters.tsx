@@ -77,7 +77,7 @@ export function StartupDiscoveryFilters({ filters, onChange }: StartupDiscoveryF
         ))}
       </div>
 
-      <button type="button" onClick={() => setExpanded((v) => !v)} className="self-start text-xs font-medium text-brand-primary hover:underline">
+      <button type="button" onClick={() => setExpanded((v) => !v)} className="self-start text-xs font-medium text-action-ink hover:underline">
         {expanded ? "Hide advanced filters" : "Advanced filters"}
       </button>
 

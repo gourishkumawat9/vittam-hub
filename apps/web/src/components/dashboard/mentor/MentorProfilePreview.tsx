@@ -1,6 +1,6 @@
 import type { MentorWithReputation } from "@vittamhub/api-client";
 import { Avatar, Badge, Card } from "@vittamhub/ui";
-import { Eye, Star } from "lucide-react";
+import { Eye, Star } from "@vittamhub/ui/icons";
 
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 
@@ -15,7 +15,7 @@ export function MentorProfilePreview({ mentor }: { mentor: MentorWithReputation 
     <Card className="flex flex-col gap-4">
       <PanelTitle icon={Eye} title="How founders see you" />
       <div className="flex flex-col gap-4 rounded-button border border-border p-4">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <Avatar name={mentor.owner.fullName} src={mentor.owner.avatarUrl} size="md" />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
