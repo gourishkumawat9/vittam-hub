@@ -212,35 +212,6 @@
     }
   }
 
-  /* The loading page's bar: a short segment sliding across, for waits with no progress signal. */
-  @keyframes loading-bar {
-    from {
-      transform: translateX(-100%);
-    }
-    to {
-      transform: translateX(300%);
-    }
-  }
-
-  .animate-loading-bar {
-    animation: loading-bar 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  }
-
-  /* Fades the loading page in after 400ms, so loads that finish quickly never flash it. */
-  @keyframes appear {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  .animate-appear-delayed {
-    opacity: 0;
-    animation: appear 300ms ease-out 400ms forwards;
-  }
-
   .animate-float {
     animation: float 7s ease-in-out infinite;
   }

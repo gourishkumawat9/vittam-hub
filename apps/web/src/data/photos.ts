@@ -100,7 +100,7 @@ export const PHOTOS = {
     1066,
     "50% 60%",
   ),
-  /** The loading page's journey, panel 1: an idea. */
+  /** The status screens' journey (outages, errors, 404), panel 1: an idea. */
   journeyIdea: photo(
     "journey-idea",
     "A hand sketching a folding lamp in a notebook beside a paper prototype",
