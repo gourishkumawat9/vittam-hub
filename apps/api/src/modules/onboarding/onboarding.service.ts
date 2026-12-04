@@ -115,10 +115,15 @@ export class OnboardingService {
    * one step would leave a draft holding that step alone, and publishing it
    * would blank every section they hadn't opened.
    */
-  private async workingDraft(userId: string, role: string, profile: { onboardingStatus: string; onboardingDraft: Prisma.JsonValue | null }) {
+  private async workingDraft(
+    userId: string,
+    role: string,
+    profile: { onboardingStatus: string; onboardingDraft: Prisma.JsonValue | null },
+    db: Prisma.TransactionClient = this.prisma,
+  ) {
     const stored = this.storedDraft(profile.onboardingDraft);
     if (stored) return stored;
-    return profile.onboardingStatus === "COMPLETED" ? draftFromPublishedProfile(this.prisma, userId, role) : {};
+    return profile.onboardingStatus === "COMPLETED" ? draftFromPublishedProfile(db, userId, role) : {};
   }
 
   /**
@@ -136,7 +141,8 @@ export class OnboardingService {
     await this.prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT 1 FROM "user_profiles" WHERE "userId" = ${userId}::uuid FOR UPDATE`;
       const profile = await tx.userProfile.findUniqueOrThrow({ where: { userId } });
-      const nextDraft = { ...(await this.workingDraft(userId, role, profile)), [input.section]: input.data };
+      // Through `tx`: a second connection from inside the transaction could wait forever on a full pool.
+      const nextDraft = { ...(await this.workingDraft(userId, role, profile, tx)), [input.section]: input.data };
 
       await tx.userProfile.update({
         where: { userId },

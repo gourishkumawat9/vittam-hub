@@ -7,6 +7,7 @@ import { buildPaginatedResult, paginationToOffset } from "@vittamhub/utils";
 import { isDemoViewer, sameSandbox } from "../../common/demo/demo-scope";
 import { discardProfileEditDraft } from "../../common/onboarding/discard-edit-draft";
 import { LISTED_VERIFICATION, VERIFIED_FIRST } from "../../common/verification/listed-profiles";
+import { rolesHiddenFrom, visibleOwner } from "../../common/visibility/member-visibility";
 import { PrismaService } from "../../database/prisma/prisma.service";
 
 @Injectable()
@@ -63,10 +64,10 @@ export class InvestorsService {
       }
     }
 
-    const viewerIsDemo = await isDemoViewer(this.prisma, callerId);
+    const [viewerIsDemo, hiddenRoles] = await Promise.all([isDemoViewer(this.prisma, callerId), rolesHiddenFrom(this.prisma, callerId)]);
     const where: Prisma.InvestorWhereInput = {
       isPublic: true,
-      AND: [sameSandbox(viewerIsDemo)], // demo and real accounts never see each other
+      AND: [sameSandbox(viewerIsDemo), visibleOwner(hiddenRoles)], // demo and real accounts never see each other; founders don't see investors yet
       verificationStatus: LISTED_VERIFICATION,
       ...(industry?.length ? { preferredIndustries: { hasSome: industry } } : {}),
       ...(filters.country?.length ? { preferredGeography: { hasSome: filters.country } } : {}),

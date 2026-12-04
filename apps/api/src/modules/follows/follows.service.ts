@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from "@nestjs/comm
 import { EventEmitter2 } from "@nestjs/event-emitter";
 
 import { inSameSandbox } from "../../common/demo/demo-scope";
+import { viewerCanSeeMember } from "../../common/visibility/member-visibility";
 import { PrismaService } from "../../database/prisma/prisma.service";
 
 /** Generic user-to-user follow — separate from StartupFollow (investor→startup watchlist). */
@@ -19,8 +20,14 @@ export class FollowsService {
     if (followerId === followingId) throw new BadRequestException("You cannot follow yourself");
 
     const following = await this.prisma.user.findUnique({ where: { id: followingId } });
-    // Demo and real accounts never interact (common/demo/demo-scope.ts).
-    if (!following || following.deletedAt || !(await inSameSandbox(this.prisma, followerId, followingId))) {
+    // Demo and real accounts never interact (common/demo/demo-scope.ts), and a founder can't reach a
+    // member whose role founders don't see yet (common/visibility/member-visibility.ts).
+    if (
+      !following ||
+      following.deletedAt ||
+      !(await inSameSandbox(this.prisma, followerId, followingId)) ||
+      !(await viewerCanSeeMember(this.prisma, followerId, followingId))
+    ) {
       throw new NotFoundException("User not found");
     }
 

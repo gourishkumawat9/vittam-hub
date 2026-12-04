@@ -5,6 +5,7 @@ import { buildPaginatedResult, paginationToOffset } from "@vittamhub/utils";
 
 import { isDemoViewer, sameSandbox } from "../../common/demo/demo-scope";
 import { LISTED_VERIFICATION, VERIFIED_FIRST } from "../../common/verification/listed-profiles";
+import { rolesHiddenFrom, visibleOwner } from "../../common/visibility/member-visibility";
 import { PrismaService } from "../../database/prisma/prisma.service";
 
 /**
@@ -18,10 +19,10 @@ export class IncubatorsService {
 
   /** `callerId` keeps demo and real accounts apart — see common/demo/demo-scope.ts. */
   async list(filters: IncubatorSearchFilters, callerId?: string | null) {
-    const viewerIsDemo = await isDemoViewer(this.prisma, callerId);
+    const [viewerIsDemo, hiddenRoles] = await Promise.all([isDemoViewer(this.prisma, callerId), rolesHiddenFrom(this.prisma, callerId)]);
     const where: Prisma.IncubatorProfileWhereInput = {
       isPublic: true,
-      AND: [sameSandbox(viewerIsDemo)],
+      AND: [sameSandbox(viewerIsDemo), visibleOwner(hiddenRoles)],
       verificationStatus: LISTED_VERIFICATION,
       ...(filters.industries?.length ? { industries: { hasSome: filters.industries } } : {}),
       ...(filters.kind?.length ? { kind: { in: filters.kind } } : {}),

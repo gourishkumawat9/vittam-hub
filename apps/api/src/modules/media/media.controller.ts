@@ -33,11 +33,6 @@ type UploadUrlRequest = z.infer<typeof uploadUrlRequestSchema>;
 export class MediaController {
   constructor(private readonly mediaService: MediaService) {}
 
-  /**
-   * Every link issued here lets its holder store one file of up to 20 MB, so
-   * the hourly cap is what keeps an account (or a script signed in as one)
-   * from filling the storage bucket. A whole onboarding uses about a dozen.
-   */
   /** Whether uploads work on this server, so the website can show "opens soon" rather than an error. */
   @Get("status")
   @Public()
@@ -46,6 +41,11 @@ export class MediaController {
     return { uploadsEnabled: this.mediaService.uploadsEnabled() };
   }
 
+  /**
+   * Every link issued here lets its holder store one file of up to 20 MB, so
+   * the hourly cap is what keeps an account (or a script signed in as one)
+   * from filling the storage bucket. A whole onboarding uses about a dozen.
+   */
   @Post("upload-url")
   @UseGuards(UserThrottlerGuard)
   @Throttle({ [ACCOUNT_THROTTLER]: { limit: 60, ttl: 60 * 60_000 } })
