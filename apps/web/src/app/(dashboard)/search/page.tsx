@@ -13,6 +13,7 @@ import { PageHeader, PanelLink } from "@/components/dashboard/PageHeader";
 import { INVESTOR_TYPE_LABEL } from "@/lib/signup-options";
 import { INDUSTRY_LABEL, STAGE_LABEL } from "@/lib/startup-options";
 import { cn } from "@/lib/utils";
+import { searchResultsFor } from "@/lib/visibility";
 
 type Group = "startups" | "investors" | "mentors" | "incubators" | "universities";
 
@@ -87,7 +88,9 @@ function SearchContent() {
   const [draft, setDraft] = useState(query);
   const [only, setOnly] = useState<Group | null>(null);
   const { data: user } = useCurrentUser();
-  const { data, isLoading, isError } = useGlobalSearch({ query }, query.trim().length > 0);
+  const { data: results, isLoading, isError } = useGlobalSearch({ query }, query.trim().length > 0);
+  // Founders don't see investors, mentors, incubators or universities yet (FOUNDER_VISIBLE_ROLES).
+  const data = searchResultsFor(results, user);
 
   // A new search from the top bar starts with every group showing again.
   useEffect(() => {
@@ -111,7 +114,11 @@ function SearchContent() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Search"
-        description="Startups, investors, mentors, incubators and universities on VittamHub. The top five in each group show here; each directory has the rest."
+        description={
+          user?.role === "FOUNDER" && !user.isDemo
+            ? "Startups and founders on VittamHub. The top five show here."
+            : "Startups, investors, mentors, incubators and universities on VittamHub. The top five in each group show here; each directory has the rest."
+        }
       />
 
       <form

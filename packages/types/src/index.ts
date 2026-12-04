@@ -1,6 +1,7 @@
 export * from "./domain/enums";
 export * from "./domain/url";
 export * from "./domain/user";
+export * from "./domain/launch";
 export * from "./domain/user-profile";
 export * from "./domain/startup";
 export * from "./domain/startup-onboarding";

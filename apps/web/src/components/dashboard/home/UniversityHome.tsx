@@ -83,7 +83,7 @@ export function UniversityHome() {
   return (
     <div className="flex flex-col gap-12">
       <PageHeader
-        photo="campus"
+        photo="universityHome"
         title={university?.institutionName ?? "University home"}
         meta={
           university && (

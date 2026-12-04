@@ -86,8 +86,8 @@ export function WhyVittamHub() {
     <section id="features" className="mx-auto max-w-content scroll-mt-20 px-6 py-24">
       <SectionHeading
         eyebrow="Why VittamHub"
-        title="What you can do today"
-        description="Built for founders first: a profile investors can read in a minute, investors you reach with context, mentors to learn from, and a community of founders at your stage."
+        title="What VittamHub does"
+        description="Built for founders first: a profile investors can read in a minute, mentors we match you with, a community of founders at your stage, and investor connect requests, opening soon."
       />
 
       <div
@@ -126,8 +126,11 @@ export function WhyVittamHub() {
                       aria-hidden="true"
                     />
                     <span className="flex flex-col gap-1">
-                      <span className={cn("font-heading text-lg font-semibold", isActive ? "text-text-primary" : "text-text-secondary")}>
+                      <span className={cn("flex flex-wrap items-center gap-2 font-heading text-lg font-semibold", isActive ? "text-text-primary" : "text-text-secondary")}>
                         {feature.title}
+                        {feature.soon && (
+                          <span className="rounded-md border border-border bg-surface px-2 py-0.5 font-sans text-xs font-medium text-text-secondary">{feature.soon}</span>
+                        )}
                       </span>
                       <span className="text-sm text-text-secondary">{feature.description}</span>
                     </span>

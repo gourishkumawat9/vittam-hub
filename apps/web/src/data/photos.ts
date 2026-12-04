@@ -1,102 +1,208 @@
 /**
  * Photographs used across the site and the dashboards.
  *
- * Every one is from Unsplash, under the Unsplash License
- * (https://unsplash.com/license): free for commercial use, no permission
- * needed, credit appreciated but not required. We credit them on the About
- * page only; the owner asked for no credit badge on the photos (Dec 2026).
+ * Every one was made for VittamHub (December 2026, from the owner's two
+ * image lists): Indian settings, light and calm, no words or logos in the picture.
  *
- * Every photo shows what its page is for (an idea, a mentor's conversation,
- * a programme, a campus, a deal), never a landmark or a generic skyline.
+ * Every photo shows what its page is for (an idea being built, a mentor's
+ * conversation, a programme, a campus, a deal), never a landmark or a
+ * generic skyline.
  *
  * Rules (CLAUDE.md §2, §9a):
  *  - A photo sets the scene; it never stands in for a VittamHub member. No
  *    photo of a person is captioned or placed as a founder, investor, mentor
- *    or review. Where people appear they are unidentifiable (hands, backs, a
- *    crowd), and the alt text says what is in the picture, nothing more.
- *  - Files are pre-sized WebP in public/images/photos (1600px wide, 1200px for
- *    the one portrait), served as they are, like the product screens.
- *  - `source` is the image's address on Unsplash's image server; the
- *    photographer's name can be added to `photographer` when known.
+ *    or review. People are seen from behind, side-on or as hands, and the
+ *    alt text says what is in the picture, nothing more.
+ *  - Files are pre-sized WebP in public/images/photos (1600px wide, 900px for
+ *    the three portrait journey photos), served as they are, like the
+ *    product screens. The originals stay with the owner.
  */
 export interface SitePhoto {
   src: string;
   alt: string;
   width: number;
   height: number;
-  /** Unsplash image id, the stable reference to the original. */
-  unsplashId: string;
-  photographer?: string;
   /** CSS object-position for crops, e.g. "50% 30%". */
   focus?: string;
 }
 
-const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}`;
-
-function photo(name: string, unsplashId: string, alt: string, width: number, height: number, focus?: string): SitePhoto {
-  return { src: `/images/photos/${name}.webp`, alt, width, height, unsplashId, focus };
+function photo(name: string, alt: string, width: number, height: number, focus?: string): SitePhoto {
+  return { src: `/images/photos/${name}.webp`, alt, width, height, focus };
 }
 
 export const PHOTOS = {
-  /** The first step: an idea becoming a product. Founders, the loading page. */
-  wireframeSketch: photo(
-    "wireframe-sketch",
-    "1581291518857-4e27b48ff24e",
-    "A hand sketching an app's screens on paper",
+  /** A founder building the first version. For founders. */
+  foundersHero: photo(
+    "founders-hero",
+    "Hands fitting a panel onto a small satellite prototype on a lab bench, beside design sketches",
+    1600,
+    1200,
+    "45% 50%",
+  ),
+  /** Wide strip on the home page's founders card. */
+  foundersCard: photo(
+    "founders-card",
+    "Two people at a sound desk with a laptop in an empty hall, one pointing towards the stage",
+    1600,
+    600,
+  ),
+  /** A mentor guiding a founder. Founders' mentorship page. */
+  mentorshipHeader: photo(
+    "mentorship-header",
+    "An older woman and a young man at a round table, going over product sketches together",
     1600,
     1066,
     "50% 55%",
   ),
-  ideaSketch: photo(
-    "idea-sketch",
-    "1432888498266-38ffec3eaf0a",
-    "Hands sketching app screens on paper, with a phone and coloured pens on the desk",
+  /** An experienced hand at the drawing board. For mentors. */
+  mentorsHero: photo(
+    "mentors-hero",
+    "A woman pinning up an architectural drawing while a young man looks on, with a scale model on the desk",
     1600,
-    1062,
-    "50% 40%",
+    1200,
+    "45% 50%",
   ),
-  /** Guidance: a one-to-one conversation. Mentors, the loading page. */
-  conversation: photo(
-    "conversation",
-    "1517245386807-bb43f82c33c4",
-    "Two people talking across a table, with a laptop and notebook between them",
+  /** A prototype shown to an investor. For investors. */
+  investorsHero: photo(
+    "investors-hero",
+    "A water-filter prototype shown to a visitor on a rooftop, beside a laptop with a simple chart",
     1600,
-    1066,
-  ),
-  /** A programme being planned on a wall of notes. Incubators and accelerators. */
-  planningWall: photo(
-    "planning-wall",
-    "1542626991-cbc4e32524cc",
-    "A hand adding a note to a wall of sticky notes planning a programme",
-    1600,
-    1069,
+    1200,
     "60% 50%",
   ),
-  /** Campus. Universities and their startup cells. */
-  campus: photo("campus", "1562774053-701939374585", "A university building across a sunlit lawn", 1600, 1048, "50% 55%"),
-  /** Startups at work, as an investor discovers them. */
-  startupOffice: photo(
-    "startup-office",
-    "1559136555-9303baea8ebd",
-    "A small team at work in an open-plan startup office",
+  /** Wide strip on the home page's investors card. */
+  investorsCard: photo(
+    "investors-card",
+    "Two people looking at images of solar panels on a laptop on a rooftop",
+    1600,
+    600,
+  ),
+  /** A cohort at work. For incubators and accelerators. */
+  incubatorsHero: photo(
+    "incubators-hero",
+    "A workshop room with sketches pinned to the wall and a cart prototype on the bench",
+    1600,
+    1200,
+  ),
+  /** Campus. For universities, and the university directory. */
+  universitiesHero: photo(
+    "universities-hero",
+    "Students walking across a college courtyard after rain",
+    1600,
+    1200,
+    "50% 45%",
+  ),
+  /** Events and talks. The community. */
+  communityMeetup: photo(
+    "community-meetup",
+    "An audience at a meetup, seen from behind, listening to a speaker beside a blank screen",
     1600,
     1066,
+    "50% 60%",
   ),
-  /** An investor reviewing a deal. */
-  reviewNotes: photo(
-    "review-notes",
-    "1454165804606-c3d57bc86b40",
-    "Two people going through printed notes beside their laptops",
+  /** A founder's own desk. Founder home. */
+  founderHome: photo(
+    "founder-home",
+    "A young founder at a desk by a jaali window, with a laptop, a notebook of boxes and arrows, and sticky notes on the wall",
     1600,
-    1068,
+    1066,
+    "40% 50%",
   ),
-  /** Investment: papers being signed. Founders' investor page, the loading page. */
-  signing: photo("signing", "1450101499163-c8848c66ca85", "A hand signing a document at a desk", 1600, 1068, "40% 50%"),
-  /** Events and talks. The community. */
-  audience: photo("audience", "1540575467063-178a50c2df87", "An audience at a talk, seen from behind", 1600, 1066, "50% 60%"),
+  /** An investor's desk, a chair waiting for a founder. Investor home. */
+  investorHome: photo(
+    "investor-home",
+    "A person in a light blue shirt reviewing charts on a tablet at a bright office desk, with an empty chair opposite",
+    1600,
+    1066,
+    "55% 50%",
+  ),
+  /** A mentor on a call. Mentor home. */
+  mentorHome: photo(
+    "mentor-home",
+    "An older mentor on a video call at a desk at home, sketching a growth curve in a notebook",
+    1600,
+    1066,
+    "50% 45%",
+  ),
+  /** A pitch rehearsal. Incubator home. */
+  incubatorHome: photo(
+    "incubator-home",
+    "A founder presenting beside a blank screen while three mentors in the front row take notes",
+    1600,
+    1066,
+    "45% 55%",
+  ),
+  /** A campus innovation lab. University home. */
+  universityHome: photo(
+    "university-home",
+    "Two students at a workbench in a campus innovation lab, with a 3D printer between them",
+    1600,
+    1066,
+    "50% 60%",
+  ),
+  /** Many startups in one place. About. */
+  about: photo(
+    "about",
+    "A bright co-working space with founders and mentors at work along a long shared table and at a whiteboard",
+    1600,
+    1200,
+  ),
+  /** A demo day. Investors' Discover. */
+  discover: photo(
+    "discover",
+    "Visitors walking along a row of startup prototypes on tables at a campus demo day",
+    1600,
+    1066,
+    "40% 55%",
+  ),
+  /** Mentor office hours. The mentors directory. */
+  mentorsDirectory: photo(
+    "mentors-directory",
+    "Mentors and founders talking at small round tables in a bright room",
+    1600,
+    1066,
+    "50% 60%",
+  ),
+  /** A deck taking shape. A founder's Investors page. */
+  findInvestors: photo(
+    "find-investors",
+    "Hands arranging printed pitch deck pages of simple charts on a wooden table",
+    1600,
+    1066,
+    "60% 45%",
+  ),
+  /** A co-working floor. The incubator directory. */
+  incubatorsDirectory: photo(
+    "incubators-directory",
+    "An incubator's open co-working floor seen from a mezzanine, with small teams at white desks",
+    1600,
+    1066,
+    "50% 60%",
+  ),
+  /** The status screens' journey (outages, errors, 404), panel 1: an idea. */
+  journeyIdea: photo(
+    "journey-idea",
+    "A hand sketching a folding lamp in a notebook beside a paper prototype",
+    900,
+    1200,
+    "60% 60%",
+  ),
+  /** Panel 2: guidance. */
+  journeyGuidance: photo(
+    "journey-guidance",
+    "Two people adjusting a wheelchair lever, with design sketches in a notebook",
+    900,
+    1200,
+    "60% 45%",
+  ),
+  /** Panel 3: investment. */
+  journeyInvestment: photo(
+    "journey-investment",
+    "A handshake across a desk, beside a badminton racket and a folder",
+    900,
+    1200,
+    "55% 55%",
+  ),
 } as const satisfies Record<string, SitePhoto>;
 
 export type PhotoName = keyof typeof PHOTOS;
-
-export const unsplashSource = (p: SitePhoto) => unsplash(p.unsplashId);
-export const UNSPLASH_LICENSE_URL = "https://unsplash.com/license";

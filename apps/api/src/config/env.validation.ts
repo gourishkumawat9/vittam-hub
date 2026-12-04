@@ -51,6 +51,11 @@ export const envSchema = z.object({
   // "undefined/". Validated as a URL so a malformed value fails at boot.
   STORAGE_PUBLIC_CDN_URL: z.string().url().optional(),
   RESEND_API_KEY: z.string().optional(),
+  // Who can create an account, comma-separated ("FOUNDER,INVESTOR"). Unset = the
+  // launch list in @vittamhub/types (every role, December 2026). Meant for
+  // tests: the website reads only the launch list, so leave this unset on a
+  // real host and change the list in packages/types.
+  SIGNUP_OPEN_ROLES: z.string().optional(),
   // Turns on demo logins for every stakeholder (modules/demo). Unset = demo logins off.
   DEMO_ACCOUNTS_PASSWORD: z.string().optional(),
   EMAIL_FROM: z.string().optional(),

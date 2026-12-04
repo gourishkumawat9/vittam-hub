@@ -2,9 +2,10 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useBookMentor, useMentor } from "@vittamhub/api-client";
-import { createMentorBookingInputSchema, SessionType, type CreateMentorBookingInput } from "@vittamhub/types";
+import { createMentorBookingInputSchema, foundersCanSee, SessionType, UserRole, type CreateMentorBookingInput } from "@vittamhub/types";
 import { Avatar, Badge, Button, Card, Dialog, ErrorState, Select, Skeleton, Textarea, Input } from "@vittamhub/ui";
 import { Briefcase, CalendarClock, CheckCircle2, Clock, Languages, MonitorSmartphone, Rocket, Star, Wallet } from "@vittamhub/ui/icons";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -99,11 +100,39 @@ const SESSION_TYPE_HINT: Record<string, string> = {
   ADVISORY: "Advice over several sessions",
 };
 
-const HOW_IT_WORKS = [
-  "Send a request with your question and when you're free",
-  "They accept, then set the time and share a meeting link",
-  "After the call, either of you marks it done and you leave a short review",
-];
+/**
+ * In-app session requests open when founders can see mentors
+ * (FOUNDER_VISIBLE_ROLES). Until then a founder asks the VittamHub team, who
+ * match them with a mentor by email (/founder/mentorship).
+ */
+const BOOKING_OPEN = foundersCanSee(UserRole.MENTOR);
+
+const HOW_IT_WORKS = BOOKING_OPEN
+  ? [
+      "Send a request with your question and when you're free",
+      "They accept, then set the time and share a meeting link",
+      "After the call, either of you marks it done and you leave a short review",
+    ]
+  : [
+      "Email the VittamHub team with what you need help with",
+      "We check the fit and introduce you to each other by email",
+      "The two of you agree on a time and meet",
+    ];
+
+function RequestSessionButton({ className, onRequest }: { className?: string; onRequest: () => void }) {
+  if (!BOOKING_OPEN) {
+    return (
+      <Button asChild className={className}>
+        <Link href="/founder/mentorship">Ask for an introduction</Link>
+      </Button>
+    );
+  }
+  return (
+    <Button className={className} onClick={onRequest}>
+      Request a session
+    </Button>
+  );
+}
 
 /**
  * A mentor as founders see them: who they are, what they can help with, how
@@ -167,9 +196,7 @@ export default function MentorDetailPage() {
         <div className="flex shrink-0 items-center gap-2">
           <FollowButton userId={mentor.ownerId} />
           {/* On wide screens the booking card beside the profile holds this button. */}
-          <Button className="lg:hidden" onClick={() => setRequestOpen(true)}>
-            Request a session
-          </Button>
+          <RequestSessionButton className="lg:hidden" onRequest={() => setRequestOpen(true)} />
         </div>
       </header>
 
@@ -283,9 +310,7 @@ export default function MentorDetailPage() {
                 </div>
               )}
             </dl>
-            <Button className="w-full" onClick={() => setRequestOpen(true)}>
-              Request a session
-            </Button>
+            <RequestSessionButton className="w-full" onRequest={() => setRequestOpen(true)} />
             <div className="flex flex-col gap-2 border-t border-border pt-4">
               <p className="caption-4">How it works</p>
               <ol className="flex flex-col gap-2">
@@ -301,7 +326,7 @@ export default function MentorDetailPage() {
         </aside>
       </div>
 
-      <RequestSessionDialog mentorId={mentor.id} open={requestOpen} onOpenChange={setRequestOpen} />
+      {BOOKING_OPEN && <RequestSessionDialog mentorId={mentor.id} open={requestOpen} onOpenChange={setRequestOpen} />}
     </div>
   );
 }

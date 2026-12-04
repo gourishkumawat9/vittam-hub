@@ -1,13 +1,14 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { uploadFile } from "@vittamhub/api-client";
+import { uploadFile, useUploadsEnabled } from "@vittamhub/api-client";
 import { productStepSchema, type ProductStepInput } from "@vittamhub/types";
 import { Checkbox, Input, TagsInput, Textarea } from "@vittamhub/ui";
 import { Loader2, X } from "@vittamhub/ui/icons";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
+import { UploadsOffNotice } from "@/components/documents/UploadsOffNotice";
 import { useAutosave } from "@/hooks/useAutosave";
 import { useOnboardingStore } from "@/store/onboarding-store";
 
@@ -23,6 +24,8 @@ interface StepProps {
 export function Step3Product({ defaultValues, onNext, onBack }: StepProps) {
   const setSectionData = useOnboardingStore((s) => s.setSectionData);
   const [isUploadingScreenshot, setIsUploadingScreenshot] = useState(false);
+  // Off until file storage is switched on for the site (UploadsOffNotice says so).
+  const uploadsEnabled = useUploadsEnabled();
   const [screenshotError, setScreenshotError] = useState<string | null>(null);
 
   const {
@@ -62,6 +65,7 @@ export function Step3Product({ defaultValues, onNext, onBack }: StepProps) {
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-8">
       <StepHeader optional title="Product" description="What you have built so far: links, screenshots and the stack. Fill in what applies today." />
+      <UploadsOffNotice what="screenshots" />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Input label="Product name" {...register("productName")} />
@@ -109,7 +113,7 @@ export function Step3Product({ defaultValues, onNext, onBack }: StepProps) {
               type="file"
               accept="image/png,image/jpeg,image/webp"
               className="sr-only"
-              disabled={isUploadingScreenshot}
+              disabled={isUploadingScreenshot || !uploadsEnabled}
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 e.target.value = "";

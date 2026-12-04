@@ -18,13 +18,13 @@ const AUDIENCES = [
     description: "One verified profile that showcases your journey. No more cold emails and scattered decks.",
     points: [
       "Verified startup profile with your full story",
-      "Get discovered by investors matched to your stage and industry",
-      "Track interest and manage connection requests in one inbox",
+      "Mentor introductions from the VittamHub team, on request",
+      "Found by investors in discovery; connect requests open soon",
     ],
     cta: { label: "Create your founder profile", href: "/register?role=founder" },
     more: "/for/founders",
     image: PRODUCT_SHOTS.founders,
-    photo: "ideaSketch" as PhotoName,
+    photo: "foundersCard" as PhotoName,
   },
   {
     id: "investors-audience",
@@ -39,7 +39,7 @@ const AUDIENCES = [
     cta: { label: "Create your investor profile", href: "/register?role=investor" },
     more: "/for/investors",
     image: PRODUCT_SHOTS.investors,
-    photo: "reviewNotes" as PhotoName,
+    photo: "investorsCard" as PhotoName,
   },
 ];
 

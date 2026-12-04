@@ -127,18 +127,27 @@ export class OnboardingService {
    * answers. See docs/11-onboarding-architecture.md.
    */
   async saveDraft(userId: string, role: string, input: SaveOnboardingDraftInput) {
-    const profile = await this.prisma.userProfile.findUniqueOrThrow({ where: { userId } });
-    const nextDraft = { ...(await this.workingDraft(userId, role, profile)), [input.section]: input.data };
+    // Read, merge and write under a lock on this person's row. The wizard
+    // routinely sends two saves at once (the step being left flushes its
+    // answers while the next step saves its own), and without the lock both
+    // read the same draft and the later write dropped the other's section:
+    // a founder's city or "what you need" vanished and publishing then said
+    // "City is required" for a field they had filled in.
+    await this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT 1 FROM "user_profiles" WHERE "userId" = ${userId}::uuid FOR UPDATE`;
+      const profile = await tx.userProfile.findUniqueOrThrow({ where: { userId } });
+      const nextDraft = { ...(await this.workingDraft(userId, role, profile)), [input.section]: input.data };
 
-    await this.prisma.userProfile.update({
-      where: { userId },
-      data: {
-        onboardingDraft: nextDraft as Prisma.InputJsonValue,
-        onboardingStep: input.step,
-        // Editing a published profile re-uses the wizard; that must not put
-        // a finished account back into "still onboarding".
-        ...(profile.onboardingStatus === "COMPLETED" ? {} : { onboardingStatus: "IN_PROGRESS" as const }),
-      },
+      await tx.userProfile.update({
+        where: { userId },
+        data: {
+          onboardingDraft: nextDraft as Prisma.InputJsonValue,
+          onboardingStep: input.step,
+          // Editing a published profile re-uses the wizard; that must not put
+          // a finished account back into "still onboarding".
+          ...(profile.onboardingStatus === "COMPLETED" ? {} : { onboardingStatus: "IN_PROGRESS" as const }),
+        },
+      });
     });
 
     return { saved: true, step: input.step };

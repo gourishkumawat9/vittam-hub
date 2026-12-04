@@ -14,15 +14,23 @@ export interface StatusScreenProps {
   children?: ReactNode;
   /** One photograph beside the message (data/photos.ts) instead of the founder's journey. */
   photo?: PhotoName;
+  /**
+   * Shown above the message in place of the photographs, centred on white:
+   * the animated `CinematicLoader` while something loads (waking the API,
+   * signing in with Google), as the owner asked in December 2026.
+   */
+  illustration?: ReactNode;
   className?: string;
 }
 
 /**
  * The one full-page VittamHub screen for anything that isn't a normal page:
  * loading, waking the API, signing in with Google, outages, crashes and 404s.
- * The founder's journey fills one side (on a phone, the top) in three
- * photographs, and the message sits on white beside it, under the logo and
- * the tagline, so every one of those moments says what VittamHub is for.
+ * While something loads, the animated loader sits above the message
+ * (`illustration`). Otherwise the founder's journey fills one side (on a
+ * phone, the top) in three photographs, and the message sits on white beside
+ * it, under the logo and the tagline, so every one of those moments says what
+ * VittamHub is for.
  */
 export function StatusScreen({
   title,
@@ -30,8 +38,27 @@ export function StatusScreen({
   eyebrow,
   children,
   photo,
+  illustration,
   className,
 }: StatusScreenProps) {
+  if (illustration) {
+    return (
+      <div
+        className={cn(
+          "flex min-h-screen w-full flex-col items-center justify-center gap-6 bg-background px-6 py-12 text-center",
+          className,
+        )}
+      >
+        {illustration}
+        <div className="flex max-w-md flex-col items-center gap-4">
+          {eyebrow && <p className="font-display text-7xl font-medium text-brand-700 dark:text-brand-300">{eyebrow}</p>}
+          <h1 className="heading-3">{title}</h1>
+          {description && <p className="body-2 text-text-secondary">{description}</p>}
+        </div>
+        {children && <div className="flex w-full max-w-sm flex-col items-center gap-4">{children}</div>}
+      </div>
+    );
+  }
   return (
     <div className={cn("flex min-h-screen w-full flex-col bg-background lg:flex-row-reverse", className)}>
       {photo ? (
@@ -64,9 +91,9 @@ export function StatusScreen({
 }
 
 const JOURNEY: { photo: PhotoName; label: string }[] = [
-  { photo: "wireframeSketch", label: "An idea" },
-  { photo: "conversation", label: "Mentors and incubators" },
-  { photo: "signing", label: "Investors" },
+  { photo: "journeyIdea", label: "An idea" },
+  { photo: "journeyGuidance", label: "Mentors and incubators" },
+  { photo: "journeyInvestment", label: "Investors" },
 ];
 
 /**
@@ -87,21 +114,6 @@ function JourneyPhotos() {
           </div>
         ))}
       </div>
-    </div>
-  );
-}
-
-/**
- * An indeterminate bar for waits with no progress signal. It is status, not
- * an action, so it is brand blue rather than the action colour.
- */
-export function LoadingBar({ label }: { label: string }) {
-  return (
-    <div className="flex w-full flex-col gap-2" role="status">
-      <div className="relative h-1 w-full overflow-hidden rounded-full bg-brand-100 dark:bg-white/10">
-        <span className="animate-loading-bar absolute inset-y-0 left-0 w-1/3 rounded-full bg-brand-600" />
-      </div>
-      <span className="sr-only">{label}</span>
     </div>
   );
 }

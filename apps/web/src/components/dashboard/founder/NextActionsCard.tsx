@@ -1,5 +1,6 @@
 "use client";
 
+import { useUploadsEnabled } from "@vittamhub/api-client";
 import type { TrustScore } from "@vittamhub/types";
 import { Button, Card } from "@vittamhub/ui";
 import { ArrowRight, CheckCircle2, Target } from "@vittamhub/ui/icons";
@@ -90,9 +91,21 @@ const ACTIONS: Record<string, ActionCopy> = {
 
 const MAX_SHOWN = 3;
 
-export function NextActionsCard({ trustScore, onAddMilestone }: { trustScore: TrustScore; onAddMilestone: () => void }) {
+export function NextActionsCard({
+  trustScore,
+  onAddMilestone,
+  notRegisteredYet = false,
+}: {
+  trustScore: TrustScore;
+  onAddMilestone: () => void;
+  /** The founder said the company isn't registered yet, so "show it's registered" isn't something they can do today. */
+  notRegisteredYet?: boolean;
+}) {
+  const uploadsEnabled = useUploadsEnabled();
+  // Only what can be done today: no deck upload while uploads are switched off, no registration proof before there is a company.
+  const doableNow = (key: string) => !(key === "pitchDeck" && !uploadsEnabled) && !(key === "companyRegistered" && notRegisteredYet);
   // Biggest gain first. A signal this card has no words for is left out rather than shown half-explained.
-  const open = trustScore.factors.filter((factor) => !factor.earned && ACTIONS[factor.key]).sort((a, b) => b.weight - a.weight);
+  const open = trustScore.factors.filter((factor) => !factor.earned && ACTIONS[factor.key] && doableNow(factor.key)).sort((a, b) => b.weight - a.weight);
   const actions = open.slice(0, MAX_SHOWN);
 
   if (actions.length === 0) {

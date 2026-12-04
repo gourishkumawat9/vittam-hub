@@ -1,19 +1,27 @@
 "use client";
 
-import { useOnboardingState, useProfileStrength } from "@vittamhub/api-client";
-import { personalDetailsInputSchema, SIGNUP_SHARE_PERCENT, startupInfoStepSchema } from "@vittamhub/types";
+import { useCurrentUser, useOnboardingState, useProfileStrength } from "@vittamhub/api-client";
+import { personalDetailsInputSchema, SIGNUP_SHARE_PERCENT, startupInfoStepSchema, UserRole } from "@vittamhub/types";
 import { Button, Card, Skeleton } from "@vittamhub/ui";
 import { CheckCircle2, Circle, Rocket } from "@vittamhub/ui/icons";
 import Link from "next/link";
 
 import { StrengthBar } from "@/components/onboarding/ProfileStrengthMeter";
 import { cn } from "@/lib/utils";
+import { canSeeRole } from "@/lib/visibility";
 
 /** What a published startup profile opens up. Each line is something the dashboard or the API really gates on it. */
 const UNLOCKS = [
   "Send connect requests to investors",
   "Let investors find your startup in Discover and search",
   "Get investor matches, a Trust Score and profile analytics",
+];
+
+/** The same, while founders can't reach investors yet (FOUNDER_VISIBLE_ROLES): investors can already find the startup, but there are no requests or matches. */
+const UNLOCKS_BEFORE_INVESTORS = [
+  "A public startup page you can share with anyone",
+  "Let investors find your startup in Discover and search",
+  "Your Trust Score and profile analytics",
 ];
 
 /**
@@ -28,6 +36,8 @@ const UNLOCKS = [
  */
 export function SetUpProfileCard() {
   const { data: onboarding, isLoading } = useOnboardingState();
+  const { data: user } = useCurrentUser();
+  const unlocks = canSeeRole(user, UserRole.INVESTOR) ? UNLOCKS : UNLOCKS_BEFORE_INVESTORS;
   const { data: strength } = useProfileStrength();
   const draft = onboarding?.draft ?? {};
 
@@ -106,7 +116,7 @@ export function SetUpProfileCard() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">Publishing unlocks</p>
           <ul className="mt-2 flex flex-col gap-1.5">
-            {UNLOCKS.map((line) => (
+            {unlocks.map((line) => (
               <li key={line} className="flex items-start gap-2 text-xs text-text-primary">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" aria-hidden="true" />
                 {line}

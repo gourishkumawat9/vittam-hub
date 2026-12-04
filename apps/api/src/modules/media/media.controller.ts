@@ -1,9 +1,10 @@
-import { Body, Controller, Post, UseGuards, UsePipes } from "@nestjs/common";
+import { Body, Controller, Get, Post, UseGuards, UsePipes } from "@nestjs/common";
 import { ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler";
 import { z } from "zod";
 
 import { CurrentUser } from "../../common/decorators/current-user.decorator";
+import { Public } from "../../common/decorators/public.decorator";
 import { ACCOUNT_THROTTLER, UserThrottlerGuard } from "../../common/guards/user-throttler.guard";
 import { ZodValidationPipe } from "../../common/pipes/zod-validation.pipe";
 import type { AuthenticatedUser } from "../../common/types/authenticated-user";
@@ -37,6 +38,14 @@ export class MediaController {
    * the hourly cap is what keeps an account (or a script signed in as one)
    * from filling the storage bucket. A whole onboarding uses about a dozen.
    */
+  /** Whether uploads work on this server, so the website can show "opens soon" rather than an error. */
+  @Get("status")
+  @Public()
+  @ApiOperation({ summary: "Whether file uploads are available" })
+  status() {
+    return { uploadsEnabled: this.mediaService.uploadsEnabled() };
+  }
+
   @Post("upload-url")
   @UseGuards(UserThrottlerGuard)
   @Throttle({ [ACCOUNT_THROTTLER]: { limit: 60, ttl: 60 * 60_000 } })

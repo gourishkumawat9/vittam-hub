@@ -14,9 +14,9 @@ export interface Step {
 
 const STEPS: (Step & { icon: IconComponent })[] = [
   { title: "Create your startup", description: "Four short steps: about you, your startup, what you need, publish.", icon: IdCard },
-  { title: "Find a mentor", description: "Request a session with someone who has done it before.", icon: GraduationCap },
-  { title: "Get discovered", description: "Appear in discovery, matched to investors who back your stage.", icon: Compass },
-  { title: "Connect with investors", description: "Send connect requests and track every reply in one place.", icon: Handshake },
+  { title: "Find a mentor", description: "Tell us what you need and we'll match you with someone who has done it before.", icon: GraduationCap },
+  { title: "Get discovered", description: "Your profile is listed in discovery, where investors browse startups by stage.", icon: Compass },
+  { title: "Connect with investors", description: "Opening soon: send connect requests and track every reply in one place.", icon: Handshake },
 ];
 
 /** Numbered steps in a row, each under a thin blue rule. Used on every audience page. */

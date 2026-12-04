@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { roleHome, SIGNED_IN_AREAS } from "@/lib/role-home";
+import { founderRedirect, roleHome, SIGNED_IN_AREAS } from "@/lib/role-home";
 
 /**
  * Edge auth gate. Reads the short-lived session cookie set on login (see
@@ -59,6 +59,12 @@ export function middleware(request: NextRequest) {
   const allowedRoles = protectedPrefix ? PREFIX_ROLES[protectedPrefix] : undefined;
   if (session && allowedRoles && !allowedRoles.includes(session.role)) {
     return NextResponse.redirect(new URL(roleHome(session.role), request.url));
+  }
+
+  // Founders don't see mentors yet (FOUNDER_VISIBLE_ROLES): mentor pages go to mentorship by email.
+  const hiddenFromFounder = session?.role === "FOUNDER" ? founderRedirect(pathname) : null;
+  if (hiddenFromFounder) {
+    return NextResponse.redirect(new URL(hiddenFromFounder, request.url));
   }
 
   if (isAuthRoute && session) {

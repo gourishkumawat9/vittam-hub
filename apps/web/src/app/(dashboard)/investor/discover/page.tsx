@@ -34,7 +34,7 @@ export default function DiscoverStartupsPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        photo="startupOffice"
+        photo="discover"
         title="Discover startups"
         description="Startups that fit your thesis come first, and verified profiles lead. Tick Compare on up to three to see them side by side."
         meta={!isLoading && <Badge variant="neutral">{(data?.totalItems ?? items.length) === 1 ? "1 startup" : `${data?.totalItems ?? items.length} startups`}</Badge>}

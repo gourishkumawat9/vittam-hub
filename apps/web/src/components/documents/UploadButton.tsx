@@ -1,5 +1,6 @@
 "use client";
 
+import { useUploadsEnabled } from "@vittamhub/api-client";
 import { Loader2, Upload } from "@vittamhub/ui/icons";
 
 import { cn } from "@/lib/utils";
@@ -18,6 +19,9 @@ export function UploadButton({
   onFile: (file: File | undefined) => void;
   variant?: "primary" | "secondary";
 }) {
+  // Also off while file storage isn't switched on for the site (UploadsOffNotice says why).
+  const uploadsEnabled = useUploadsEnabled();
+  const off = disabled || !uploadsEnabled;
   return (
     <label
       className={cn(
@@ -25,7 +29,7 @@ export function UploadButton({
         variant === "primary"
           ? "bg-action text-white hover:bg-action-hover"
           : "border border-border bg-surface text-text-primary hover:bg-background-secondary",
-        disabled && "pointer-events-none opacity-60",
+        off && "pointer-events-none opacity-60",
       )}
     >
       {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Upload className="h-4 w-4" aria-hidden="true" />}
@@ -33,7 +37,7 @@ export function UploadButton({
       <input
         type="file"
         className="sr-only"
-        disabled={disabled}
+        disabled={off}
         onChange={(e) => {
           const file = e.target.files?.[0];
           // Cleared so the same file can be chosen again after a failed try.

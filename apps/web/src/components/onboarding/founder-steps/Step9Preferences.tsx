@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { uploadFile } from "@vittamhub/api-client";
+import { uploadFile, useUploadsEnabled } from "@vittamhub/api-client";
 import {
   DocumentType,
   LookingForType,
@@ -17,6 +17,7 @@ import type { IconComponent } from "@vittamhub/ui/icons";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { UploadsOffNotice } from "@/components/documents/UploadsOffNotice";
 import { useAutosave } from "@/hooks/useAutosave";
 import { cn } from "@/lib/utils";
 import { draftSection, useOnboardingStore } from "@/store/onboarding-store";
@@ -81,6 +82,8 @@ export function Step9Preferences({ defaultValues, onNext, onBack }: StepProps) {
     (savedVerification.documents ?? []).find((doc) => doc.type === DocumentType.PITCH_DECK),
   );
   const [deckUploading, setDeckUploading] = useState(false);
+  // Off until file storage is switched on for the site (UploadsOffNotice says so).
+  const uploadsEnabled = useUploadsEnabled();
   const [deckError, setDeckError] = useState<string | null>(null);
 
   const raiseAmount = raise.trim() === "" ? undefined : Number(raise);
@@ -195,6 +198,7 @@ export function Step9Preferences({ defaultValues, onNext, onBack }: StepProps) {
 
             <div className="flex flex-col gap-1.5">
               <span className="text-sm font-medium text-text-primary">Pitch deck</span>
+              <UploadsOffNotice what="your pitch deck" />
               <div className="flex items-center gap-4 rounded-button border border-border px-3 py-2.5">
                 <FileText className="h-5 w-5 shrink-0 text-text-secondary" aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate text-sm text-text-primary">{deck ? deck.fileName : "No deck yet"}</span>
@@ -206,7 +210,7 @@ export function Step9Preferences({ defaultValues, onNext, onBack }: StepProps) {
                     type="file"
                     accept="application/pdf"
                     className="sr-only"
-                    disabled={deckUploading}
+                    disabled={deckUploading || !uploadsEnabled}
                     onChange={(event) => {
                       const file = event.target.files?.[0];
                       event.target.value = "";
