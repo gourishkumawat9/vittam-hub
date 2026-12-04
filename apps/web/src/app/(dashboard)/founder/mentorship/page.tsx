@@ -72,7 +72,7 @@ export default function FounderMentorshipPage() {
   return (
     <div className="flex flex-col gap-12">
       <PageHeader
-        photo="conversation"
+        photo="mentorshipHeader"
         title="Find a mentor"
         description="Tell us what you're stuck on and we'll match you with the mentor best placed to help, based on what you need right now. For now the VittamHub team makes every match by hand."
         actions={

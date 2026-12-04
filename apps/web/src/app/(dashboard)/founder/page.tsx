@@ -97,7 +97,7 @@ export default function FounderDashboardPage() {
     return (
       <div className="flex flex-col gap-8">
         <PageHeader
-          photo="ideaSketch"
+          photo="communityMeetup"
           title="Founder home"
           description="Your account is ready. Set up your startup profile whenever you like."
           actions={
@@ -122,7 +122,7 @@ export default function FounderDashboardPage() {
   return (
     <div className="flex flex-col gap-12">
       <PageHeader
-        photo="ideaSketch"
+        photo="communityMeetup"
         picture={
           startup.product?.screenshots[0]
             ? { src: startup.product.screenshots[0], alt: `${startup.name}'s product` }

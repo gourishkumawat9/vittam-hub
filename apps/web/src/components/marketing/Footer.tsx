@@ -61,9 +61,6 @@ export function Footer() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-4 px-6 py-6 text-sm text-text-secondary">
           <span>© {new Date().getFullYear()} VittamHub. All rights reserved.</span>
-          <Link href="/about#photo-credits" className="hover:text-action-ink hover:underline">
-            Photo credits
-          </Link>
         </div>
       </div>
     </footer>

@@ -24,7 +24,7 @@ const AUDIENCES = [
     cta: { label: "Create your founder profile", href: "/register?role=founder" },
     more: "/for/founders",
     image: PRODUCT_SHOTS.founders,
-    photo: "ideaSketch" as PhotoName,
+    photo: "foundersCard" as PhotoName,
   },
   {
     id: "investors-audience",
@@ -39,7 +39,7 @@ const AUDIENCES = [
     cta: { label: "Create your investor profile", href: "/register?role=investor" },
     more: "/for/investors",
     image: PRODUCT_SHOTS.investors,
-    photo: "reviewNotes" as PhotoName,
+    photo: "investorsCard" as PhotoName,
   },
 ];
 

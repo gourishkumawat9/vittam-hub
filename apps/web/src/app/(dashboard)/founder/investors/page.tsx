@@ -36,7 +36,7 @@ function InvestorsComingSoon() {
   return (
     <div className="flex flex-col gap-12">
       <PageHeader
-        photo="signing"
+        photo="investorsHero"
         title="Investors"
         description="Investor connect opens soon. Investors can already find your startup in discovery; reaching out to them comes next."
       />
@@ -95,7 +95,7 @@ function InvestorDirectory({ preview }: { preview: boolean }) {
   return (
     <div className="flex flex-col gap-12">
       <PageHeader
-        photo="signing"
+        photo="investorsHero"
         title="Investors"
         description={
           noStartupYet

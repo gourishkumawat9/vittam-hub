@@ -64,9 +64,9 @@ export function StatusScreen({
 }
 
 const JOURNEY: { photo: PhotoName; label: string }[] = [
-  { photo: "wireframeSketch", label: "An idea" },
-  { photo: "conversation", label: "Mentors and incubators" },
-  { photo: "signing", label: "Investors" },
+  { photo: "journeyIdea", label: "An idea" },
+  { photo: "journeyGuidance", label: "Mentors and incubators" },
+  { photo: "journeyInvestment", label: "Investors" },
 ];
 
 /**

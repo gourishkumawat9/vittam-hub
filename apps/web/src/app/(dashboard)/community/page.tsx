@@ -553,7 +553,7 @@ export default function CommunityPage() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <PageHeader
-        photo="audience"
+        photo="communityMeetup"
         title="Community"
         description="Updates, questions, polls and events from founders, mentors and investors on VittamHub."
         actions={<Button onClick={() => compose("FOUNDER_POST")}>Create post</Button>}

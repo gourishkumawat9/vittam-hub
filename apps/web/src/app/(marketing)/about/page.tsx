@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { JoinBand } from "@/components/marketing/JoinBand";
 import { PageHero } from "@/components/marketing/PageHero";
 import { SectionHeading } from "@/components/marketing/SectionHeading";
-import { PHOTOS, UNSPLASH_LICENSE_URL, unsplashSource } from "@/data/photos";
 import { PRODUCT_SHOTS } from "@/data/product-shots";
 
 export const metadata: Metadata = {
@@ -50,7 +49,7 @@ export default function AboutPage() {
         title="Every startup deserves a verified digital identity."
         intro="VittamHub helps founders build trust, gain visibility, and connect with investors and mentors, alongside a community of founders at their stage. We believe investors should discover startups through transparency, not cold outreach."
         image={PRODUCT_SHOTS.startupProfile}
-        photo="ideaSketch"
+        photo="foundersHero"
       />
 
       <section className="bg-background">
@@ -70,23 +69,10 @@ export default function AboutPage() {
 
       <section id="photo-credits" className="border-t border-border bg-background-secondary">
         <div className="mx-auto max-w-content px-6 py-16">
-          <h2 className="heading-6">Photo credits</h2>
+          <h2 className="heading-6">About the photographs</h2>
           <p className="body-6 mt-2 max-w-2xl text-text-secondary">
-            The photographs on this site set the scene and are from{" "}
-            <a href={UNSPLASH_LICENSE_URL} target="_blank" rel="noopener noreferrer" className="link-action">
-              Unsplash
-            </a>
-            , used under the Unsplash License. None of them shows a VittamHub member.
+            The photographs on this site were made for VittamHub to set the scene. None of them shows a VittamHub member.
           </p>
-          <ul className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-            {Object.values(PHOTOS).map((photo) => (
-              <li key={photo.unsplashId} className="caption-2">
-                <a href={unsplashSource(photo)} target="_blank" rel="noopener noreferrer" className="hover:text-action-ink hover:underline">
-                  {photo.alt}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

@@ -62,7 +62,7 @@ export default function InvestorDashboardPage() {
   return (
     <div className="flex flex-col gap-12">
       <PageHeader
-        photo="reviewNotes"
+        photo="investorsHero"
         title={firstName ? `Welcome back, ${firstName}` : "Deal flow"}
         description={
           pendingLoading

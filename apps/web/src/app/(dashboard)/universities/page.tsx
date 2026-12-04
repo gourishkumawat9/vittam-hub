@@ -29,7 +29,7 @@ export default function UniversitiesDirectoryPageGate() {
 function ComingSoon() {
   return (
     <div className="flex flex-col gap-12">
-      <PageHeader photo="campus" title="Universities" description="The university directory opens to founders soon." />
+      <PageHeader photo="universitiesHero" title="Universities" description="The university directory opens to founders soon." />
       <ComingSoonPanel
         title="Universities and E-cells open to founders soon"
         description={<p>When it opens, you&apos;ll see campus startup cells and E-cells, the programmes they run for student founders, and the departments behind them.</p>}
@@ -64,7 +64,7 @@ function UniversitiesDirectoryPage({ preview }: { preview: boolean }) {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
-        photo="campus"
+        photo="universitiesHero"
         title="Universities"
         description="Campus startup cells and E-cells: the programmes they run for student founders, and the departments behind them."
       />
