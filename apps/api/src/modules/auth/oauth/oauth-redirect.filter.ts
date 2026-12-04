@@ -26,8 +26,10 @@ export class OAuthRedirectFilter implements ExceptionFilter {
       this.logger.warn(`OAuth sign-in failed: ${exception instanceof Error ? exception.message : String(exception)}`);
     }
 
-    // A new person who pressed Google on the login page goes to sign-up to pick their account type first.
-    const page = reason === "oauth_no_account" ? "register" : "login";
-    response.redirect(`${this.configService.getOrThrow<string>("APP_URL")}/${page}?error=${reason}`);
+    // A new person who pressed Google on the login page goes to sign-up to pick their account type first,
+    // and someone signing up with an address that already has another type of account goes back there too.
+    const page = reason === "oauth_no_account" || reason === "oauth_other_role" ? "register" : "login";
+    const existingRole = exception instanceof OAuthSignInException && exception.existingRole ? `&account=${encodeURIComponent(exception.existingRole.toLowerCase())}` : "";
+    response.redirect(`${this.configService.getOrThrow<string>("APP_URL")}/${page}?error=${reason}${existingRole}`);
   }
 }

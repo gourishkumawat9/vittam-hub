@@ -36,8 +36,22 @@ describe("middleware", () => {
     expect(visit("/investor", { vh_session: jwt({ role: "INVESTOR", exp: 1 }) })).toBe("/login?redirectTo=%2Finvestor");
   });
 
-  it("sends a signed-in investor from /login to the investor dashboard, not the founder one", () => {
-    expect(visit("/login", { vh_session: jwt({ role: "INVESTOR", exp: inAnHour }) })).toBe("/investor");
+  it("lets someone still signed in to an investor account open log-in and sign-up, instead of landing on the investor dashboard", () => {
+    const investor = { vh_session: jwt({ role: "INVESTOR", email: "investor@example.com", exp: inAnHour }) };
+    expect(visit("/login", investor)).toBeNull();
+    expect(visit("/register", investor)).toBeNull();
+    expect(visit("/register?role=founder", investor)).toBeNull();
+  });
+
+  it("sends each role from another role's sign-up wizard back to /onboarding, which opens their own", () => {
+    const founder = { vh_session: jwt({ role: "FOUNDER", exp: inAnHour }) };
+    expect(visit("/onboarding/investor", founder)).toBe("/onboarding");
+    expect(visit("/onboarding/mentor", founder)).toBe("/onboarding");
+    expect(visit("/onboarding/founder", founder)).toBeNull();
+    expect(visit("/onboarding", founder)).toBeNull();
+    const investor = { vh_session: jwt({ role: "INVESTOR", exp: inAnHour }) };
+    expect(visit("/onboarding/founder", investor)).toBe("/onboarding");
+    expect(visit("/onboarding/investor", investor)).toBeNull();
   });
 
   it("keeps founders out of the investor and admin areas", () => {

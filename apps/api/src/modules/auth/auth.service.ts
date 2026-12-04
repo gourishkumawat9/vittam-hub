@@ -164,7 +164,8 @@ export class AuthService {
    * Signs in with a provider account, or creates a VittamHub account for it.
    *
    * An existing account (matched on the provider account, then on the
-   * provider-verified email) signs in whichever page the button was on. A new
+   * provider-verified email) signs in from the login page, and from the
+   * sign-up page when it is the account type the person picked there. A new
    * account needs the account type the person picked on the sign-up page
    * (`signupPersona`); started from the login page there is none, so they are
    * sent to pick one rather than silently made a founder.
@@ -175,11 +176,15 @@ export class AuthService {
     }
 
     const existingByOAuth = await this.usersService.findByOAuthAccount(profile.provider, profile.providerAccountId);
-    if (existingByOAuth) return this.finishOAuthSignIn(existingByOAuth, meta);
+    if (existingByOAuth) {
+      this.assertSignupPersonaMatches(existingByOAuth, signupPersona);
+      return this.finishOAuthSignIn(existingByOAuth, meta);
+    }
 
     const existingByEmail = await this.usersService.findByEmail(profile.email);
     if (existingByEmail) {
       this.assertOAuthAllowed(existingByEmail);
+      this.assertSignupPersonaMatches(existingByEmail, signupPersona);
       return this.finishOAuthSignIn(await this.linkOAuthAccount(existingByEmail, profile), meta);
     }
 
@@ -211,6 +216,18 @@ export class AuthService {
     }
 
     return this.finishOAuthSignIn(user, meta);
+  }
+
+  /**
+   * Someone on the sign-up page picked "Startup founder" and continued with a
+   * Google address that already belongs to an investor account. Signing them
+   * in to it anyway took them to the investor dashboard with no word about
+   * why, so the sign-up page now tells them which account the address has.
+   * The same account type (a founder signing up again) just signs in.
+   */
+  private assertSignupPersonaMatches(user: User, signupPersona: MemberPersona | undefined): void {
+    if (!signupPersona || PERSONA_ROLE[signupPersona] === user.role || user.deletedAt) return;
+    throw new OAuthSignInException("oauth_other_role", `This address already has a ${user.role} account`, user.role);
   }
 
   private assertOAuthAllowed(user: User): void {
