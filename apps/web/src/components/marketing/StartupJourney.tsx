@@ -63,7 +63,7 @@ function StageDetail({ stage, index, onStep }: { stage: JourneyStage; index: num
           className="mt-8 flex flex-col gap-6"
         >
           <div className="flex flex-col gap-2">
-            <span className="font-numeric text-xs font-semibold uppercase tracking-wider text-brand-primary">
+            <span className="font-numeric text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">
               Stage {index + 1} of {total}
             </span>
             <h3 className="font-display text-3xl font-medium tracking-tight text-text-primary">{stage.label}</h3>
@@ -117,15 +117,15 @@ export function StartupJourney() {
   const step = (index: number) => setActiveIndex(Math.min(Math.max(index, 0), JOURNEY_STAGES.length - 1));
 
   return (
-    <section id="journey" className="border-t border-border bg-background-secondary">
-      <div className="mx-auto max-w-content px-6 py-24">
+    <section id="journey" className="scroll-mt-20 border-t border-border bg-background-secondary">
+      <div className="mx-auto max-w-content px-6 py-16 lg:py-24">
         <SectionHeading
           eyebrow="The journey"
           title="One platform, every stage"
           description="VittamHub grows with your startup, from first idea to the unicorn milestone. Pick a stage to see how."
         />
 
-        <div className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:mt-14 lg:gap-12">
           <div className="relative lg:col-span-5">
             <div aria-hidden="true" className="absolute bottom-5 left-[15px] top-5 w-px bg-border" />
 
@@ -141,7 +141,7 @@ export function StartupJourney() {
                       aria-expanded={isActive}
                       aria-current={isActive ? "step" : undefined}
                       className={cn(
-                        "group flex w-full items-center justify-between gap-4 rounded-button py-4 pr-3 text-left transition-colors lg:px-3",
+                        "group flex w-full items-center justify-between gap-4 rounded-button py-3 pr-3 text-left lg:py-4 transition-colors lg:px-3",
                         isActive ? "lg:bg-surface lg:shadow-sm" : "hover:lg:bg-surface/60",
                       )}
                     >
@@ -161,7 +161,7 @@ export function StartupJourney() {
                       <span
                         className={cn(
                           "font-heading text-base font-semibold transition-colors",
-                          isActive ? "text-brand-primary" : "text-text-primary group-hover:text-brand-primary",
+                          isActive ? "text-brand-700 dark:text-brand-300" : "text-text-primary group-hover:text-brand-700 dark:group-hover:text-brand-300",
                         )}
                       >
                         {stage.label}
@@ -188,7 +188,7 @@ export function StartupJourney() {
                           <div className="mb-4 flex flex-col gap-4 rounded-card border border-border bg-surface p-4 shadow-sm">
                             <p className="text-sm text-text-secondary">{stage.description}</p>
                             <p className="text-sm text-text-primary">
-                              <span className="font-semibold text-brand-primary">How VittamHub helps: </span>
+                              <span className="font-semibold text-brand-700 dark:text-brand-300">How VittamHub helps: </span>
                               {stage.howVittamHelps}
                             </p>
                             <UsesChips stage={stage} />

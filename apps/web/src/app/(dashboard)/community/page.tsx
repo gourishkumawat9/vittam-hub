@@ -60,7 +60,7 @@ function postTypeOptions(role: UserRole | undefined, hasStartup: boolean) {
 const chipClass = (active: boolean) =>
   cn(
     "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
-    active ? "border-brand-primary bg-brand-100 text-brand-700" : "border-border text-text-secondary hover:bg-background-secondary",
+    active ? "border-brand-primary bg-brand-100 text-brand-800" : "border-border text-text-secondary hover:bg-background-secondary",
   );
 
 function CreatePostDialog({
@@ -594,6 +594,7 @@ export default function CommunityPage() {
             <ListRowsSkeleton count={5} />
           ) : isError ? (
             <EmptyState
+              headingLevel={2}
               icon={Users}
               title="The feed didn't load"
               description="Check your connection and try again."
@@ -626,6 +627,7 @@ export default function CommunityPage() {
             </>
           ) : isFiltered ? (
             <EmptyState
+              headingLevel={2}
               icon={Users}
               title="Nothing matches these filters"
               description="Clear the filters to see everything."
@@ -637,6 +639,7 @@ export default function CommunityPage() {
             />
           ) : (
             <EmptyState
+              headingLevel={2}
               icon={Users}
               title="No posts yet"
               description="Be the first to share an update with the community."

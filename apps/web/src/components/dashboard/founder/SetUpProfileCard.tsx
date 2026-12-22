@@ -24,21 +24,9 @@ const UNLOCKS_BEFORE_INVESTORS = [
   "Your Trust Score and profile analytics",
 ];
 
-/**
- * Shown on the founder dashboard until the startup profile is published.
- *
- * A founder reaches the dashboard straight after signing up, so this card is
- * where the profile gets started and picked up again. It reads the wizard's
- * autosaved draft to show how far they are. Only "About you" and "Your
- * startup" are needed to publish; every other section can be added afterwards.
- * Beside the steps sits the profile strength: sign-up alone is worth 20%, and
- * every answer after that moves it on (profileStrength in packages/types).
- */
-export function SetUpProfileCard() {
+/** How far the founder is with their profile, from the wizard's autosaved draft, and what the button that carries on should say. */
+export function useProfileSetup() {
   const { data: onboarding, isLoading } = useOnboardingState();
-  const { data: user } = useCurrentUser();
-  const unlocks = canSeeRole(user, UserRole.INVESTOR) ? UNLOCKS : UNLOCKS_BEFORE_INVESTORS;
-  const { data: strength } = useProfileStrength();
   const draft = onboarding?.draft ?? {};
 
   const steps = [
@@ -54,23 +42,39 @@ export function SetUpProfileCard() {
     },
     { label: "Review and publish", hint: "Check it over and sign. You can edit anything later.", done: false },
   ];
-  const doneCount = steps.filter((step) => step.done).length;
   const started = Object.keys(draft).length > 0;
   const readyToPublish = steps[0]!.done && steps[1]!.done;
   const cta = readyToPublish ? "Review and publish" : started ? "Continue your profile" : "Set up your profile";
+  return { steps, cta, isLoading };
+}
+
+/**
+ * Shown on the founder dashboard until the startup profile is published.
+ *
+ * A founder reaches the dashboard straight after signing up, so this card is
+ * where the profile gets started and picked up again. It reads the wizard's
+ * autosaved draft to show how far they are. Only "About you" and "Your
+ * startup" are needed to publish; every other section can be added afterwards.
+ * Beside the steps sits the profile strength: sign-up alone is worth 20%, and
+ * every answer after that moves it on (profileStrength in packages/types).
+ */
+export function SetUpProfileCard() {
+  const { steps, cta, isLoading } = useProfileSetup();
+  const { data: user } = useCurrentUser();
+  const unlocks = canSeeRole(user, UserRole.INVESTOR) ? UNLOCKS : UNLOCKS_BEFORE_INVESTORS;
+  const { data: strength } = useProfileStrength();
+  const doneCount = steps.filter((step) => step.done).length;
 
   return (
     <Card className="flex flex-col gap-6 border-brand-200 bg-gradient-to-br from-brand-50 to-surface dark:from-background-secondary lg:flex-row lg:items-start lg:justify-between">
       <div className="flex min-w-0 flex-col gap-4 lg:max-w-xl">
         <div className="flex items-start gap-4">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-100">
-            <Rocket className="h-5 w-5 text-brand-700" aria-hidden="true" />
-          </span>
+          <Rocket className="mt-0.5 h-7 w-7 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
           <div className="min-w-0">
             <h2 className="title-3">Set up your startup profile</h2>
             <p className="mt-1 text-sm text-text-secondary">
-              Add your startup&apos;s details whenever you like. Every answer saves as you type, so you can stop and come back at any
-              point.
+              It takes about five minutes, and you don&apos;t need a registered company. Every answer saves as you type, so you can stop
+              and come back at any point.
             </p>
           </div>
         </div>
@@ -124,7 +128,7 @@ export function SetUpProfileCard() {
             ))}
           </ul>
         </div>
-        <Button asChild className="w-full">
+        <Button asChild variant="secondary" className="w-full">
           <Link href="/onboarding/founder">{cta}</Link>
         </Button>
       </div>

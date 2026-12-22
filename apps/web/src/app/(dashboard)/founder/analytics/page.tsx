@@ -214,6 +214,7 @@ export default function FounderAnalyticsPage() {
       <div className="flex flex-col gap-8">
         <PageHeader title="Analytics" />
         <EmptyState
+          headingLevel={2}
           icon={BarChart3}
           title="No analytics yet"
           description="Publish your startup profile to start seeing investor views, connect requests and followers."

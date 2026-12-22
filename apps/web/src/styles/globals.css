@@ -14,7 +14,7 @@
     --color-surface: 255 255 255;
     --color-border: 229 231 235;
     --color-text-primary: 17 24 39;
-    --color-text-secondary: 107 114 128;
+    --color-text-secondary: 95 102 116; /* a shade darker than gray-500, so small grey text stays readable (4.5:1) on the tinted sections too */
     --color-brand-primary: 95 137 200;
     --color-brand-secondary: 126 167 216;
     /* Action: only for things a person can click (colors.ts `action`). */
@@ -199,6 +199,26 @@
 
   .animate-marquee-slow {
     animation: marquee 60s linear infinite;
+  }
+
+  /*
+   * The first thing on a page fades up with CSS, not JavaScript: a JS entrance
+   * keeps the headline invisible until the whole bundle has loaded, which is
+   * about four seconds on a mid-range phone.
+   */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .animate-rise {
+    animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
   /* A slow drift up and down for product screens; reduced motion stops it (see the base layer). */

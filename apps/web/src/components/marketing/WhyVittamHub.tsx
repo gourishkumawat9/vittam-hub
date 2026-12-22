@@ -83,16 +83,16 @@ export function WhyVittamHub() {
   const next = () => setActiveIndex((index) => (index + 1) % PLATFORM_FEATURES.length);
 
   return (
-    <section id="features" className="mx-auto max-w-content scroll-mt-20 px-6 py-24">
+    <section id="how-it-works" className="mx-auto max-w-content scroll-mt-20 px-6 py-16 lg:py-24">
       <SectionHeading
-        eyebrow="Why VittamHub"
-        title="What VittamHub does"
-        description="Built for founders first: a profile investors can read in a minute, mentors we match you with, a community of founders at your stage, and investor connect requests, opening soon."
+        eyebrow="How it works"
+        title="Four things you can do here"
+        description="Put your startup into words, get a mentor, compare notes with other founders and, soon, reach investors. Pick one to see the real screen."
       />
 
       <div
         ref={tourRef}
-        className="mt-14 grid items-start gap-8 lg:grid-cols-12 lg:gap-12"
+        className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:mt-14 lg:gap-12"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         // Moving content stops while anything in it has keyboard focus (a mouse click doesn't count).

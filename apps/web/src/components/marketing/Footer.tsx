@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Logo } from "@/components/Logo";
 import { AUDIENCES } from "@/data/audiences";
+import { TEAM_EMAIL } from "@/data/contact";
 
 const FOOTER_COLUMNS = [
   {
@@ -12,6 +13,8 @@ const FOOTER_COLUMNS = [
     title: "Company",
     links: [
       { label: "About", href: "/about" },
+      { label: "How it works", href: "/#how-it-works" },
+      { label: "Contact us", href: `mailto:${TEAM_EMAIL}` },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
     ],
@@ -38,7 +41,7 @@ export function Footer() {
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-4 max-w-xs text-sm text-text-secondary">
-            Visibility for tomorrow&apos;s unicorns: one verified digital identity, one discovery platform.
+            Visibility for tomorrow&apos;s unicorns. A place for founders to start, from first idea to first investor.
           </p>
         </div>
 

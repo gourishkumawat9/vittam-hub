@@ -220,7 +220,7 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
 
   return (
     <AuthShell>
-      <button type="button" onClick={onChangePersona} className="mb-4 text-sm text-text-secondary hover:text-text-primary">
+      <button type="button" onClick={onChangePersona} className="-ml-1 mb-4 rounded-sm px-1 py-1 text-sm text-text-secondary hover:text-text-primary">
         ← Change who you are
       </button>
 
@@ -228,7 +228,7 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
         <persona.icon className="h-8 w-8 shrink-0 text-brand-primary" aria-hidden="true" />
         <div>
           <h1 className="heading-4">Create your account</h1>
-          <p className="text-xs text-text-secondary">Joining as {persona.title.toLowerCase()}</p>
+          <p className="text-xs text-text-secondary">Joining as {persona.joiningAs}</p>
         </div>
       </div>
 
@@ -360,7 +360,7 @@ function OpeningSoon({ persona, onChangePersona, onJoinAsFounder }: { persona: P
   const audience = PERSONA_EARLY_ACCESS[persona.persona];
   return (
     <AuthShell>
-      <button type="button" onClick={onChangePersona} className="mb-4 text-sm text-text-secondary hover:text-text-primary">
+      <button type="button" onClick={onChangePersona} className="-ml-1 mb-4 rounded-sm px-1 py-1 text-sm text-text-secondary hover:text-text-primary">
         ← Change who you are
       </button>
 
@@ -368,7 +368,7 @@ function OpeningSoon({ persona, onChangePersona, onJoinAsFounder }: { persona: P
         <persona.icon className="h-8 w-8 shrink-0 text-brand-primary" aria-hidden="true" />
         <div>
           <h1 className="heading-4">Sign-up opens soon</h1>
-          <p className="text-xs text-text-secondary">For {persona.title.toLowerCase()} accounts</p>
+          <p className="text-xs text-text-secondary">For anyone joining as {persona.joiningAs}</p>
         </div>
       </div>
 

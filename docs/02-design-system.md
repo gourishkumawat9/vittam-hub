@@ -74,6 +74,8 @@ Framer Motion variants, not raw CSS transitions, because the brief's animation l
 
 In Tailwind, transitions use `ease-base` (`cubic-bezier(0.22, 1, 0.36, 1)`, a quick start with a soft landing) and 200ms; Framer Motion entrances on the home page use the same curve.
 
+The one exception to "Framer Motion, not CSS" is the first screen of a public page. `Hero` and `PageHero` enter with `animate-rise` (`styles/globals.css`), because a Framer Motion entrance keeps the text invisible until the JavaScript has loaded and run, which took about four seconds on a mid-range phone on a slow connection. Reduced motion turns it off.
+
 Durations are short (100–500ms) and easings avoid springy overshoot outside of `easing.spring`, reserved for small delight moments (counters ticking up, a success checkmark) — enterprise surfaces should feel calm, not bouncy.
 
 ## Dark mode
@@ -106,7 +108,13 @@ VittamHub draws its own icons; there is no stock icon library in the app (lucide
 
 **Onboarding asks for the essentials first.** Each role's wizard has a short required path (for founders: About you, Your startup, What you need, Review and publish) and optional sections that can be filled now or later from the review step. Inside a step, required fields come first; extras sit in a folded `MoreDetails` panel that opens by itself when it already holds saved answers. Short choices use `ChoiceChips` (one tap per answer) instead of dropdowns. Each step header shows a rough time ("About 2 min") so the ask feels as small as it is. The pieces live in `apps/web/src/components/onboarding/fields.tsx`.
 
-**Marketing sections show the product.** Where a section explains a feature, it shows the real screen beside the words (`ProductShot` in a light blue panel), not an icon grid. The home page's "What you can do today" is a product tour: pick a feature on the left, its screen shows on the right. On wide screens it steps through by itself (7 seconds each, with a bar showing when it moves on), stops when the visitor picks a feature or presses "Pause the tour", pauses on hover and keyboard focus, and never moves with reduced motion or on phones, where each feature opens onto its own screen in place. Screens stay inside their panel's sides so the frame's "Demo data" tag is always visible (CLAUDE.md §2). Retake the screens in `data/product-shots.ts` when a dashboard changes noticeably.
+**Marketing sections show the product.** Where a section explains a feature, it shows the real screen beside the words (`ProductShot` in a light blue panel), not an icon grid. The home page's "Four things you can do here" is a product tour: pick a feature on the left, its screen shows on the right. On wide screens it steps through by itself (7 seconds each, with a bar showing when it moves on), stops when the visitor picks a feature or presses "Pause the tour", pauses on hover and keyboard focus, and never moves with reduced motion or on phones, where each feature opens onto its own screen in place. Screens stay inside their panel's sides so the frame's "Demo data" tag is always visible (CLAUDE.md §2). Retake the screens in `data/product-shots.ts` when a dashboard changes noticeably.
+
+**The home page answers a founder's questions in order.** Is this for me (`StartingPoints`, three cards from "I only have an idea" to "I have a registered startup", each linking to the matching sign-up type and saying what is needed), what can I do here (the product tour), what would mine look like (made-up profiles named "Example: …", with no numbers that read as traction), who else is here, where does it lead, then a section for mentors and investors, then the FAQ. White and light-grey sections alternate, `py-16` on phones and `py-24` from 1024px. A new section has to answer a question the others don't.
+
+**One main action per screen, near the top.** The founder home puts "Continue your profile" in its header, where a phone shows it without scrolling; the same action further down is a secondary button. Pages that aren't open yet sit together at the end of the sidebar under "Opening soon", never between working ones.
+
+**Check pages at 360px.** Nothing may scroll sideways on a 360px phone, small text keeps a 4.5:1 contrast (use `brand-800` on `brand-50`/`brand-100`, and `text-text-secondary` for grey), every page has one `<h1>` and a `<main>`, and icons stand on their own, not in circles.
 
 **FAQ answers stay true.** The home page's questions (`data/faq.ts`) describe how the product works today: the free plan, connect requests, what "Verified" means, who sees documents, mentor sessions. When one of those rules changes, change the answer with it.
 

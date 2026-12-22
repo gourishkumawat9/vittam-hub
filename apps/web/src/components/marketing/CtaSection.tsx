@@ -13,7 +13,7 @@ import { LogoMark } from "@/components/Logo";
  */
 export function CtaSection() {
   return (
-    <section className="mx-auto max-w-content px-6 py-24">
+    <section className="mx-auto max-w-content px-6 py-16 lg:py-24">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -48,21 +48,21 @@ export function CtaSection() {
         </motion.div>
         <h2 className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">Ready to build tomorrow&apos;s unicorn?</h2>
         <p className="mx-auto mt-4 max-w-xl text-white">
-          Join VittamHub and build the verified digital identity your startup, or your next investment, deserves.
+          Bring an idea, a prototype or a registered company. It&apos;s free for founders, and a profile takes about five minutes.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
             href="/register?role=founder"
             className="inline-flex items-center justify-center gap-2 rounded-button bg-white px-6 py-3.5 text-sm font-semibold text-brand-800 shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98]"
           >
-            Create startup
+            Start your profile
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/register?role=investor"
+            href="/register"
             className="inline-flex items-center justify-center rounded-button border border-white/50 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
           >
-            Register as investor
+            Join as a mentor or investor
           </Link>
         </div>
       </motion.div>

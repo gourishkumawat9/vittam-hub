@@ -12,7 +12,7 @@ type NavItem = {
   href: string;
   label: string;
   icon: typeof LayoutDashboard;
-  /** Marked "Soon" while founders can't see this role yet (FOUNDER_VISIBLE_ROLES): the page explains what's coming. */
+  /** Listed under "Opening soon" while founders can't see this role yet (FOUNDER_VISIBLE_ROLES): the page explains what's coming. */
   opensWith?: UserRole;
 };
 type NavGroup = { label?: string; items: NavItem[]; /** Folded away until opened, or until one of its pages is open. */ collapsible?: boolean };
@@ -38,14 +38,6 @@ const ROLE_NAV: Record<string, NavGroup[]> = {
   FOUNDER: [
     { items: [{ href: "/founder", label: "Home", icon: LayoutDashboard }] },
     {
-      label: "Fundraising",
-      items: [
-        { href: "/founder/investors", label: "Investors", icon: Handshake, opensWith: UserRole.INVESTOR },
-        { href: "/founder/analytics", label: "Analytics", icon: BarChart3 },
-        { href: "/founder/documents", label: "Documents", icon: FolderLock },
-      ],
-    },
-    {
       label: "Support",
       items: [
         // Mentor matching runs by email for now: the team introduces each founder to a mentor who fits.
@@ -53,6 +45,14 @@ const ROLE_NAV: Record<string, NavGroup[]> = {
         { href: "/incubators", label: "Incubators", icon: Building2, opensWith: UserRole.INCUBATOR },
         { href: "/universities", label: "Universities", icon: School, opensWith: UserRole.UNIVERSITY },
         COMMUNITY,
+      ],
+    },
+    {
+      label: "Your startup",
+      items: [
+        { href: "/founder/analytics", label: "Analytics", icon: BarChart3 },
+        { href: "/founder/documents", label: "Documents", icon: FolderLock },
+        { href: "/founder/investors", label: "Investors", icon: Handshake, opensWith: UserRole.INVESTOR },
       ],
     },
     { items: [SETTINGS] },
@@ -106,6 +106,20 @@ const ROLE_NAV: Record<string, NavGroup[]> = {
   ADMIN: [{ items: [{ href: "/admin", label: "Admin", icon: Shield }, SETTINGS] }],
 };
 
+/**
+ * What works today first: pages waiting for a role to open are gathered into
+ * one "Opening soon" group above the last group (Settings), instead of being
+ * mixed in with the pages a founder can use. Each moves back to its own group
+ * by itself when its role opens.
+ */
+function gatherOpeningSoon(groups: NavGroup[]): NavGroup[] {
+  const isSoon = (item: NavItem) => !!item.opensWith && !foundersCanSee(item.opensWith);
+  const soon = groups.flatMap((group) => group.items.filter(isSoon));
+  if (soon.length === 0) return groups;
+  const open = groups.map((group) => ({ ...group, items: group.items.filter((item) => !isSoon(item)) })).filter((group) => group.items.length > 0);
+  return [...open.slice(0, -1), { label: "Opening soon", items: soon }, ...open.slice(-1)];
+}
+
 /** Roles paused until after the growth stage (service providers, job seekers) keep a way into the community. */
 const FALLBACK_NAV: NavGroup[] = [{ items: [COMMUNITY, SETTINGS] }];
 
@@ -124,9 +138,6 @@ function NavLink({ item, active, onNavigate }: { item: NavItem; active: boolean;
     >
       <item.icon className={cn("h-4 w-4 shrink-0", active ? "text-brand-700 dark:text-brand-300" : "")} aria-hidden="true" />
       <span className="truncate">{item.label}</span>
-      {item.opensWith && !foundersCanSee(item.opensWith) && (
-        <span className="ml-auto shrink-0 rounded-md border border-border px-1.5 text-[11px] font-medium leading-5 text-text-secondary">Soon</span>
-      )}
     </Link>
   );
 }
@@ -140,7 +151,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const { data: user } = useCurrentUser();
   const pathname = usePathname();
 
-  const groups = user ? (ROLE_NAV[user.role] ?? FALLBACK_NAV) : [];
+  const groups = user ? gatherOpeningSoon(ROLE_NAV[user.role] ?? FALLBACK_NAV) : [];
   // The most specific match wins, so /mentors/bookings doesn't also light up /mentors.
   const allHrefs = groups.flatMap((group) => group.items.map((item) => item.href));
   const activeHref = allHrefs

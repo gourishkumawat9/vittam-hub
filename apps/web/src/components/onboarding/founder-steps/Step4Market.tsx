@@ -99,7 +99,7 @@ export function Step4Market({ defaultValues, onNext, onBack }: StepProps) {
           <button
             type="button"
             onClick={() => personas.append({ name: "", description: "" })}
-            className="flex items-center gap-1 text-sm font-medium text-brand-primary"
+            className="flex items-center gap-1 text-sm font-medium text-action-ink"
           >
             <Plus className="h-3.5 w-3.5" /> Add persona
           </button>
@@ -123,7 +123,7 @@ export function Step4Market({ defaultValues, onNext, onBack }: StepProps) {
           <button
             type="button"
             onClick={() => competitors.append({ name: "", differentiator: "" })}
-            className="flex items-center gap-1 text-sm font-medium text-brand-primary"
+            className="flex items-center gap-1 text-sm font-medium text-action-ink"
           >
             <Plus className="h-3.5 w-3.5" /> Add competitor
           </button>

@@ -129,7 +129,7 @@ export function ProfileStrengthPill() {
   return (
     <span className="font-numeric flex items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 dark:bg-white/10 dark:text-brand-300 lg:hidden">
       <Gauge className="h-3 w-3" aria-hidden="true" />
-      {strength.percent}% complete
+      Profile strength {strength.percent}%
     </span>
   );
 }

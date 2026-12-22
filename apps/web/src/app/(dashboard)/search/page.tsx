@@ -135,13 +135,13 @@ function SearchContent() {
       </form>
 
       {!query.trim() ? (
-        <EmptyState icon={Search} title="Search VittamHub" description="Try a startup's name, an industry such as fintech, or a skill such as pricing." />
+        <EmptyState headingLevel={2} icon={Search} title="Search VittamHub" description="Try a startup's name, an industry such as fintech, or a skill such as pricing." />
       ) : isLoading ? (
         <ListRowsSkeleton />
       ) : isError ? (
         <ErrorState />
       ) : total === 0 ? (
-        <EmptyState icon={Search} title={`Nothing found for “${query}”`} description="Try a different name, an industry, or a shorter keyword." />
+        <EmptyState headingLevel={2} icon={Search} title={`Nothing found for “${query}”`} description="Try a different name, an industry, or a shorter keyword." />
       ) : (
         <>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Show results for">

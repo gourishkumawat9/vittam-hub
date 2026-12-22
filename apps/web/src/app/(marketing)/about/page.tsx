@@ -8,7 +8,7 @@ import { PRODUCT_SHOTS } from "@/data/product-shots";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "VittamHub's mission is a verified digital identity for every startup.",
+  description: "VittamHub makes the entrepreneurial journey easier, from the first spark of an idea to building and scaling a venture.",
 };
 
 const PRINCIPLES = [
@@ -46,8 +46,8 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About VittamHub"
-        title="Every startup deserves a verified digital identity."
-        intro="VittamHub helps founders build trust, gain visibility, and connect with investors and mentors, alongside a community of founders at their stage. We believe investors should discover startups through transparency, not cold outreach."
+        title="Starting up should be easier, even with only an idea."
+        intro="Many good ideas never go further because the founder has no network, no guidance and no company yet. VittamHub is built for that founder: a clear profile, a mentor who has done it before, a community at your stage and, when you're ready, investors who can find you."
         image={PRODUCT_SHOTS.startupProfile}
         photo="about"
       />

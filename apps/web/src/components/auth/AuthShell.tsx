@@ -14,9 +14,9 @@ export interface AuthShellProps {
 }
 
 const POINTS = [
-  "Free to join for founders, investors, mentors, incubators and universities",
-  "Verification is automated, with no manual review queue",
-  "Founders reach investors through connect requests, never cold messages",
+  "An idea is enough to begin. No registered company needed",
+  "Free to join for founders, mentors, investors, incubators and universities",
+  "Your answers save as you go, so you can stop and come back",
 ];
 
 /**
@@ -46,10 +46,10 @@ export function AuthShell({ children, variant = "narrow", cardClassName }: AuthS
           <Logo height={30} />
         </Link>
         <div className="flex flex-col gap-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-primary">
+          <p className="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">
             Visibility for tomorrow&apos;s unicorns
           </p>
-          <p className="font-display text-3xl font-medium tracking-tight text-text-primary xl:text-4xl">The digital identity for every startup.</p>
+          <p className="font-display text-3xl font-medium tracking-tight text-text-primary xl:text-4xl">From first idea to first investor.</p>
           <ul className="flex flex-col gap-2">
             {POINTS.map((point) => (
               <li key={point} className="flex items-start gap-4 text-sm leading-relaxed text-text-primary">
@@ -65,14 +65,14 @@ export function AuthShell({ children, variant = "narrow", cardClassName }: AuthS
         <p className="text-sm text-text-secondary">© {new Date().getFullYear()} VittamHub</p>
       </aside>
 
-      <div className="flex flex-col items-center justify-center px-4 py-12 sm:px-8">
-        <Link href="/" className={cn("mb-8", wide ? "xl:hidden" : "lg:hidden")} aria-label="VittamHub home">
+      <main className="flex min-w-0 flex-col items-center justify-center px-4 py-8 sm:px-8 sm:py-12">
+        <Link href="/" className={cn("mb-6 sm:mb-8", wide ? "xl:hidden" : "lg:hidden")} aria-label="VittamHub home">
           <Logo />
         </Link>
         <div className={cn("w-full", wide ? "max-w-4xl" : "max-w-sm")}>
-          {wide ? children : <div className={cn("rounded-card border border-border bg-surface p-8 shadow-sm", cardClassName)}>{children}</div>}
+          {wide ? children : <div className={cn("rounded-card border border-border bg-surface p-6 shadow-sm sm:p-8", cardClassName)}>{children}</div>}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

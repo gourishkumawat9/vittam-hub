@@ -28,7 +28,15 @@ export function OtpInput({ length = 6, value, onChange, onComplete, error, disab
   };
 
   const handleChange = (index: number, rawValue: string) => {
-    const digit = rawValue.replace(/[^0-9]/g, "").slice(-1);
+    const typed = rawValue.replace(/[^0-9]/g, "");
+    // A phone's "code from Messages/Mail" suggestion fills the whole code into the first box.
+    if (typed.length === length) {
+      onChange(typed);
+      onComplete?.(typed);
+      inputRefs.current[length - 1]?.focus();
+      return;
+    }
+    const digit = typed.slice(-1);
     setDigit(index, digit);
     if (digit && index < length - 1) inputRefs.current[index + 1]?.focus();
   };
@@ -50,7 +58,7 @@ export function OtpInput({ length = 6, value, onChange, onComplete, error, disab
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex max-w-full flex-col gap-2">
       {label && <span className="text-sm font-medium text-text-primary">{label}</span>}
       <div className="flex gap-2" role="group" aria-label={label ?? "Verification code"}>
         {digits.map((digit, index) => (
@@ -62,7 +70,6 @@ export function OtpInput({ length = 6, value, onChange, onComplete, error, disab
             type="text"
             inputMode="numeric"
             autoComplete={index === 0 ? "one-time-code" : "off"}
-            maxLength={1}
             value={digit}
             disabled={disabled}
             onChange={(e) => handleChange(index, e.target.value)}
@@ -71,7 +78,7 @@ export function OtpInput({ length = 6, value, onChange, onComplete, error, disab
             aria-label={`Digit ${index + 1} of ${length}`}
             aria-invalid={!!error}
             className={cn(
-              "h-12 w-11 rounded-input border border-border bg-surface text-center font-numeric text-lg font-semibold text-text-primary transition-colors",
+              "h-12 w-11 min-w-0 rounded-input border border-border bg-surface text-center font-numeric text-lg font-semibold text-text-primary transition-colors",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:border-brand-primary",
               "disabled:cursor-not-allowed disabled:opacity-50",
               error && "border-danger-600 focus-visible:ring-danger-600",

@@ -4,75 +4,68 @@ export interface StartupCard {
   tagline: string;
   industry: string;
   location: string;
-  stage: "Idea" | "MVP" | "Revenue" | "Funded" | "Scaling";
-  followers: number;
-  initials: string;
+  stage: "Idea" | "Prototype" | "MVP" | "Revenue";
+  /** Said on every real profile too ("Company: Not registered yet"). */
+  registered: boolean;
+  /** What the founder asked for in "What you need". */
+  lookingFor: string;
 }
 
 /**
- * Illustrative placeholder profiles — not real companies. Swap for a live
- * `useStartupSearch()` feed (see @vittamhub/api-client) once discovery ranking
- * ships; see docs/07-backend-architecture.md.
+ * Made-up examples of what a profile shows, one per kind of founder the site
+ * is for: mostly early, mostly not registered yet. Named "Example …" and
+ * without follower counts or results, so none can be taken for a member
+ * (CLAUDE.md §2).
  */
-export const FEATURED_STARTUPS: StartupCard[] = [
+export const EXAMPLE_STARTUPS: StartupCard[] = [
   {
     id: "1",
-    name: "Nimbus Health",
-    tagline: "AI-assisted diagnostics for rural clinics.",
-    industry: "HealthTech",
-    location: "Bengaluru, IN",
-    stage: "Funded",
-    followers: 1840,
-    initials: "NH",
+    name: "Example: hostel meals",
+    tagline: "Planned, cheaper breakfasts for students who skip them before class.",
+    industry: "FoodTech",
+    location: "Pune",
+    stage: "Idea",
+    registered: false,
+    lookingFor: "A mentor who has run a food business",
   },
   {
     id: "2",
-    name: "Ledgerly",
-    tagline: "Real-time bookkeeping for small businesses.",
+    name: "Example: shop ledger",
+    tagline: "A voice notebook for small shops that still keep credit on paper.",
     industry: "FinTech",
-    location: "Austin, US",
-    stage: "Revenue",
-    followers: 962,
-    initials: "LG",
+    location: "Jaipur",
+    stage: "Prototype",
+    registered: false,
+    lookingFor: "Feedback on the first version",
   },
   {
     id: "3",
-    name: "Cropwise",
-    tagline: "Satellite-driven yield forecasting for farmers.",
+    name: "Example: crop advice",
+    tagline: "Weekly advice for vegetable farmers, in their own language.",
     industry: "AgriTech",
-    location: "Nairobi, KE",
+    location: "Bhubaneswar",
     stage: "MVP",
-    followers: 511,
-    initials: "CW",
+    registered: false,
+    lookingFor: "A co-founder who knows farming",
   },
   {
     id: "4",
-    name: "Verto Learn",
-    tagline: "Adaptive learning paths for vocational skills.",
-    industry: "EdTech",
-    location: "Manila, PH",
-    stage: "Revenue",
-    followers: 703,
-    initials: "VL",
+    name: "Example: clinic queue",
+    tagline: "Fewer hours in the waiting room for patients at small clinics.",
+    industry: "HealthTech",
+    location: "Lucknow",
+    stage: "MVP",
+    registered: true,
+    lookingFor: "Pilot customers",
   },
   {
     id: "5",
-    name: "GridSense",
-    tagline: "Predictive maintenance for renewable microgrids.",
-    industry: "ClimateTech",
-    location: "Berlin, DE",
-    stage: "Funded",
-    followers: 1320,
-    initials: "GS",
-  },
-  {
-    id: "6",
-    name: "Parcelly",
-    tagline: "Last-mile delivery routing for local couriers.",
-    industry: "Logistics",
-    location: "São Paulo, BR",
-    stage: "Idea",
-    followers: 204,
-    initials: "PC",
+    name: "Example: skill practice",
+    tagline: "Short daily practice for people training to be electricians.",
+    industry: "EdTech",
+    location: "Kochi",
+    stage: "Revenue",
+    registered: true,
+    lookingFor: "Seed investors",
   },
 ];

@@ -23,7 +23,7 @@ export function StepHeader({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="heading-5">{title}</h2>
+        <h1 className="heading-5">{title}</h1>
         {optional && <span className="rounded-md bg-background-secondary px-2 py-0.5 text-xs font-medium text-text-secondary">Optional</span>}
         {minutes != null && (
           <span className="rounded-md bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-700 dark:bg-white/10 dark:text-brand-300">
@@ -41,7 +41,7 @@ export function FieldSection({ title, description, children }: { title: string; 
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h3 className="title-3">{title}</h3>
+        <h2 className="title-3">{title}</h2>
         {description && <p className="caption-5">{description}</p>}
       </div>
       {children}

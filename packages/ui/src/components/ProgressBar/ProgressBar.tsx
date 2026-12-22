@@ -20,6 +20,7 @@ export function ProgressBar({ value, label }: ProgressBarProps) {
       )}
       <div
         role="progressbar"
+        aria-label={label ?? "Progress"}
         aria-valuenow={Math.round(clamped)}
         aria-valuemin={0}
         aria-valuemax={100}

@@ -155,7 +155,7 @@ export function GlobalSearch() {
               <button
                 type="button"
                 onClick={goToFullResults}
-                className="mx-2 mt-1 rounded-button px-2 py-2 text-left text-xs font-semibold text-brand-primary hover:bg-background-secondary"
+                className="mx-2 mt-1 rounded-button px-2 py-2 text-left text-xs font-semibold text-action-ink hover:bg-background-secondary"
               >
                 See all results for &ldquo;{query}&rdquo;
               </button>

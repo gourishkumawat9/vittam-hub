@@ -60,7 +60,7 @@ export function Step5Team({ defaultValues, onNext, onBack }: StepProps) {
           <button
             type="button"
             onClick={() => members.append({ category: TeamMemberCategory.FOUNDER, fullName: "", role: "" })}
-            className="flex items-center gap-1 text-sm font-medium text-brand-primary"
+            className="flex items-center gap-1 text-sm font-medium text-action-ink"
           >
             <Plus className="h-3.5 w-3.5" /> Add member
           </button>
