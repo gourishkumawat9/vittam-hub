@@ -110,7 +110,7 @@ export class StartupPublisher {
         description: startupInfo.description,
         logoUrl: startupInfo.logoUrl,
         website: startupInfo.website,
-        stage: deriveOverallStage(startupInfo.productStatus, startupInfo.revenueStatus, startupInfo.fundingStatus),
+        stage: deriveOverallStage(startupInfo.productStatus, startupInfo.revenueStatus, startupInfo.fundingStatus, startupInfo.stage),
         declaredStage: startupInfo.stage,
         productStatus: startupInfo.productStatus,
         revenueStatus: startupInfo.revenueStatus,
