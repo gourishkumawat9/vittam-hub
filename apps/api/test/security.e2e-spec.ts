@@ -438,6 +438,21 @@ describe("Security rules (e2e)", () => {
       expect((await send("post", `/v1/connections/${connectionId}/messages`, founder, { body: "Thank you for accepting." })).status).toBe(201);
       expect((await send("post", `/v1/connections/${connectionId}/meetings`, founder, { scheduledAt: tomorrow })).status).toBe(201);
     });
+
+    it("are answered once, even when Accept and Decline arrive at the same instant", async () => {
+      const { founder } = await founderWithStartup();
+      const { investor, investorUserId } = await investorWithProfile();
+      const created = await send("post", "/v1/connections", founder, { recipientId: investorUserId, introduction: "Hello." });
+      const connectionId = created.body.data.id as string;
+
+      const answers = await Promise.all(
+        ["ACCEPT", "DECLINE"].map((action) => send("post", `/v1/connections/${connectionId}/respond`, investor, { action })),
+      );
+
+      expect(answers.map((res) => res.status).sort()).toEqual([201, 409]);
+      const landed = answers.find((res) => res.status === 201)!.body.data.status as string;
+      expect((await testDb.connection.findUniqueOrThrow({ where: { id: connectionId } })).status).toBe(landed);
+    });
   });
 
   // ─── Verification ──────────────────────────────────────────────────────
