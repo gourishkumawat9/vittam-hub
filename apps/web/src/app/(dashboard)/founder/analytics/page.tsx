@@ -62,6 +62,7 @@ function WeeklyViewsChart({ buckets }: { buckets: { label: string; count: number
   return (
     <Card className="flex flex-col gap-6">
       <PanelTitle
+        as="h2"
         icon={BarChart3}
         title="Investor views, last 12 weeks"
         right={<span className="caption-4">{total === 1 ? "1 view" : `${total} views`}</span>}
@@ -157,7 +158,7 @@ function NextStepsCard({ completion, onAddMilestone }: { completion: number; onA
   ];
   return (
     <Card className="flex flex-col gap-4">
-      <PanelTitle icon={Lightbulb} title="Get more views" />
+      <PanelTitle as="h2" icon={Lightbulb} title="Get more views" />
       <ul className="flex flex-col divide-y divide-border">
         {steps.map((step) => (
           <li key={step.label} className="py-4 first:pt-0">
