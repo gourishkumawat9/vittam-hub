@@ -7,20 +7,11 @@ import { Button, Checkbox, Dialog, Input, Select, Textarea } from "@vittamhub/ui
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
+import { MILESTONE_LABEL } from "@/lib/startup-options";
+
 import { EvidenceUpload } from "./EvidenceUpload";
 
-const MILESTONE_LABEL: Record<string, string> = {
-  IDEA_CREATED: "Idea created",
-  PROTOTYPE: "Prototype",
-  MVP: "MVP",
-  FIRST_CUSTOMER: "First customer",
-  REVENUE: "Revenue",
-  SEED_ROUND: "Seed round",
-  AWARD: "Award",
-  HIRING: "Hiring",
-  PRODUCT_LAUNCH: "Product launch",
-  OTHER: "Other",
-};
+
 const MILESTONE_OPTIONS = Object.values(MilestoneType).map((value) => ({ label: MILESTONE_LABEL[value] ?? value, value }));
 
 interface AddMilestoneDialogProps {

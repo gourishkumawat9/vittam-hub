@@ -6,7 +6,7 @@ import Link from "next/link";
 
 import { editProfileLink } from "@/lib/role-home";
 
-const ROLE_LABEL: Record<string, string> = {
+export const ROLE_LABEL: Record<string, string> = {
   FOUNDER: "Founder",
   INVESTOR: "Investor",
   MENTOR: "Mentor",
@@ -41,7 +41,7 @@ export function AccountSection({ user }: { user: User }) {
               <>
                 <Badge variant="warning">Not verified</Badge>
                 {!user.isDemo && (
-                  <Link href="/verify-email" className="font-medium text-action-ink underline-offset-2 hover:underline">
+                  <Link href="/verify-email" className="tap-target font-medium text-action-ink underline-offset-2 hover:underline">
                     Verify now
                   </Link>
                 )}

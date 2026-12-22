@@ -50,6 +50,17 @@ export const FUNDING_STATUS_LABEL: Record<string, string> = {
   PUBLIC: "Listed",
 };
 
+/** What a founder is open to raising (the wizard's "Funding types"). */
+export const FUNDING_TYPE_LABEL: Record<string, string> = {
+  BOOTSTRAPPED: "Bootstrapping",
+  GRANT: "Grants",
+  ANGEL: "Angel investment",
+  SEED: "Seed",
+  SERIES_A: "Series A",
+  SERIES_B: "Series B",
+  SERIES_C_PLUS: "Series C or later",
+};
+
 export const REGISTRATION_LABEL: Record<string, string> = {
   NOT_REGISTERED: "Not yet",
   IN_PROGRESS: "In progress",
@@ -112,6 +123,44 @@ export const LOOKING_FOR_LABEL: Record<string, string> = {
   GRANTS: "Grants and programmes",
   GOVERNMENT_SCHEMES: "Government schemes",
   CORPORATE_PARTNERSHIPS: "Corporate partnerships",
+};
+
+export const MILESTONE_LABEL: Record<string, string> = {
+  IDEA_CREATED: "Idea created",
+  PROTOTYPE: "Prototype",
+  MVP: "MVP",
+  FIRST_CUSTOMER: "First customer",
+  REVENUE: "Revenue",
+  SEED_ROUND: "Seed round",
+  AWARD: "Award",
+  HIRING: "Hiring",
+  PRODUCT_LAUNCH: "Product launch",
+  OTHER: "Other",
+};
+
+/** The files in a founder's documents and an investor's data room. */
+export const DOCUMENT_LABEL: Record<string, string> = {
+  PITCH_DECK: "Pitch deck",
+  FINANCIAL_STATEMENT: "Financials",
+  LEGAL_CONTRACT: "Legal and contracts",
+  CAP_TABLE: "Cap table",
+  DUE_DILIGENCE_REPORT: "Due diligence",
+  MEETING_NOTES: "Meeting notes",
+  INCORPORATION_CERTIFICATE: "Certificate of Incorporation",
+  PAN: "PAN",
+  GST: "GST",
+  DPIIT_RECOGNITION: "DPIIT recognition",
+  TRADEMARK: "Trademark",
+  PATENT: "Patent",
+  GOVERNMENT_ID: "Government ID",
+  DIGITAL_SIGNATURE: "Digital signature",
+  UDYAM_REGISTRATION: "Udyam (MSME) registration",
+  STUDENT_ID: "Student ID",
+  SEBI_REGISTRATION: "SEBI registration",
+  ACCREDITED_INVESTOR_CERTIFICATE: "Accredited investor certificate",
+  SCHEME_SANCTION_LETTER: "Scheme sanction letter",
+  AUTHORIZATION_LETTER: "Authorisation letter",
+  OTHER: "Other",
 };
 
 /** Turns a label map into picker options, in the map's own order. */

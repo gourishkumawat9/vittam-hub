@@ -7,21 +7,12 @@ import { useEffect, useState } from "react";
 
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PageHeader } from "@/components/dashboard/PageHeader";
-import { AccountSection } from "@/components/settings/AccountSection";
+import { AccountSection, ROLE_LABEL } from "@/components/settings/AccountSection";
 import { DeleteAccountSection } from "@/components/settings/DeleteAccountSection";
 import { PasswordSection } from "@/components/settings/PasswordSection";
 import { SessionsSection } from "@/components/settings/SessionsSection";
 import { VerificationSection } from "@/components/settings/VerificationSection";
 import { cn } from "@/lib/utils";
-
-const ROLE_LABEL: Record<string, string> = {
-  FOUNDER: "Founder",
-  INVESTOR: "Investor",
-  MENTOR: "Mentor",
-  INCUBATOR: "Incubator",
-  UNIVERSITY: "University",
-  ADMIN: "Admin",
-};
 
 /** Highlights the section the reader is looking at, so the side list doubles as a "you are here". */
 function useActiveSection(ids: string[], ready: boolean) {

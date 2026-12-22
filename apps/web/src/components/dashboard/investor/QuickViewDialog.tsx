@@ -5,9 +5,7 @@ import { Badge, Button, Dialog } from "@vittamhub/ui";
 import { formatCompactMoney } from "@vittamhub/utils";
 import Link from "next/link";
 
-function titleCase(value: string) {
-  return value.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-}
+import { INDUSTRY_LABEL, labelFor } from "@/lib/startup-options";
 
 interface QuickViewDialogProps {
   startup: StartupSearchResultItem | null;
@@ -33,7 +31,7 @@ export function QuickViewDialog({ startup, onOpenChange }: QuickViewDialogProps)
         <p className="text-sm text-text-secondary">{startup.description}</p>
 
         <div className="flex flex-wrap gap-1.5">
-          <Badge variant="brand">{titleCase(startup.industry)}</Badge>
+          <Badge variant="brand">{labelFor(INDUSTRY_LABEL, startup.industry)}</Badge>
           <Badge variant="neutral">{startup.headquarters ?? startup.location}</Badge>
           {startup.foundedYear != null && <Badge variant="neutral">Founded {startup.foundedYear}</Badge>}
           <Badge variant="neutral">{startup.teamSize} {startup.teamSize === 1 ? "person" : "people"}</Badge>

@@ -6,22 +6,7 @@ import { Bookmark, Handshake, ShieldCheck, Target } from "@vittamhub/ui/icons";
 import { formatCompactMoney, formatRelativeTime } from "@vittamhub/utils";
 
 import { VerifiedBadge } from "@/components/VerifiedBadge";
-
-function titleCase(value: string) {
-  return value.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
-const STAGE_LABEL: Record<string, string> = {
-  IDEA: "Idea",
-  VALIDATION: "Validation",
-  PROTOTYPE: "Prototype",
-  MVP: "MVP",
-  CUSTOMERS: "Early customers",
-  REVENUE: "Revenue",
-  FUNDED: "Funded",
-  SCALING: "Scaling",
-  UNICORN: "Unicorn",
-};
+import { INDUSTRY_LABEL, STAGE_LABEL, labelFor } from "@/lib/startup-options";
 
 interface DiscoverStartupCardProps {
   startup: StartupSearchResultItem;
@@ -59,8 +44,8 @@ export function DiscoverStartupCard({ startup, selectedForCompare, onToggleCompa
 
       <div className="flex flex-wrap gap-1.5">
         <VerifiedBadge status={startup.verificationStatus} />
-        <Badge variant="brand">{titleCase(startup.industry)}</Badge>
-        <Badge variant="neutral">{STAGE_LABEL[startup.stage] ?? startup.stage}</Badge>
+        <Badge variant="brand">{labelFor(INDUSTRY_LABEL, startup.industry)}</Badge>
+        <Badge variant="neutral">{labelFor(STAGE_LABEL, startup.stage)}</Badge>
         <Badge variant="neutral">{startup.headquarters ?? startup.location}</Badge>
       </div>
 

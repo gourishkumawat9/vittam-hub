@@ -13,31 +13,8 @@ import { DocumentAccessPanel } from "@/components/dashboard/founder/DocumentAcce
 import { UploadButton } from "@/components/documents/UploadButton";
 import { UploadsOffNotice } from "@/components/documents/UploadsOffNotice";
 import { openFetchedLink } from "@/lib/open-link";
+import { DOCUMENT_LABEL } from "@/lib/startup-options";
 import { cn } from "@/lib/utils";
-
-const DOCUMENT_LABELS: Record<string, string> = {
-  PITCH_DECK: "Pitch Deck",
-  FINANCIAL_STATEMENT: "Financials",
-  LEGAL_CONTRACT: "Legal / Contracts",
-  CAP_TABLE: "Cap Table",
-  DUE_DILIGENCE_REPORT: "Due Diligence",
-  MEETING_NOTES: "Meeting Notes",
-  INCORPORATION_CERTIFICATE: "Certificate of Incorporation",
-  PAN: "PAN",
-  GST: "GST",
-  DPIIT_RECOGNITION: "DPIIT Recognition",
-  TRADEMARK: "Trademark",
-  PATENT: "Patent",
-  GOVERNMENT_ID: "Government ID",
-  DIGITAL_SIGNATURE: "Digital Signature",
-  UDYAM_REGISTRATION: "Udyam (MSME) Registration",
-  STUDENT_ID: "Student ID",
-  SEBI_REGISTRATION: "SEBI Registration",
-  ACCREDITED_INVESTOR_CERTIFICATE: "Accredited Investor Certificate",
-  SCHEME_SANCTION_LETTER: "Scheme Sanction Letter",
-  AUTHORIZATION_LETTER: "Authorisation Letter",
-  OTHER: "Other",
-};
 
 const VAULT_TYPES: DocumentType[] = [
   DocumentType.PITCH_DECK,
@@ -48,7 +25,7 @@ const VAULT_TYPES: DocumentType[] = [
   DocumentType.MEETING_NOTES,
   DocumentType.OTHER,
 ];
-const TYPE_OPTIONS = VAULT_TYPES.map((value) => ({ label: DOCUMENT_LABELS[value] ?? value, value }));
+const TYPE_OPTIONS = VAULT_TYPES.map((value) => ({ label: DOCUMENT_LABEL[value] ?? value, value }));
 
 // Only these types make sense to share via the permissioned data room — legal
 // identity docs (GOVERNMENT_ID, PAN, ...) are for the automated verification
@@ -105,7 +82,7 @@ export default function FounderDocumentsPage() {
       // A failure here is announced by the app's own error message.
       await uploadDocument
         .mutateAsync({ type, fileUrl, fileName: file.name })
-        .then(() => toast({ variant: "success", title: `${DOCUMENT_LABELS[type] ?? "Document"} uploaded`, description: "It stays private until you share it." }))
+        .then(() => toast({ variant: "success", title: `${DOCUMENT_LABEL[type] ?? "Document"} uploaded`, description: "It stays private until you share it." }))
         .catch(() => undefined);
     } finally {
       setUploadingType(null);
@@ -147,7 +124,7 @@ export default function FounderDocumentsPage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {DATA_ROOM.map((slot) => {
               const doc = latestOf(slot.type);
-              const label = DOCUMENT_LABELS[slot.type] ?? slot.type;
+              const label = DOCUMENT_LABEL[slot.type] ?? slot.type;
               return (
                 // A row on phones, a tile from tablet width up.
                 <Card key={slot.type} className={cn("flex items-center gap-4 sm:flex-col sm:items-stretch", !doc && "border-dashed")}>
@@ -236,7 +213,7 @@ export default function FounderDocumentsPage() {
                     <div className="flex min-w-0 flex-col">
                       <span className="truncate body-5 text-text-primary">{doc.fileName}</span>
                       <span className="caption-5">
-                        {DOCUMENT_LABELS[doc.type] ?? doc.type} · {formatRelativeTime(doc.uploadedAt)}
+                        {DOCUMENT_LABEL[doc.type] ?? doc.type} · {formatRelativeTime(doc.uploadedAt)}
                       </span>
                     </div>
                   </div>

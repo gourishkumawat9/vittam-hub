@@ -51,83 +51,8 @@ import {
   ProfilePicturesProvider,
 } from "@/components/startups/ProfilePictures";
 import { externalHref } from "@/lib/safe-url";
-import { cn } from "@/lib/utils";
-
-function isImageUrl(url: string) {
-  return /\.(png|jpe?g|webp|gif)$/i.test(url);
-}
-
-function titleCase(value: string) {
-  return value.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
-function sentenceCase(value: string) {
-  const text = value.replace(/_/g, " ").toLowerCase();
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-const STAGE_LABEL: Record<string, string> = {
-  IDEA: "Idea",
-  VALIDATION: "Validation",
-  PROTOTYPE: "Prototype",
-  MVP: "MVP",
-  CUSTOMERS: "Early customers",
-  REVENUE: "Revenue",
-  FUNDED: "Funded",
-  SCALING: "Scaling",
-  UNICORN: "Unicorn",
-};
-
-const MILESTONE_LABEL: Record<string, string> = {
-  IDEA_CREATED: "Idea",
-  PROTOTYPE: "Prototype",
-  MVP: "MVP",
-  FIRST_CUSTOMER: "First customer",
-  REVENUE: "Revenue",
-  SEED_ROUND: "Seed round",
-  AWARD: "Award",
-  HIRING: "Hiring",
-  PRODUCT_LAUNCH: "Product launch",
-  OTHER: "Milestone",
-};
-
-const PRODUCT_LABEL: Record<string, string> = {
-  CONCEPT: "Concept",
-  PROTOTYPE: "Prototype",
-  BETA: "In beta",
-  LIVE: "Live",
-  SCALED: "Scaled",
-};
-
-const REVENUE_LABEL: Record<string, string> = {
-  NONE: "Pre-revenue",
-  PILOT: "Paid pilots",
-  FIRST_REVENUE: "First revenue",
-  RECURRING: "Recurring revenue",
-  PROFITABLE: "Profitable",
-};
-
-const FUNDING_LABEL: Record<string, string> = {
-  BOOTSTRAPPED: "Bootstrapped",
-  ANGEL: "Angel round",
-  PRE_SEED: "Pre-seed",
-  SEED: "Seed",
-  SERIES_A: "Series A",
-  SERIES_B: "Series B",
-  SERIES_C_PLUS: "Series C or later",
-  PE: "Private equity",
-};
-
-/** What a founder is open to raising (the wizard's "Funding types"). */
-const FUNDING_TYPE_LABEL: Record<string, string> = {
-  BOOTSTRAPPED: "Bootstrapping",
-  GRANT: "Grants",
-  ANGEL: "Angel investment",
-  SEED: "Seed",
-  SERIES_A: "Series A",
-  SERIES_B: "Series B",
-  SERIES_C_PLUS: "Series C or later",
-};
+import { FUNDING_STATUS_LABEL, FUNDING_TYPE_LABEL, INDUSTRY_LABEL, MILESTONE_LABEL, PRODUCT_STATUS_LABEL, REVENUE_STATUS_LABEL, STAGE_LABEL, labelFor } from "@/lib/startup-options";
+import { cn, isImageUrl } from "@/lib/utils";
 
 const TEAM_GROUPS: { title: string; categories: string[] }[] = [
   { title: "Founders", categories: ["FOUNDER", "COFOUNDER"] },
@@ -338,7 +263,7 @@ function ProfileHeader({ startup, viewer }: { startup: StartupProfile; viewer: V
           <p className="flex flex-wrap items-center gap-x-6 gap-y-2 caption-2">
             <span className="flex items-center gap-2">
               <Building2 className="h-4 w-4" aria-hidden="true" />
-              {titleCase(startup.industry)}
+              {labelFor(INDUSTRY_LABEL, startup.industry)}
               {startup.subIndustry ? ` · ${startup.subIndustry}` : ""}
             </span>
             {place && (
@@ -356,7 +281,7 @@ function ProfileHeader({ startup, viewer }: { startup: StartupProfile; viewer: V
             </span>
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="brand">{STAGE_LABEL[startup.stage] ?? startup.stage}</Badge>
+            <Badge variant="brand">{labelFor(STAGE_LABEL, startup.stage)}</Badge>
             {isVerified && <Badge variant="verified">Verified</Badge>}
             {startup.isFundraising && <Badge variant="success">Raising now</Badge>}
           </div>
@@ -429,17 +354,17 @@ function seesDealTerms(viewer: Viewer) {
 
 /** The four things an investor looks for first: stage, the raise, traction and the team. */
 function highlights(startup: StartupProfile, viewer: Viewer): Stat[] {
-  const product = startup.productStatus ? PRODUCT_LABEL[startup.productStatus] : null;
+  const product = startup.productStatus ? labelFor(PRODUCT_STATUS_LABEL, startup.productStatus) : null;
   const stats: Stat[] = [
     {
       label: "Stage",
-      value: STAGE_LABEL[startup.stage] ?? titleCase(startup.stage),
+      value: labelFor(STAGE_LABEL, startup.stage),
       hint: product ? `Product: ${product.toLowerCase()}` : undefined,
     },
   ];
 
   const raise = money(startup.funding?.currentRaiseAmount, startup.currency);
-  const openTo = (startup.funding?.fundingTypes ?? []).map((type) => FUNDING_TYPE_LABEL[type] ?? sentenceCase(type));
+  const openTo = (startup.funding?.fundingTypes ?? []).map((type) => labelFor(FUNDING_TYPE_LABEL, type));
   if (startup.isFundraising) {
     stats.push({
       label: "Raising",
@@ -456,7 +381,7 @@ function highlights(startup: StartupProfile, viewer: Viewer): Stat[] {
     stats.push({
       label: "Raising",
       value: "Not now",
-      hint: startup.fundingStatus ? FUNDING_LABEL[startup.fundingStatus] : undefined,
+      hint: startup.fundingStatus ? labelFor(FUNDING_STATUS_LABEL, startup.fundingStatus) : undefined,
     });
   }
 
@@ -468,7 +393,7 @@ function highlights(startup: StartupProfile, viewer: Viewer): Stat[] {
     null;
   const retention = percent(traction?.retentionRatePercent);
   const growth = percent(traction?.growthRatePercent);
-  const revenue = startup.revenueStatus ? REVENUE_LABEL[startup.revenueStatus] : null;
+  const revenue = startup.revenueStatus ? labelFor(REVENUE_STATUS_LABEL, startup.revenueStatus) : null;
   if (lead?.value) {
     stats.push({
       label: lead.label,
@@ -703,7 +628,7 @@ function ProductSection({ startup, viewer }: { startup: StartupProfile; viewer: 
     { href: product.demoVideoUrl, label: "Demo video", icon: PlayCircle },
     { href: product.pitchVideoUrl, label: "Pitch video", icon: Video },
   ].filter((link): link is { href: string; label: string; icon: typeof Globe } => !!link.href);
-  const status = startup.productStatus ? PRODUCT_LABEL[startup.productStatus] : null;
+  const status = startup.productStatus ? labelFor(PRODUCT_STATUS_LABEL, startup.productStatus) : null;
 
   return (
     <ProfileSection
@@ -885,7 +810,7 @@ function FundingSection({ startup, viewer }: { startup: StartupProfile; viewer: 
   const f = startup.funding;
   const currency = startup.currency;
   const raised = money(startup.fundingRaisedAmount, currency);
-  const openTo = (f?.fundingTypes ?? []).map((type) => FUNDING_TYPE_LABEL[type] ?? sentenceCase(type));
+  const openTo = (f?.fundingTypes ?? []).map((type) => labelFor(FUNDING_TYPE_LABEL, type));
   const dealTerms = seesDealTerms(viewer);
 
   return (
@@ -895,7 +820,7 @@ function FundingSection({ startup, viewer }: { startup: StartupProfile; viewer: 
       aside={startup.isFundraising ? <Badge variant="success">Raising now</Badge> : <Badge variant="neutral">Not raising now</Badge>}
     >
       <dl className="flex flex-col divide-y divide-border">
-        <Fact label="Funding so far" value={startup.fundingStatus ? FUNDING_LABEL[startup.fundingStatus] ?? titleCase(startup.fundingStatus) : null} />
+        <Fact label="Funding so far" value={labelFor(FUNDING_STATUS_LABEL, startup.fundingStatus) || null} />
         <Fact label="Raised to date" value={raised} />
         {dealTerms && (
           <>
@@ -1012,7 +937,7 @@ function MilestonesSection({ startup, viewer }: { startup: StartupProfile; viewe
             <p className="caption-2">
               {new Date(milestone.achievedAt).toLocaleDateString(undefined, { year: "numeric", month: "long" })}
               <span aria-hidden="true"> · </span>
-              <span className="font-semibold text-brand-700 dark:text-brand-300">{MILESTONE_LABEL[milestone.type] ?? sentenceCase(milestone.type)}</span>
+              <span className="font-semibold text-brand-700 dark:text-brand-300">{milestone.type === "OTHER" ? "Milestone" : labelFor(MILESTONE_LABEL, milestone.type)}</span>
             </p>
             <p className="title-3">{milestone.title}</p>
             {milestone.description && <Prose className="text-sm">{milestone.description}</Prose>}
@@ -1104,10 +1029,10 @@ function KeyFacts({ startup }: { startup: StartupProfile }) {
     <Card className="flex flex-col gap-6 p-6 sm:p-8">
       <h2 className="heading-6">Key facts</h2>
       <dl className="flex flex-col divide-y divide-border">
-        <Fact label="Industry" value={startup.subIndustry ? `${titleCase(startup.industry)} · ${startup.subIndustry}` : titleCase(startup.industry)} />
-        <Fact label="Stage" value={STAGE_LABEL[startup.stage] ?? startup.stage} />
-        <Fact label="Product" value={startup.productStatus ? (PRODUCT_LABEL[startup.productStatus] ?? titleCase(startup.productStatus)) : null} />
-        <Fact label="Revenue" value={startup.revenueStatus ? (REVENUE_LABEL[startup.revenueStatus] ?? titleCase(startup.revenueStatus)) : null} />
+        <Fact label="Industry" value={startup.subIndustry ? `${labelFor(INDUSTRY_LABEL, startup.industry)} · ${startup.subIndustry}` : labelFor(INDUSTRY_LABEL, startup.industry)} />
+        <Fact label="Stage" value={labelFor(STAGE_LABEL, startup.stage)} />
+        <Fact label="Product" value={labelFor(PRODUCT_STATUS_LABEL, startup.productStatus) || null} />
+        <Fact label="Revenue" value={labelFor(REVENUE_STATUS_LABEL, startup.revenueStatus) || null} />
         <Fact label="Company" value={registered} />
         <Fact label="DPIIT recognised" value={startup.dpiitNumber ? "Yes" : null} />
         <Fact label="Based in" value={place} />

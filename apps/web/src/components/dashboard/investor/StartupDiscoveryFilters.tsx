@@ -4,15 +4,13 @@ import { CustomerModel, Industry, type StartupSearchFilters } from "@vittamhub/t
 import { Checkbox, Input, Select, TagsInput } from "@vittamhub/ui";
 import { useState } from "react";
 
+import { INDUSTRY_LABEL, labelFor } from "@/lib/startup-options";
+
 const SORT_OPTIONS = [
   { label: "Newest first", value: "createdAt:desc" },
   { label: "Oldest first", value: "createdAt:asc" },
   { label: "Recently updated", value: "updatedAt:desc" },
 ];
-
-function titleCase(value: string) {
-  return value.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-}
 
 // A curated, commonly-searched subset of the full Industry enum — the "Advanced
 // filters" business-model row below covers B2B/B2C/marketplace instead, since
@@ -66,13 +64,13 @@ export function StartupDiscoveryFilters({ filters, onChange }: StartupDiscoveryF
             key={tag}
             type="button"
             onClick={() => toggleTag(tag)}
-            className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+            className={`tap-target rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
               (filters.industry ?? []).includes(tag)
                 ? "border-brand-primary bg-brand-100 text-brand-700"
                 : "border-border text-text-secondary hover:bg-background-secondary"
             }`}
           >
-            {titleCase(tag)}
+            {labelFor(INDUSTRY_LABEL, tag)}
           </button>
         ))}
       </div>
@@ -174,13 +172,13 @@ export function StartupDiscoveryFilters({ filters, onChange }: StartupDiscoveryF
                   key={model}
                   type="button"
                   onClick={() => toggleBusinessModel(model)}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`tap-target rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                     (filters.businessModel ?? []).includes(model)
                       ? "border-brand-primary bg-brand-100 text-brand-700"
                       : "border-border text-text-secondary hover:bg-background-secondary"
                   }`}
                 >
-                  {titleCase(model)}
+                  {model}
                 </button>
               ))}
             </div>
