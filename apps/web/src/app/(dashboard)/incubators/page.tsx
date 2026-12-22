@@ -100,7 +100,7 @@ function IncubatorsDirectoryPage({ preview }: { preview: boolean }) {
                 aria-pressed={active}
                 onClick={() => setFilters({ ...filters, kind: tab.value, page: 1 })}
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                  "tap-target rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
                   active
                     ? "border-brand-primary bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200"
                     : "border-border text-text-secondary hover:text-text-primary",

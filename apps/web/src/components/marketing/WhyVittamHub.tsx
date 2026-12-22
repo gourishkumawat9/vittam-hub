@@ -157,7 +157,7 @@ export function WhyVittamHub() {
                           </ul>
                           <Link
                             href={feature.link.href}
-                            className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-action-ink hover:underline"
+                            className="tap-target inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-action-ink hover:underline"
                           >
                             {feature.link.label}
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />

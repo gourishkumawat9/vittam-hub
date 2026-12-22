@@ -28,7 +28,7 @@ export function Checkbox({ checked, onCheckedChange, label, error, disabled }: C
           disabled={disabled}
           aria-invalid={!!error}
           className={cn(
-            "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border border-border bg-surface transition-colors",
+            "tap-target mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border border-border bg-surface transition-colors",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
             "data-[state=checked]:border-brand-primary data-[state=checked]:bg-brand-primary",
             "disabled:cursor-not-allowed disabled:opacity-50",

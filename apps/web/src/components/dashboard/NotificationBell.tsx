@@ -41,7 +41,7 @@ export function NotificationBell() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={count > 0 ? `${count} unread notifications` : "Notifications"}
-        className="relative flex h-9 w-9 items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-background-secondary hover:text-text-primary"
+        className="tap-target flex h-9 w-9 items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-background-secondary hover:text-text-primary"
       >
         <Bell className="h-4.5 w-4.5" />
         {count > 0 && (

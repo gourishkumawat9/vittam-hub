@@ -259,7 +259,7 @@ export default function FounderDashboardPage() {
               <p className="text-sm text-text-secondary">
                 Tell the VittamHub team what you need help with, and we&apos;ll aim to match you with a mentor who fits, such as a professor from an IIM or IIT or an industry expert.
               </p>
-              <Link href="/founder/mentorship" className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
+              <Link href="/founder/mentorship" className="tap-target mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
                 How mentorship works <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </Card>
@@ -269,7 +269,7 @@ export default function FounderDashboardPage() {
               <p className="text-sm text-text-secondary">
                 Investors can already find your startup in discovery. Soon you&apos;ll reach them with a connect request carrying your summary and deck.
               </p>
-              <Link href="/founder/investors" className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
+              <Link href="/founder/investors" className="tap-target mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
                 What&apos;s coming <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </Card>

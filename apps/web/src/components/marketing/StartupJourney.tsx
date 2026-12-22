@@ -96,7 +96,7 @@ function StageDetail({ stage, index, onStep }: { stage: JourneyStage; index: num
           type="button"
           onClick={() => onStep(index + 1)}
           disabled={index === total - 1}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-action-ink transition-colors hover:text-action-hover disabled:pointer-events-none disabled:opacity-40"
+          className="tap-target inline-flex items-center gap-1.5 text-sm font-semibold text-action-ink transition-colors hover:text-action-hover disabled:pointer-events-none disabled:opacity-40"
         >
           {index < total - 1 ? JOURNEY_STAGES[index + 1]!.label : "Next"}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

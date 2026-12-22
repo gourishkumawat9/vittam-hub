@@ -18,7 +18,7 @@ export function CommunitySection() {
           title="You don't have to work it out alone"
           description="Ask, share and meet other founders at your stage. The posts below are examples of what to write."
           action={
-            <Link href="/register" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-action-ink hover:underline">
+            <Link href="/register" className="tap-target inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-action-ink hover:underline">
               Join the community
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

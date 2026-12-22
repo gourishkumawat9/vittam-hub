@@ -129,7 +129,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   </div>
                   <ToastPrimitive.Close
                     aria-label="Dismiss notification"
-                    className="shrink-0 rounded p-1 text-text-secondary transition-colors hover:bg-background-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                    className="tap-target shrink-0 rounded p-1 text-text-secondary transition-colors hover:bg-background-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                   >
                     <X className="h-4 w-4" />
                   </ToastPrimitive.Close>

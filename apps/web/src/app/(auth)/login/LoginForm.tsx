@@ -147,7 +147,7 @@ export function LoginForm({ signedIn }: { signedIn: SessionHint | null }) {
                 name="rememberMe"
                 render={({ field }) => <Checkbox checked={field.value ?? false} onCheckedChange={field.onChange} label="Remember me" />}
               />
-              <Link href="/forgot-password" className="text-sm font-medium text-action-ink hover:underline">
+              <Link href="/forgot-password" className="tap-target text-sm font-medium text-action-ink hover:underline">
                 Forgot password?
               </Link>
             </div>

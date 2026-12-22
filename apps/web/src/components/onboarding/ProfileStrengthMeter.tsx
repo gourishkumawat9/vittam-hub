@@ -104,7 +104,7 @@ export function ProfileStrengthPanel({
                     <button
                       type="button"
                       onClick={() => onOpenStep(question.step)}
-                      className="flex w-full items-center justify-between gap-2 rounded-button px-2 py-1.5 text-left text-xs text-text-secondary transition-colors hover:bg-surface hover:text-text-primary"
+                      className="flex w-full items-center justify-between gap-2 rounded-button px-2 py-3.5 text-left text-xs lg:py-1.5 text-text-secondary transition-colors hover:bg-surface hover:text-text-primary"
                     >
                       {question.label}
                       <ArrowRight className="h-3.5 w-3.5 shrink-0 text-action-ink" aria-hidden="true" />

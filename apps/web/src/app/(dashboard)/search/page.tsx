@@ -155,7 +155,7 @@ function SearchContent() {
                     aria-pressed={active}
                     onClick={() => setOnly(chip.id)}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                      "tap-target inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
                       active
                         ? "border-brand-primary bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200"
                         : "border-border text-text-secondary hover:text-text-primary",

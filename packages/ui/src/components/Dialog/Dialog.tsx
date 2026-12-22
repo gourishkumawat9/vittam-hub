@@ -38,7 +38,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
             </div>
             <RadixDialog.Close
               aria-label="Close"
-              className="shrink-0 rounded-full p-1 text-text-secondary hover:bg-background-secondary"
+              className="tap-target shrink-0 rounded-full p-1 text-text-secondary hover:bg-background-secondary"
             >
               <X className="h-4 w-4" />
             </RadixDialog.Close>

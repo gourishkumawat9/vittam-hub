@@ -21,7 +21,7 @@ import { Suspense, useState } from "react";
 import { CardGridSkeleton } from "@/components/dashboard/CardGridSkeleton";
 import { ListRowsSkeleton } from "@/components/dashboard/ListRowsSkeleton";
 import { PageHeader, PanelTitle } from "@/components/dashboard/PageHeader";
-import { INDUSTRY_LABEL, STAGE_LABEL } from "@/lib/startup-options";
+import { INDUSTRY_LABEL, STAGE_LABEL, labelFor } from "@/lib/startup-options";
 import { cn } from "@/lib/utils";
 
 const UNGROUPED_LABEL = "Not in a list";
@@ -49,14 +49,12 @@ const TRIGGER_TYPE_OPTIONS = Object.values(WatchlistTriggerType)
   .filter((value) => !NOT_YET_AUTOMATED.has(value))
   .map((value) => ({ label: TRIGGER_LABEL[value] ?? value, value }));
 const TRUST_BAND_OPTIONS = ["BRONZE", "SILVER", "GOLD", "PLATINUM"].map((value) => ({ label: value.charAt(0) + value.slice(1).toLowerCase(), value }));
-const titleCase = (value: string) => value.charAt(0) + value.slice(1).toLowerCase();
-
 /** An existing alert as a sentence: "When its trust band reaches Gold". */
 function describeTrigger(trigger: { type: string; thresholdAmount: number | null; thresholdBand: string | null }) {
   if (trigger.type === "REVENUE_ABOVE" && trigger.thresholdAmount != null) {
     return `When its monthly revenue passes ₹${Number(trigger.thresholdAmount).toLocaleString("en-IN")}`;
   }
-  if (trigger.type === "TRUST_BAND_REACHES" && trigger.thresholdBand) return `When its trust band reaches ${titleCase(trigger.thresholdBand)}`;
+  if (trigger.type === "TRUST_BAND_REACHES" && trigger.thresholdBand) return `When its trust band reaches ${labelFor({}, trigger.thresholdBand)}`;
   const label = TRIGGER_LABEL[trigger.type] ?? trigger.type;
   return `When it ${label.charAt(0).toLowerCase()}${label.slice(1)}`;
 }
@@ -192,7 +190,7 @@ function WatchlistCard({ follow }: { follow: StartupFollowWithStartup }) {
             onBlur={() => {
               if (listName !== (follow.listName ?? "")) updateEntry.mutate({ startupId: startup.id, input: { listName } });
             }}
-            className="rounded-button border border-transparent bg-surface px-2.5 py-1.5 text-sm text-text-primary placeholder:text-text-secondary focus:border-brand-primary focus:outline-none"
+            className="rounded-button border border-transparent bg-surface px-2.5 py-1.5 text-base text-text-primary sm:text-sm placeholder:text-text-secondary focus:border-brand-primary focus:outline-none"
           />
         </label>
         <label className="flex flex-col gap-1">
@@ -205,7 +203,7 @@ function WatchlistCard({ follow }: { follow: StartupFollowWithStartup }) {
             onBlur={() => {
               if (notes !== (follow.notes ?? "")) updateEntry.mutate({ startupId: startup.id, input: { notes } });
             }}
-            className="resize-none rounded-button border border-transparent bg-surface px-2.5 py-1.5 text-sm text-text-primary placeholder:text-text-secondary focus:border-brand-primary focus:outline-none"
+            className="resize-none rounded-button border border-transparent bg-surface px-2.5 py-1.5 text-base text-text-primary sm:text-sm placeholder:text-text-secondary focus:border-brand-primary focus:outline-none"
           />
         </label>
       </div>

@@ -44,7 +44,7 @@ export function NavBar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-content items-center justify-between px-6">
-        <Link href="/" className="shrink-0" aria-label="VittamHub home">
+        <Link href="/" className="tap-target shrink-0" aria-label="VittamHub home">
           {/* 44px inside a 64px bar left the mark filling ~70% of the nav and
               dominating the viewport on phones. 28/32px reads as a confident
               brand mark rather than a splash screen. */}
@@ -104,7 +104,7 @@ export function NavBar() {
           {!mobileOpen && (
             <Link
               href={user ? roleHome(user.role) : "/register"}
-              className="whitespace-nowrap rounded-button bg-action px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-action-hover"
+              className="tap-target whitespace-nowrap rounded-button bg-action px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-action-hover"
             >
               {user ? "Dashboard" : "Get started"}
             </Link>

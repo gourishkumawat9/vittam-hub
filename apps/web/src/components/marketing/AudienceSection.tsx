@@ -94,7 +94,7 @@ export function AudienceSection() {
                     {audience.cta.label}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
-                  <Link href={audience.more} className="text-sm font-semibold text-action-ink hover:underline">
+                  <Link href={audience.more} className="tap-target text-sm font-semibold text-action-ink hover:underline">
                     Learn more<span className="sr-only"> {audience.eyebrow.toLowerCase()}</span>
                   </Link>
                 </div>

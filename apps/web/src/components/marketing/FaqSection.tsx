@@ -25,7 +25,7 @@ export function FaqSection() {
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">FAQ</span>
           <h2 className="font-display text-3xl font-medium tracking-tight text-text-primary sm:text-4xl">Questions founders ask</h2>
           <p className="text-text-secondary">How VittamHub works today, in plain words. Anything else is easier to see from the inside.</p>
-          <Link href="/register" className="mt-2 w-fit text-sm font-semibold text-action-ink hover:underline">
+          <Link href="/register" className="tap-target mt-2 w-fit text-sm font-semibold text-action-ink hover:underline">
             Create a free account →
           </Link>
         </motion.div>

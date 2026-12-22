@@ -66,7 +66,7 @@ export function AuthShell({ children, variant = "narrow", cardClassName }: AuthS
       </aside>
 
       <main className="flex min-w-0 flex-col items-center justify-center px-4 py-8 sm:px-8 sm:py-12">
-        <Link href="/" className={cn("mb-6 sm:mb-8", wide ? "xl:hidden" : "lg:hidden")} aria-label="VittamHub home">
+        <Link href="/" className={cn("tap-target mb-6 sm:mb-8", wide ? "xl:hidden" : "lg:hidden")} aria-label="VittamHub home">
           <Logo />
         </Link>
         <div className={cn("w-full", wide ? "max-w-4xl" : "max-w-sm")}>

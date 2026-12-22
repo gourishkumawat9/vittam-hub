@@ -101,7 +101,7 @@ export function ChoiceChips<T extends string>({
               title={option.hint}
               onClick={() => onChange(option.value)}
               className={cn(
-                "rounded-full border px-3.5 py-1.5 text-sm transition-colors duration-200 ease-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-1",
+                "tap-target rounded-full border px-3.5 py-1.5 text-sm transition-colors duration-200 ease-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-1",
                 isSelected
                   ? "border-brand-700 bg-brand-700 font-semibold text-white"
                   : "border-border bg-surface text-text-primary hover:border-brand-300 hover:bg-background-secondary",

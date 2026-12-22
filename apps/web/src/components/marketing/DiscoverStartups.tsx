@@ -53,7 +53,7 @@ export function DiscoverStartups() {
           title="What your startup could look like here"
           description="These five are made up, to show what a profile says at each stage. Real founders are just starting to join."
           action={
-            <Link href="/register?role=founder" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-action-ink hover:underline">
+            <Link href="/register?role=founder" className="tap-target inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-action-ink hover:underline">
               Create yours
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

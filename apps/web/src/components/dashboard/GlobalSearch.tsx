@@ -89,7 +89,7 @@ export function GlobalSearch() {
           }}
           aria-label={foundersOnly ? "Search startups" : "Search startups, investors, mentors, incubators and universities"}
           placeholder={foundersOnly ? "Search startups…" : "Search startups, investors, mentors…"}
-          className="w-full bg-transparent text-sm text-text-primary placeholder:text-text-secondary focus:outline-none"
+          className="w-full bg-transparent text-base text-text-primary sm:text-sm placeholder:text-text-secondary focus:outline-none"
         />
         {shortcutHint && !query && (
           <kbd

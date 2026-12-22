@@ -140,6 +140,19 @@
 
   /* The one link style: action colour, underlined on hover. */
   .link-action { @apply font-semibold text-action-ink underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:underline; }
+
+  /*
+   * Grows a small control's touch area to 44px on touch screens without
+   * changing how it looks (docs/02-design-system.md, "Phones").
+   */
+  .tap-target { @apply relative; }
+  @media (pointer: coarse) {
+    .tap-target::after {
+      @apply absolute left-1/2 top-1/2 h-full min-h-11 w-full min-w-11 -translate-x-1/2 -translate-y-1/2;
+      content: "";
+    }
+  }
+
   .title-1 { @apply font-heading text-xl font-medium text-text-primary; }
   .title-2 { @apply font-heading text-lg font-medium text-text-primary; }
   .title-3 { @apply font-heading text-base font-semibold text-text-primary; }
