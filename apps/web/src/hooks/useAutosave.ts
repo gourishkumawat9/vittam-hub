@@ -11,6 +11,14 @@ export type { AutosaveStatus };
 const DEBOUNCE_MS = 800;
 
 /**
+ * What the person has answered, for telling an edit from no edit. Opening a
+ * step fills every unanswered field with "", which is not a change; counting
+ * it as one told founders their live profile had unsaved changes when they
+ * had only looked at it.
+ */
+export const answersKey = (data: unknown) => JSON.stringify(data, (_key, value) => (value === "" || value === null ? undefined : value));
+
+/**
  * Debounces a section's form values into the onboarding draft autosave
  * endpoint — every wizard step wires this to its react-hook-form `watch()`.
  *
@@ -65,12 +73,12 @@ export function useAutosave(section: OnboardingDraftSection, step: number, data:
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally keyed on serialized data, not the object identity
-  }, [JSON.stringify(data)]);
+  }, [answersKey(data)]);
 
   // Always flush this step's values when it unmounts — deliberately NOT
   // conditional on there being a pending debounced change.
   //
-  // The save effect above is keyed on JSON.stringify(data) and skips its first
+  // The save effect above is keyed on the answers and skips its first
   // run, so a step whose values the user never altered produced no change and
   // was therefore never persisted at all. That silently broke publishing for
   // anyone who accepted a step's defaults — most often Team, whose defaults
