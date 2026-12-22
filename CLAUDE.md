@@ -91,6 +91,12 @@ Don't add new features outside the six areas without the owner asking.
 
 **Public site (November 2026)**: the owner asked for the website to show only what is being worked on now: founders, investors, mentors and the community. The home product tour has four features (startup profile, mentorship, community, and investor connect marked "Opening soon"), and the menu is one flat list (Founders, Mentors, Investors, How it works, Community, About) with "Get started" always in the bar, on phones too; the ecosystem diagram, the Discover and Ecosystem menus, the pricing page (`/pricing` redirects to `/`, not permanently) and Trust Score, Startup Passport, verification and timeline cards are gone from the marketing pages. Incubator and university pages stay, linked from the footer only.
 
+## 12. Working rules for code (December 2026, owner's request)
+
+**Read `.claude/napkin.md` first.** It is the short list of mistakes already made here and what to do instead (the format is [Napkin](https://github.com/blader/napkin)'s). Add a line when you learn something that will come up again, merge or remove stale ones, and keep each section to ten.
+
+**Write the least code that fully does the job** (condensed from [Ponytail](https://github.com/DietrichGebert/ponytail)). Read every file the change touches first, then stop at the first of these that works: it doesn't need to exist; it is already in this codebase; the language or the browser does it; an installed package does it; one line does it; only then write the minimum. Fix a bug where every caller passes, not in the one place it was reported. Delete before adding, and no layer for a second case that doesn't exist yet. Non-trivial logic leaves one small test that fails without it. Never trim input checks, error handling that prevents lost data, security, accessibility, or anything the owner asked for.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
