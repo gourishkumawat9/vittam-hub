@@ -33,6 +33,9 @@ export interface RequestMeta {
   rememberMe?: boolean;
 }
 
+/** What a suspended account (modules/admin) is told when it tries to sign in. */
+export const ACCOUNT_SUSPENDED = "This account has been suspended. Write to the VittamHub team if you think this is a mistake.";
+
 const MFA_CHALLENGE_TTL = "5m";
 const MFA_CHALLENGE_PURPOSE = "mfa_challenge";
 
@@ -127,6 +130,8 @@ export class AuthService {
     if (!user?.passwordHash || user.deletedAt || !passwordMatches) {
       throw new UnauthorizedException("Invalid email or password");
     }
+    // Said only after the right password, so it tells a stranger nothing.
+    if (user.suspendedAt) throw new ForbiddenException(ACCOUNT_SUSPENDED);
 
     if (user.twoFactorEnabled) {
       return { mfaRequired: true as const, challengeToken: this.signMfaChallenge(user.id, meta.rememberMe ?? false) };
@@ -144,6 +149,7 @@ export class AuthService {
 
     const user = await this.prisma.user.findUniqueOrThrow({ where: { id: challenge.userId } });
     if (user.deletedAt) throw new UnauthorizedException("Invalid or expired code");
+    if (user.suspendedAt) throw new ForbiddenException(ACCOUNT_SUSPENDED);
     // "Remember me" was ticked on the first step; it used to be forgotten by the second.
     const session = await this.issueSession(user.id, user.email, user.role, { ...meta, rememberMe: challenge.rememberMe });
     await this.recordLogin(user, meta);
@@ -232,6 +238,7 @@ export class AuthService {
 
   private assertOAuthAllowed(user: User): void {
     if (user.deletedAt) throw new OAuthSignInException("oauth_closed", "This account is no longer available");
+    if (user.suspendedAt) throw new OAuthSignInException("oauth_suspended", ACCOUNT_SUSPENDED);
     // Demo accounts are shared and sign in with the demo password only.
     if (user.isDemo) throw new OAuthSignInException("oauth_failed", "This account can't be signed in to this way");
   }
@@ -294,7 +301,7 @@ export class AuthService {
 
     const tokenHash = this.hashToken(rawRefreshToken);
     let stored = await this.prisma.refreshToken.findUnique({ where: { tokenHash }, include: { user: true } });
-    if (!stored || stored.expiresAt < new Date() || stored.user.deletedAt) throw expired();
+    if (!stored || stored.expiresAt < new Date() || stored.user.deletedAt || stored.user.suspendedAt) throw expired();
 
     const { user } = stored;
 

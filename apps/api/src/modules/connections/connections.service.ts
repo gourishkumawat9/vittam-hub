@@ -83,8 +83,8 @@ export class ConnectionsService {
 
     const recipient = await this.prisma.user.findUnique({ where: { id: input.recipientId } });
     // A demo account and a real one never interact (common/demo/demo-scope.ts); "not found" so neither side can probe the other.
-    // A deleted account is "not found" too, so a request (and a slot of the monthly limit) is never spent on nobody.
-    if (!recipient || recipient.deletedAt || !(await inSameSandbox(this.prisma, requesterId, recipient.id))) {
+    // A deleted or suspended account is "not found" too, so a request (and a slot of the monthly limit) is never spent on nobody.
+    if (!recipient || recipient.deletedAt || recipient.suspendedAt || !(await inSameSandbox(this.prisma, requesterId, recipient.id))) {
       throw new NotFoundException("Investor not found");
     }
     if (recipient.role !== "INVESTOR") {

@@ -24,3 +24,5 @@ services:
       # from the old Railway service. Never commit real values.
       # Optional: DEMO_ACCOUNTS_PASSWORD (12+ characters) turns on the demo
       # logins; delete it to turn them off. See docs/demo-accounts.md.
+      # ADMIN_EMAILS: the address(es) allowed into the admin panel, set in the
+      # dashboard only. Unset = nobody. See docs/15-admin-panel.md.

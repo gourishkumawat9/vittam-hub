@@ -46,13 +46,13 @@ describe("JwtStrategy.validate", () => {
         userId: USER_ID,
         revokedAt: null,
         expiresAt: { gt: expect.any(Date) },
-        user: { deletedAt: null },
+        user: { deletedAt: null, suspendedAt: null },
       },
       select: { user: { select: { email: true, role: true } } },
     });
   });
 
-  it("rejects a token whose sign-in has ended (signed out, password changed, session revoked, account deleted)", async () => {
+  it("rejects a token whose sign-in has ended (signed out, password changed, session revoked, account deleted or suspended)", async () => {
     const { strategy, prisma } = setup();
     prisma.refreshToken.findFirst.mockResolvedValue(null);
 
