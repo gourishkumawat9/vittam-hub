@@ -1,6 +1,6 @@
 "use client";
 
-import { getApiStatus, subscribeApiStatus, type ApiStatus } from "@vittamhub/api-client";
+import { getApiBaseUrl, getApiStatus, subscribeApiStatus, type ApiStatus } from "@vittamhub/api-client";
 import { Button } from "@vittamhub/ui";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -14,6 +14,20 @@ import { cn } from "@/lib/utils";
 /** Pages that render fully without the API, so a slow API is no reason to cover them. */
 const STATIC_PATHS = new Set(["/", "/about", "/privacy", "/terms", "/unavailable"]);
 const isStaticPath = (pathname: string) => STATIC_PATHS.has(pathname) || pathname.startsWith("/for/");
+
+let warmedUp = false;
+
+/**
+ * Starts waking the API the moment anyone opens the site, without waiting
+ * for an answer. Someone reading the home page then usually finds the API
+ * already awake by the time they click Log in, instead of meeting the
+ * "Waking up" screen. /ping touches neither the database nor Redis.
+ */
+function warmUpApi() {
+  if (warmedUp) return;
+  warmedUp = true;
+  fetch(`${getApiBaseUrl()}/ping`, { cache: "no-store", mode: "no-cors", keepalive: true }).catch(() => undefined);
+}
 
 /**
  * Covers the page while the API is waking up (the free host sleeps after 15
@@ -29,6 +43,7 @@ export function ApiStatusOverlay() {
   const covering = status !== "ok" && !isStaticPath(pathname);
 
   useEffect(() => subscribeApiStatus(setStatus), []);
+  useEffect(warmUpApi, []);
   useEffect(() => {
     if (covering) setShown(status);
   }, [covering, status]);
