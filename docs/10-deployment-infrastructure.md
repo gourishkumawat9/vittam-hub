@@ -30,7 +30,7 @@ jobs:
 ```
 
 - **Every PR**: lint + typecheck + unit tests + build, gated before merge
-- **`main` merge → Vercel** auto-deploys `apps/web` (preview deploys already happen per-PR automatically via Vercel's GitHub integration once the project is linked)
+- **`main` merge → website: not automatic.** The Vercel project isn't connected to this repository, so publish `apps/web` by hand after merging, with `vercel --prod --yes` from the repo root. Connecting it (Vercel → vittamhub-web → Settings → Git) would publish every merge and give each pull request a preview
 - **`main` merge → API**: build `infra/docker/api.Dockerfile`, push to the registry, deploy to the PaaS, run `pnpm db:deploy` (Prisma migrate deploy) against production *before* the new API version receives traffic — migrations must be backward-compatible with the previous API version during the deploy window (additive changes first, remove-old-column in a follow-up deploy)
 
 ## File storage setup (Cloudflare R2)

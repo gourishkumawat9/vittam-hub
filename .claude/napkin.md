@@ -33,8 +33,8 @@ Read this before working here. It is a list of rules, not a diary: most importan
 
 ## Tools
 
-1. **[2026-12-22] Merging to `main` puts the change live on the website and the API.**
-   Do instead: work on a branch, open a pull request, and wait for the owner's yes.
+1. **[2026-12-23] Merging to `main` updates only the API (Render).** Vercel is not connected to this repository, so the website keeps its old version until it is published by hand.
+   Do instead: wait for the owner's yes, merge, then publish the website from the same commit: `vercel --prod --yes` from the repo root, or the Vercel connector's `create_deployment` (project `vittamhub-web`, target `production`, GitHub `main` at that commit). Then look for a changed word on vittamhub.com.
 2. **[2026-12-22] Several pull requests are often open on the same files.**
    Do instead: before pushing, test each open one with `git merge-tree --write-tree --name-only HEAD <its branch>`.
 3. **[2026-12-22] `graphify` isn't installed in cloud sessions, and its hooks point at a path on a Mac.**
