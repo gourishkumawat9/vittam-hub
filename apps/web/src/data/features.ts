@@ -43,23 +43,9 @@ export const PLATFORM_FEATURES: PlatformFeature[] = [
     image: PRODUCT_SHOTS.startupProfile,
   },
   {
-    id: "investors",
-    title: "Investor connect",
-    description: "Investors can already find your startup in discovery. Soon you'll find them by stage, industry and cheque size, and reach them with a connect request, not a cold email.",
-    icon: Handshake,
-    soon: foundersCanSee(UserRole.INVESTOR) ? undefined : "Opening soon",
-    points: [
-      "Investors ranked by how well their stage, industry and ticket size fit you",
-      "A connect request carries your summary, your raise and, if you like, your deck",
-      "Chat, documents and meetings open once the investor accepts",
-    ],
-    link: { label: "How it works for founders", href: "/for/founders" },
-    image: PRODUCT_SHOTS.founderInvestors,
-  },
-  {
     id: "mentorship",
     title: "Mentorship",
-    description: "Tell the VittamHub team what you need help with, and we match you with a mentor, such as a professor from an IIM or IIT or an industry expert.",
+    description: "Tell the VittamHub team what you need help with, and we aim to match you with a mentor who fits, such as a professor from an IIM or IIT or an industry expert.",
     icon: GraduationCap,
     points: [
       "Write to us from your dashboard: your stage and sector are filled in, you add the question",
@@ -81,5 +67,19 @@ export const PLATFORM_FEATURES: PlatformFeature[] = [
     ],
     link: { label: "Join the community", href: "/register" },
     image: PRODUCT_SHOTS.communityFeed,
+  },
+  {
+    id: "investors",
+    title: "Investor connect",
+    description: "Investors can already find your startup in discovery. Soon you'll find them by stage, industry and cheque size, and reach them with a connect request, not a cold email.",
+    icon: Handshake,
+    soon: foundersCanSee(UserRole.INVESTOR) ? undefined : "Opening soon",
+    points: [
+      "Investors ranked by how well their stage, industry and ticket size fit you",
+      "A connect request carries your summary, your raise and, if you like, your deck",
+      "Chat, documents and meetings open once the investor accepts",
+    ],
+    link: { label: "How it works for founders", href: "/for/founders" },
+    image: PRODUCT_SHOTS.founderInvestors,
   },
 ];

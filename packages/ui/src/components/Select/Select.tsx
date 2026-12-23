@@ -46,7 +46,7 @@ export function Select({ label, hint, error, placeholder = "Select…", options,
           id={id}
           aria-invalid={!!error}
           className={cn(
-            "flex h-11 w-full items-center justify-between rounded-input border border-border bg-surface px-4 text-sm text-text-primary transition-colors",
+            "flex h-11 w-full items-center justify-between rounded-input border border-border bg-surface px-4 text-base text-text-primary sm:text-sm transition-colors",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:border-brand-primary",
             "disabled:cursor-not-allowed disabled:opacity-50 data-[placeholder]:text-text-secondary",
             error && "border-danger-600 focus-visible:ring-danger-600",
@@ -68,7 +68,7 @@ export function Select({ label, hint, error, placeholder = "Select…", options,
                 <RadixSelect.Item
                   key={option.value}
                   value={option.value}
-                  className="flex cursor-pointer items-center justify-between rounded-sm px-3 py-2 text-sm text-text-primary outline-none data-[highlighted]:bg-background-secondary"
+                  className="flex cursor-pointer items-center justify-between rounded-sm px-3 py-3 text-base text-text-primary outline-none sm:py-2 sm:text-sm data-[highlighted]:bg-background-secondary"
                 >
                   <RadixSelect.ItemText>{option.label}</RadixSelect.ItemText>
                   <RadixSelect.ItemIndicator>

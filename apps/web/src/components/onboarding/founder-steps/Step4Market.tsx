@@ -10,9 +10,9 @@ import { useAutosave } from "@/hooks/useAutosave";
 import { useOnboardingStore } from "@/store/onboarding-store";
 
 import { WizardNav } from "../WizardNav";
-import { StepHeader } from "../fields";
+import { ChoiceChips, StepHeader } from "../fields";
 
-const CUSTOMER_MODEL_OPTIONS = Object.values(CustomerModel);
+const CUSTOMER_MODEL_OPTIONS = Object.values(CustomerModel).map((value) => ({ value, label: value }));
 
 interface StepProps {
   defaultValues?: Partial<MarketStepInput>;
@@ -67,25 +67,7 @@ export function Step4Market({ defaultValues, onNext, onBack }: StepProps) {
 
       <Input label="Primary customer" hint="Who specifically buys or uses your product" {...register("primaryCustomer")} />
 
-      <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium text-text-primary">Customer model</span>
-        <div className="flex flex-wrap gap-2">
-          {CUSTOMER_MODEL_OPTIONS.map((model) => (
-            <button
-              key={model}
-              type="button"
-              onClick={() => toggleCustomerModel(model)}
-              className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                (values.customerModel ?? []).includes(model)
-                  ? "border-brand-primary bg-brand-100 text-brand-700"
-                  : "border-border text-text-secondary hover:bg-background-secondary"
-              }`}
-            >
-              {model}
-            </button>
-          ))}
-        </div>
-      </div>
+      <ChoiceChips label="Customer model" multiple options={CUSTOMER_MODEL_OPTIONS} value={values.customerModel} onChange={toggleCustomerModel} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Input label="TAM (₹)" type="number" {...register("tamAmount")} />
@@ -99,7 +81,7 @@ export function Step4Market({ defaultValues, onNext, onBack }: StepProps) {
           <button
             type="button"
             onClick={() => personas.append({ name: "", description: "" })}
-            className="flex items-center gap-1 text-sm font-medium text-brand-primary"
+            className="flex items-center gap-1 text-sm font-medium text-action-ink"
           >
             <Plus className="h-3.5 w-3.5" /> Add persona
           </button>
@@ -123,7 +105,7 @@ export function Step4Market({ defaultValues, onNext, onBack }: StepProps) {
           <button
             type="button"
             onClick={() => competitors.append({ name: "", differentiator: "" })}
-            className="flex items-center gap-1 text-sm font-medium text-brand-primary"
+            className="flex items-center gap-1 text-sm font-medium text-action-ink"
           >
             <Plus className="h-3.5 w-3.5" /> Add competitor
           </button>

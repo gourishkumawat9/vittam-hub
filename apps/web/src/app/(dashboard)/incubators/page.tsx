@@ -100,7 +100,7 @@ function IncubatorsDirectoryPage({ preview }: { preview: boolean }) {
                 aria-pressed={active}
                 onClick={() => setFilters({ ...filters, kind: tab.value, page: 1 })}
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                  "tap-target rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
                   active
                     ? "border-brand-primary bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200"
                     : "border-border text-text-secondary hover:text-text-primary",
@@ -174,7 +174,7 @@ function IncubatorsDirectoryPage({ preview }: { preview: boolean }) {
                   )}
 
                   <div className="mt-auto flex items-center justify-end border-t border-border pt-4">
-                    <span className="flex items-center gap-1 text-sm font-semibold text-brand-primary">
+                    <span className="flex items-center gap-1 text-sm font-semibold text-action-ink">
                       View programmes <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
                   </div>

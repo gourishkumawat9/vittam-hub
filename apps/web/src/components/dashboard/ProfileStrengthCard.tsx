@@ -54,7 +54,7 @@ export function ProfileStrengthCard({ className }: { className?: string }) {
               <li key={question.key}>
                 <Link
                   href={questionHref(user.role, question.step)}
-                  className="flex w-full items-center justify-between gap-4 rounded-button px-2 py-1.5 text-left text-xs text-text-primary transition-colors hover:bg-action-soft hover:text-action-ink"
+                  className="flex w-full items-center justify-between gap-4 rounded-button px-2 py-3.5 text-left text-xs text-text-primary transition-colors lg:py-1.5 hover:bg-action-soft hover:text-action-ink"
                 >
                   {question.label}
                   <ArrowRight className="h-3.5 w-3.5 shrink-0 text-action-ink" aria-hidden="true" />

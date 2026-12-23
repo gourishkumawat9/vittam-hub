@@ -36,7 +36,7 @@ export function RadioCardGroup({ options, value, onChange, multiple = false, col
   }[columns];
 
   return (
-    <div role={multiple ? "group" : "radiogroup"} className={cn("grid gap-4", columnClass)}>
+    <div role={multiple ? "group" : "radiogroup"} className={cn("grid gap-2 sm:gap-4", columnClass)}>
       {options.map((option) => {
         const isSelected = selectedValues.includes(option.value);
         return (
@@ -48,26 +48,29 @@ export function RadioCardGroup({ options, value, onChange, multiple = false, col
             name={name}
             onClick={() => onChange(option.value)}
             className={cn(
-              "flex flex-col items-start gap-4 rounded-card border-2 bg-surface p-6 text-left shadow-sm transition-all hover:shadow-md",
+              // A compact row on a phone, so a long list stays on about one screen; a card from there up.
+              "relative flex items-start gap-4 rounded-card border-2 bg-surface p-4 text-left shadow-sm transition-all hover:shadow-md sm:flex-col sm:p-6",
               isSelected ? "border-brand-primary ring-2 ring-brand-primary/20" : "border-border",
             )}
           >
-            <div className="flex w-full items-start justify-between">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-xl">
-                {option.icon ? <option.icon className="h-5 w-5 text-brand-700" aria-hidden="true" /> : option.emoji}
-              </div>
-              {isSelected ? (
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-primary">
-                  <Check className="h-3.5 w-3.5 text-white" />
+            {(option.icon || option.emoji) && (
+              <span className="shrink-0 text-xl text-brand-700 dark:text-brand-300">
+                {option.icon ? <option.icon className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" /> : option.emoji}
+              </span>
+            )}
+            {isSelected ? (
+              <span className="absolute right-4 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-brand-primary">
+                <Check className="h-3.5 w-3.5 text-white" />
+              </span>
+            ) : (
+              option.badge && (
+                <span className="absolute right-4 top-4 rounded-md border border-border bg-background-secondary px-2 py-0.5 text-xs font-medium text-text-secondary">
+                  {option.badge}
                 </span>
-              ) : (
-                option.badge && (
-                  <span className="rounded-md border border-border bg-background-secondary px-2 py-0.5 text-xs font-medium text-text-secondary">{option.badge}</span>
-                )
-              )}
-            </div>
+              )
+            )}
 
-            <div>
+            <div className={cn("min-w-0", option.badge && "max-sm:pr-20")}>
               <h3 className="font-heading text-base font-semibold text-text-primary">{option.title}</h3>
               {option.description && <p className="mt-1 text-sm text-text-secondary">{option.description}</p>}
             </div>

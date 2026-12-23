@@ -6,12 +6,13 @@ import { Input, TagsInput, Textarea } from "@vittamhub/ui";
 import { Controller, useForm } from "react-hook-form";
 
 import { useAutosave } from "@/hooks/useAutosave";
+import { FUNDING_TYPE_LABEL, labelFor } from "@/lib/startup-options";
 import { useOnboardingStore } from "@/store/onboarding-store";
 
 import { WizardNav } from "../WizardNav";
-import { StepHeader } from "../fields";
+import { ChoiceChips, StepHeader } from "../fields";
 
-const FUNDING_TYPE_OPTIONS = Object.values(FundingType);
+const FUNDING_TYPE_OPTIONS = Object.values(FundingType).map((value) => ({ value, label: labelFor(FUNDING_TYPE_LABEL, value) }));
 
 interface StepProps {
   defaultValues?: Partial<FundingStepInput>;
@@ -44,25 +45,7 @@ export function Step7Funding({ defaultValues, onNext, onBack }: StepProps) {
     <form onSubmit={onSubmit} className="flex flex-col gap-8">
       <StepHeader optional title="Funding" description="What you have raised before and what you are raising now. Share only what you are comfortable with." />
 
-      <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium text-text-primary">Funding types</span>
-        <div className="flex flex-wrap gap-2">
-          {FUNDING_TYPE_OPTIONS.map((type) => (
-            <button
-              key={type}
-              type="button"
-              onClick={() => toggleFundingType(type)}
-              className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                (values.fundingTypes ?? []).includes(type)
-                  ? "border-brand-primary bg-brand-100 text-brand-700"
-                  : "border-border text-text-secondary hover:bg-background-secondary"
-              }`}
-            >
-              {type.replace(/_/g, " ")}
-            </button>
-          ))}
-        </div>
-      </div>
+      <ChoiceChips label="Funding types" multiple options={FUNDING_TYPE_OPTIONS} value={values.fundingTypes} onChange={toggleFundingType} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Input label="Current raise (₹)" type="number" {...register("currentRaiseAmount")} />

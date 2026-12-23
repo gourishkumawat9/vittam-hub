@@ -33,7 +33,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(({ src, name, siz
   <RadixAvatar.Root ref={ref} className={cn(avatarVariants({ size, className }))}>
     <RadixAvatar.Image src={src ?? undefined} alt={name} className="h-full w-full object-cover" />
     <RadixAvatar.Fallback
-      className="flex h-full w-full items-center justify-center font-medium text-brand-700"
+      className="flex h-full w-full items-center justify-center font-medium text-brand-800"
       delayMs={src ? 400 : 0}
     >
       {getInitials(name)}

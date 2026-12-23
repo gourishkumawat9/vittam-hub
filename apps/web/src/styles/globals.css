@@ -14,7 +14,7 @@
     --color-surface: 255 255 255;
     --color-border: 229 231 235;
     --color-text-primary: 17 24 39;
-    --color-text-secondary: 107 114 128;
+    --color-text-secondary: 95 102 116; /* a shade darker than gray-500, so small grey text stays readable (4.5:1) on the tinted sections too */
     --color-brand-primary: 95 137 200;
     --color-brand-secondary: 126 167 216;
     /* Action: only for things a person can click (colors.ts `action`). */
@@ -140,6 +140,19 @@
 
   /* The one link style: action colour, underlined on hover. */
   .link-action { @apply font-semibold text-action-ink underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:underline; }
+
+  /*
+   * Grows a small control's touch area to 44px on touch screens without
+   * changing how it looks (docs/02-design-system.md, "Phones").
+   */
+  .tap-target { @apply relative; }
+  @media (pointer: coarse) {
+    .tap-target::after {
+      @apply absolute left-1/2 top-1/2 h-full min-h-11 w-full min-w-11 -translate-x-1/2 -translate-y-1/2;
+      content: "";
+    }
+  }
+
   .title-1 { @apply font-heading text-xl font-medium text-text-primary; }
   .title-2 { @apply font-heading text-lg font-medium text-text-primary; }
   .title-3 { @apply font-heading text-base font-semibold text-text-primary; }
@@ -199,6 +212,26 @@
 
   .animate-marquee-slow {
     animation: marquee 60s linear infinite;
+  }
+
+  /*
+   * The first thing on a page fades up with CSS, not JavaScript: a JS entrance
+   * keeps the headline invisible until the whole bundle has loaded, which is
+   * about four seconds on a mid-range phone.
+   */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .animate-rise {
+    animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
   /* A slow drift up and down for product screens; reduced motion stops it (see the base layer). */

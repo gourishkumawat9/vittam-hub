@@ -209,7 +209,7 @@ export function IncubatorInfoStep({ defaultValues, onBack, isEditing = false }: 
         <button
           type="button"
           onClick={() => programs.append({ name: "" })}
-          className="inline-flex items-center gap-1.5 self-start rounded-button border border-dashed border-border px-3.5 py-2 text-sm font-medium text-brand-primary hover:bg-background-secondary"
+          className="inline-flex items-center gap-1.5 self-start rounded-button border border-dashed border-border px-3.5 py-2 text-sm font-medium text-action-ink hover:bg-background-secondary"
         >
           <Plus className="h-4 w-4" aria-hidden="true" /> Add a programme
         </button>

@@ -13,8 +13,8 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-20 border-t border-border">
-      <div className="mx-auto grid max-w-content gap-12 px-6 py-24 lg:grid-cols-12">
+    <section id="faq" className="scroll-mt-20 border-y border-border bg-background-secondary">
+      <div className="mx-auto grid max-w-content gap-8 px-6 lg:gap-12 py-16 lg:py-24 lg:grid-cols-12">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -22,10 +22,10 @@ export function FaqSection() {
           transition={{ duration: 0.45 }}
           className="flex flex-col gap-4 lg:col-span-4"
         >
-          <span className="text-xs font-semibold uppercase tracking-wider text-brand-primary">FAQ</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">FAQ</span>
           <h2 className="font-display text-3xl font-medium tracking-tight text-text-primary sm:text-4xl">Questions founders ask</h2>
           <p className="text-text-secondary">How VittamHub works today, in plain words. Anything else is easier to see from the inside.</p>
-          <Link href="/register" className="mt-2 w-fit text-sm font-semibold text-action-ink hover:underline">
+          <Link href="/register" className="tap-target mt-2 w-fit text-sm font-semibold text-action-ink hover:underline">
             Create a free account →
           </Link>
         </motion.div>

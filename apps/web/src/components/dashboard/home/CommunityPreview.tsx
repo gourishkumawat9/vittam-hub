@@ -1,6 +1,7 @@
 "use client";
 
 import { useCommunityFeed } from "@vittamhub/api-client";
+import type { PostType } from "@vittamhub/types";
 import { Avatar, Badge, Card, Skeleton } from "@vittamhub/ui";
 import { Users } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
@@ -8,7 +9,7 @@ import Link from "next/link";
 
 import { PanelLink, PanelTitle } from "../PageHeader";
 
-const TYPE_LABEL: Record<string, string> = {
+export const POST_TYPE_LABEL: Record<PostType, string> = {
   FOUNDER_POST: "Post",
   STARTUP_UPDATE: "Startup update",
   ANNOUNCEMENT: "Announcement",
@@ -44,7 +45,7 @@ export function CommunityPreview({ limit = 3, emptyHint }: { limit?: number; emp
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="body-5 truncate text-text-primary">{post.author.fullName}</span>
-                  <Badge variant="neutral">{TYPE_LABEL[post.type] ?? "Post"}</Badge>
+                  <Badge variant="neutral">{POST_TYPE_LABEL[post.type]}</Badge>
                   <span className="caption-5">{formatRelativeTime(post.createdAt)}</span>
                 </div>
                 <Link href="/community" className="body-6 line-clamp-2 text-text-secondary transition-colors duration-300 ease-base hover:text-text-primary">

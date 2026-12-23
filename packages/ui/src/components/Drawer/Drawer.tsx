@@ -51,7 +51,7 @@ export function Drawer({ open, onOpenChange, title, children, className }: Drawe
               >
                 <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
                   <RadixDialog.Title className="font-heading text-sm font-semibold text-text-primary">{title}</RadixDialog.Title>
-                  <RadixDialog.Close aria-label="Close menu" className="shrink-0 rounded-full p-1.5 text-text-secondary hover:bg-background-secondary">
+                  <RadixDialog.Close aria-label="Close menu" className="tap-target shrink-0 rounded-full p-1.5 text-text-secondary hover:bg-background-secondary">
                     <X className="h-4 w-4" />
                   </RadixDialog.Close>
                 </div>

@@ -40,6 +40,11 @@ function changedMetrics(
   return changed;
 }
 
+/** "Add member" autosaves an empty row. One nobody typed in is left out rather than reported as a mistake. */
+function withoutBlankMembers(team: StartupOnboardingDraft["team"]) {
+  return team?.members ? { ...team, members: team.members.filter((member) => member.fullName || member.role) } : team;
+}
+
 /**
  * Step 10 "Publish" — validates the fully-accumulated wizard draft against
  * the strict (non-partial) per-step schemas and commits every table in one
@@ -82,11 +87,11 @@ export class StartupPublisher {
     // reached the founder as "something went wrong" on the very last step.
     const product = this.parseStep(productStepSchema, rawDraft.product, "Product", true);
     const market = this.parseStep(marketStepSchema, rawDraft.market, "Market", true);
-    const team = this.parseLenient(teamStepPublishSchema, rawDraft.team);
+    const team = this.parseStep(teamStepPublishSchema, withoutBlankMembers(rawDraft.team), "Team", true);
     const traction = this.parseStep(tractionStepSchema, rawDraft.traction, "Traction", true);
     const funding = this.parseStep(fundingStepSchema, rawDraft.funding, "Funding", true);
     const verification = this.parseStep(verificationStepSchema, rawDraft.verification, "Verification", true);
-    const preferences = this.parseLenient(preferencesStepPublishSchema, rawDraft.preferences);
+    const preferences = this.parseStep(preferencesStepPublishSchema, rawDraft.preferences, "What you need", true);
 
     // The draft is free-form JSON, so the file links in it are whatever the
     // browser sent. Only keep documents this founder uploaded themselves.
@@ -110,7 +115,7 @@ export class StartupPublisher {
         description: startupInfo.description,
         logoUrl: startupInfo.logoUrl,
         website: startupInfo.website,
-        stage: deriveOverallStage(startupInfo.productStatus, startupInfo.revenueStatus, startupInfo.fundingStatus),
+        stage: deriveOverallStage(startupInfo.productStatus, startupInfo.revenueStatus, startupInfo.fundingStatus, startupInfo.stage),
         declaredStage: startupInfo.stage,
         productStatus: startupInfo.productStatus,
         revenueStatus: startupInfo.revenueStatus,
@@ -213,20 +218,6 @@ export class StartupPublisher {
 
     this.eventEmitter.emit("profile.upserted", { ownerId: userId });
     return startup;
-  }
-
-  /**
-   * Publish-time parse for an optional section: keep whatever the founder
-   * actually filled in, fall back to the schema's defaults for anything they
-   * skipped, and never throw. A half-finished optional step lowers the Trust
-   * Score rather than blocking the profile.
-   */
-  private parseLenient<T>(schema: { safeParse: (input: unknown) => { success: boolean; data?: T } }, value: unknown): T {
-    const attempt = schema.safeParse(value ?? {});
-    if (attempt.success && attempt.data !== undefined) return attempt.data;
-    // Still invalid even with defaults applied (e.g. a malformed team member
-    // row) — fall back to a clean empty section rather than failing publish.
-    return schema.safeParse({}).data as T;
   }
 
   /** `optional` is for a section a founder may skip: an empty one is fine, only a wrong value in it stops publishing. */

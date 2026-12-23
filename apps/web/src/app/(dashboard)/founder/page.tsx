@@ -32,7 +32,7 @@ import { InvestorCard } from "@/components/dashboard/founder/InvestorCard";
 import { NextActionsCard } from "@/components/dashboard/founder/NextActionsCard";
 import { RecentProfileViewsCard } from "@/components/dashboard/founder/RecentProfileViewsCard";
 import { RecentUpdatesCard } from "@/components/dashboard/founder/RecentUpdatesCard";
-import { SetUpProfileCard } from "@/components/dashboard/founder/SetUpProfileCard";
+import { SetUpProfileCard, useProfileSetup } from "@/components/dashboard/founder/SetUpProfileCard";
 import { StandingPanel } from "@/components/dashboard/founder/StandingPanel";
 import { VisibilitySettingsCard } from "@/components/dashboard/founder/VisibilitySettingsCard";
 import { STAGE_LABEL, VERIFICATION_VARIANT } from "@/components/dashboard/founder/startup-labels";
@@ -60,6 +60,8 @@ export default function FounderDashboardPage() {
   const { data: strength } = useProfileStrength();
   const { data: recommendations, isLoading: recommendationsLoading } = useFounderRecommendations();
   const [connectingTo, setConnectingTo] = useState<InvestorWithOwner | null>(null);
+  // The same words on the header's button and the set-up card's.
+  const setup = useProfileSetup();
   // One "Add milestone" dialog, opened from Next actions, Profile completion and the header.
   const [milestoneOpen, setMilestoneOpen] = useState(false);
   const openMilestone = () => setMilestoneOpen(true);
@@ -98,18 +100,19 @@ export default function FounderDashboardPage() {
       <div className="flex flex-col gap-8">
         <PageHeader
           photo="founderHome"
-          title="Founder home"
-          description="Your account is ready. Set up your startup profile whenever you like."
+          title={user?.fullName ? `Welcome, ${user.fullName.split(" ")[0]}` : "Founder home"}
+          description="Two good first steps: tell us what you're working on, even if it's only an idea, or ask for a mentor to talk it through."
           actions={
-            investorsLive ? (
-              <Button variant="secondary" asChild>
-                <Link href="/founder/investors">Browse investors</Link>
+            <>
+              <Button asChild>
+                <Link href="/onboarding/founder">
+                  {setup.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </Button>
-            ) : (
               <Button variant="secondary" asChild>
-                <Link href="/founder/mentorship">Find a mentor</Link>
+                {investorsLive ? <Link href="/founder/investors">Browse investors</Link> : <Link href="/founder/mentorship">Find a mentor</Link>}
               </Button>
-            )
+            </>
           }
         />
         <SetUpProfileCard />
@@ -254,9 +257,9 @@ export default function FounderDashboardPage() {
               <GraduationCap className="h-6 w-6 text-brand-700 dark:text-brand-300" aria-hidden="true" />
               <h3 className="title-3">Find a mentor</h3>
               <p className="text-sm text-text-secondary">
-                Tell the VittamHub team what you need help with, and we&apos;ll match you with a mentor who fits, such as a professor from an IIM or IIT or an industry expert.
+                Tell the VittamHub team what you need help with, and we&apos;ll aim to match you with a mentor who fits, such as a professor from an IIM or IIT or an industry expert.
               </p>
-              <Link href="/founder/mentorship" className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
+              <Link href="/founder/mentorship" className="tap-target mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
                 How mentorship works <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </Card>
@@ -266,7 +269,7 @@ export default function FounderDashboardPage() {
               <p className="text-sm text-text-secondary">
                 Investors can already find your startup in discovery. Soon you&apos;ll reach them with a connect request carrying your summary and deck.
               </p>
-              <Link href="/founder/investors" className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
+              <Link href="/founder/investors" className="tap-target mt-auto inline-flex items-center gap-1 text-sm font-semibold text-action-ink hover:text-action-hover">
                 What&apos;s coming <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </Card>

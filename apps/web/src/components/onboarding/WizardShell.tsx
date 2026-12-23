@@ -200,14 +200,22 @@ export function WizardShell({
     <div className="min-h-screen bg-background-secondary">
       <header className="border-b border-border bg-surface">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Logo />
-          <div className="flex items-center gap-4">
-            {ready && !failed && <ProfileStrengthPill />}
-            <AutosaveIndicator status={autosaveStatus} isEditing={isEditing} />
+          <span className="hidden sm:block">
+            <Logo />
+          </span>
+          <span className="sm:hidden">
+            <Logo height={24} />
+          </span>
+          <div className="flex items-center gap-2 sm:gap-4">
+            {/* On a phone these two sit under the progress bar, where there's room for them. */}
+            <span className="hidden items-center gap-4 sm:flex">
+              {ready && !failed && <ProfileStrengthPill />}
+              <AutosaveIndicator status={autosaveStatus} isEditing={isEditing} />
+            </span>
             {isEditing && exitHref && (
               <Link
                 href={exitHref}
-                className="flex items-center gap-1.5 rounded-button border border-border px-3 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:bg-background-secondary"
+                className="tap-target flex items-center gap-1.5 rounded-button border border-border px-3 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:bg-background-secondary"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Back to dashboard</span>
@@ -218,9 +226,9 @@ export function WizardShell({
               <Link
                 href={finishLaterHref}
                 title="Go to your dashboard. Your answers are saved, so you can carry on from here any time."
-                className="flex items-center gap-1.5 rounded-button border border-border px-3 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:bg-background-secondary"
+                className="tap-target flex items-center gap-1.5 whitespace-nowrap rounded-button border border-border px-3 py-2 text-xs font-medium text-text-secondary transition-colors hover:bg-background-secondary sm:py-1.5"
               >
-                <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
+                <LayoutDashboard className="hidden h-3.5 w-3.5 sm:block" aria-hidden="true" />
                 Finish later
               </Link>
             )}
@@ -228,9 +236,9 @@ export function WizardShell({
               <button
                 type="button"
                 onClick={() => setStepsOpen(true)}
-                className="flex items-center gap-1.5 rounded-button border border-border px-3 py-1.5 text-xs font-medium text-text-secondary hover:bg-background-secondary lg:hidden"
+                className="tap-target flex items-center gap-1.5 rounded-button border border-border px-3 py-2 text-xs font-medium text-text-secondary hover:bg-background-secondary sm:py-1.5 lg:hidden"
               >
-                <ListTree className="h-3.5 w-3.5" aria-hidden="true" />
+                <ListTree className="hidden h-3.5 w-3.5 sm:block" aria-hidden="true" />
                 Steps
               </button>
             )}
@@ -238,6 +246,10 @@ export function WizardShell({
         </div>
         <div className="mx-auto max-w-5xl px-4 pb-4 sm:px-6">
           <ProgressBar value={progress} label={progressLabel} />
+          <div className="mt-3 flex min-h-6 items-center justify-between gap-4 sm:hidden">
+            {ready && !failed && <ProfileStrengthPill />}
+            <AutosaveIndicator status={autosaveStatus} isEditing={isEditing} />
+          </div>
         </div>
       </header>
 
@@ -265,7 +277,7 @@ export function WizardShell({
                     type="button"
                     onClick={onDiscardEdits}
                     disabled={isDiscarding}
-                    className="rounded-button px-3 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:bg-surface disabled:opacity-60"
+                    className="tap-target rounded-button px-3 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:bg-surface disabled:opacity-60"
                   >
                     {isDiscarding ? "Discarding…" : "Discard changes"}
                   </button>
@@ -274,7 +286,7 @@ export function WizardShell({
                   <button
                     type="button"
                     onClick={() => onStepSelect(lastStepIndex)}
-                    className="rounded-button bg-action px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-action-hover"
+                    className="tap-target rounded-button bg-action px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-action-hover"
                   >
                     {steps.length > 2 ? "Review and save" : "Continue to save"}
                   </button>
@@ -327,7 +339,7 @@ export function WizardShell({
                 <button
                   type="button"
                   onClick={onRetry}
-                  className="rounded-button border border-border px-4 py-2 text-sm font-medium text-text-primary hover:bg-background-secondary"
+                  className="tap-target rounded-button border border-border px-4 py-2 text-sm font-medium text-text-primary hover:bg-background-secondary"
                 >
                   Try again
                 </button>

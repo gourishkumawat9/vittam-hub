@@ -7,19 +7,14 @@ import { Plus, Trash2 } from "@vittamhub/ui/icons";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 
 import { useAutosave } from "@/hooks/useAutosave";
+import { labelFor } from "@/lib/startup-options";
 import { useOnboardingStore } from "@/store/onboarding-store";
 
 import { WizardNav } from "../WizardNav";
 import { StepHeader } from "../fields";
 
-const CATEGORY_OPTIONS = Object.values(TeamMemberCategory).map((value) => ({
-  label: value.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()),
-  value,
-}));
-const HIRING_OPTIONS = Object.values(HiringStatus).map((value) => ({
-  label: value.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()),
-  value,
-}));
+const CATEGORY_OPTIONS = Object.values(TeamMemberCategory).map((value) => ({ label: labelFor({}, value), value }));
+const HIRING_OPTIONS = Object.values(HiringStatus).map((value) => ({ label: labelFor({}, value), value }));
 
 interface StepProps {
   defaultValues?: Partial<TeamStepInput>;
@@ -60,7 +55,7 @@ export function Step5Team({ defaultValues, onNext, onBack }: StepProps) {
           <button
             type="button"
             onClick={() => members.append({ category: TeamMemberCategory.FOUNDER, fullName: "", role: "" })}
-            className="flex items-center gap-1 text-sm font-medium text-brand-primary"
+            className="flex items-center gap-1 text-sm font-medium text-action-ink"
           >
             <Plus className="h-3.5 w-3.5" /> Add member
           </button>

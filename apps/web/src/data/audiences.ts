@@ -1,5 +1,5 @@
 import { UserRole, type RegisterableRole } from "@vittamhub/types";
-import { Award, BarChart3, Bell, Building2, CalendarClock, ClipboardList, Compass, GraduationCap, Handshake, IdCard, Inbox, Kanban, MessageCircle, MessageSquare, Network, Rocket, School, Send, Target, UserCircle } from "@vittamhub/ui/icons";
+import { BarChart3, Bell, Building2, CalendarClock, ClipboardList, Compass, GraduationCap, Handshake, IdCard, Inbox, Kanban, Lightbulb, MessageCircle, MessageSquare, Network, Rocket, School, Send, Target, UserCircle } from "@vittamhub/ui/icons";
 import type { IconComponent } from "@vittamhub/ui/icons";
 
 
@@ -59,32 +59,32 @@ export const AUDIENCES: Audience[] = [
     singular: "a founder",
     eyebrow: "For founders",
     icon: Rocket,
-    cardTitle: "Build a profile investors can trust",
-    cardBlurb: "Tell your startup's story once, show your progress, and reach investors through structured connect requests.",
-    heroTitle: "Build the profile your startup deserves.",
+    cardTitle: "Start with an idea, registered or not",
+    cardBlurb: "Tell your startup's story once, show your progress, and get a mentor who fits.",
+    heroTitle: "Start with your idea. The company can come later.",
     heroIntro:
-      "One profile for your whole journey, from idea to unicorn. Show your progress, get introduced to a mentor who fits, and be ready to reach investors with a structured connect request as they join.",
+      "You don't need a registered company, a team or a pitch deck to begin. Put your idea into words, ask for a mentor who fits, share your progress with other founders, and be ready when investors look.",
     metaDescription:
-      "Build a verified startup profile, track your Trust Score, find mentors and incubators, and reach investors through structured connect requests.",
+      "Start your startup's profile with just an idea, before you register a company. Ask for a mentor, meet other founders and be found by investors. Free for founders.",
     registerRole: "founder",
     role: UserRole.FOUNDER,
     ctaLabel: "Create your founder profile",
     capabilities: [
       {
-        icon: IdCard,
-        title: "One startup profile",
-        description: "A guided setup captures your stage, industry, team, traction and documents in one profile you keep up to date.",
+        icon: Lightbulb,
+        title: "Start before you register",
+        description: "A working name and a few lines are enough. Your profile simply says you aren't registered yet, and you update it when that changes.",
       },
       {
-        icon: Award,
-        title: "Trust Score",
-        description: "A transparent score with a full breakdown and next steps. It rises with verification and evidence, never with claims alone.",
+        icon: IdCard,
+        title: "One startup profile",
+        description: "Four short steps to publish. Add your team, traction and documents whenever you have them, and share one link.",
       },
       {
         icon: GraduationCap,
         title: "Mentor introductions",
         description:
-          "Tell the VittamHub team what you need help with and we match you with a mentor who fits, such as a professor from an IIM or IIT or an industry expert. There's no limit on how often you ask.",
+          "Tell the VittamHub team what you need help with and we aim to match you with a mentor who fits, such as a professor from an IIM or IIT or an industry expert. There's no limit on how often you ask.",
       },
       {
         icon: Send,
@@ -105,18 +105,22 @@ export const AUDIENCES: Audience[] = [
       },
     ],
     steps: [
-      { title: "Create your account", description: "Choose Founder and sign up with your email. It's free." },
-      { title: "Build your profile", description: "The guided setup walks you through your stage, team, traction and documents." },
+      { title: "Create your account", description: "Say whether you have an idea, a startup or are a student. It's free and takes a minute." },
+      { title: "Put it into words", description: "Four short steps: about you, your idea or startup, what you need, and publish." },
       {
-        title: "Get verified automatically",
-        description: "Your verification status and Trust Score update on their own as you add details. There's no review queue to wait in.",
+        title: "Talk to a mentor",
+        description: "Tell us what you're stuck on. The VittamHub team looks for a mentor who fits and introduces you.",
       },
       {
-        title: "Get support, then investors",
-        description: "Ask us for a mentor today. When investor connect opens, send connect requests; chat and meetings open when an investor accepts.",
+        title: "Show progress, get found",
+        description: "Record milestones and share updates. Investors can already find your profile, and connect requests to them open soon.",
       },
     ],
     faq: [
+      {
+        question: "What stage does my startup need to be at?",
+        answer: "Any stage, and you don't need a registered company. Many founders begin with only an idea; pick \"Exploring an idea\" when you sign up and the questions are worded for you.",
+      },
       {
         question: "Is VittamHub free for founders?",
         answer:
@@ -136,10 +140,6 @@ export const AUDIENCES: Audience[] = [
         question: "Why can't I message an investor directly?",
         answer:
           "So investors can trust their inbox. Every first contact is a connect request with your introduction and funding requirement. Once the investor accepts, you can chat and schedule meetings.",
-      },
-      {
-        question: "What stage does my startup need to be at?",
-        answer: "Any stage. VittamHub covers the whole journey, from Idea and Validation to Funded, Scaling and beyond, and investors filter by the stages they back.",
       },
       {
         question: "How does verification work?",

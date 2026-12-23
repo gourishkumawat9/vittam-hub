@@ -13,7 +13,7 @@ export interface ProductShotImage {
   device?: "browser" | "phone";
 }
 
-const demoTag = "rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand-700";
+const demoTag = "rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand-800";
 
 /**
  * A real VittamHub screen in a light browser (or phone) frame: the site's

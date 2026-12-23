@@ -26,17 +26,10 @@ import { Controller, useForm } from "react-hook-form";
 
 import { ListRowsSkeleton } from "@/components/dashboard/ListRowsSkeleton";
 import { PageHeader, PanelTitle } from "@/components/dashboard/PageHeader";
+import { POST_TYPE_LABEL } from "@/components/dashboard/home/CommunityPreview";
 import { formatDateTime, localInputToIso, nowForLocalInput } from "@/lib/datetime";
 import { externalHref } from "@/lib/safe-url";
 import { cn } from "@/lib/utils";
-
-const TYPE_LABEL: Record<PostType, string> = {
-  FOUNDER_POST: "Post",
-  STARTUP_UPDATE: "Startup update",
-  ANNOUNCEMENT: "Announcement",
-  POLL: "Poll",
-  EVENT: "Event",
-};
 
 const FILTER_LABEL: Record<PostType, string> = {
   FOUNDER_POST: "Posts",
@@ -54,13 +47,13 @@ function postTypeOptions(role: UserRole | undefined, hasStartup: boolean) {
   if (role === "FOUNDER" && hasStartup) types.push("STARTUP_UPDATE");
   types.push("POLL", "EVENT");
   if (role === "ADMIN") types.push("ANNOUNCEMENT");
-  return types.map((type) => ({ label: TYPE_LABEL[type], value: type }));
+  return types.map((type) => ({ label: POST_TYPE_LABEL[type], value: type }));
 }
 
 const chipClass = (active: boolean) =>
   cn(
-    "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
-    active ? "border-brand-primary bg-brand-100 text-brand-700" : "border-border text-text-secondary hover:bg-background-secondary",
+    "tap-target rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
+    active ? "border-brand-primary bg-brand-100 text-brand-800" : "border-border text-text-secondary hover:bg-background-secondary",
   );
 
 function CreatePostDialog({
@@ -343,7 +336,7 @@ function PostCard({ post, currentUserId, canModerate }: { post: PostWithRelation
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <Badge variant="brand">{TYPE_LABEL[post.type]}</Badge>
+          <Badge variant="brand">{POST_TYPE_LABEL[post.type]}</Badge>
           {(isAuthor || canModerate) && (
             <button
               type="button"
@@ -594,6 +587,7 @@ export default function CommunityPage() {
             <ListRowsSkeleton count={5} />
           ) : isError ? (
             <EmptyState
+              headingLevel={2}
               icon={Users}
               title="The feed didn't load"
               description="Check your connection and try again."
@@ -626,6 +620,7 @@ export default function CommunityPage() {
             </>
           ) : isFiltered ? (
             <EmptyState
+              headingLevel={2}
               icon={Users}
               title="Nothing matches these filters"
               description="Clear the filters to see everything."
@@ -637,6 +632,7 @@ export default function CommunityPage() {
             />
           ) : (
             <EmptyState
+              headingLevel={2}
               icon={Users}
               title="No posts yet"
               description="Be the first to share an update with the community."

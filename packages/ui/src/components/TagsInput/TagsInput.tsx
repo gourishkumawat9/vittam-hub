@@ -60,7 +60,7 @@ export function TagsInput({ label, hint, error, placeholder = "Type and press En
               type="button"
               onClick={() => onChange(value.filter((t) => t !== tag))}
               aria-label={`Remove ${tag}`}
-              className="rounded-full hover:bg-brand-200"
+              className="-m-1.5 rounded-full p-1.5 hover:bg-brand-200"
             >
               <X className="h-3 w-3" />
             </button>
@@ -74,7 +74,7 @@ export function TagsInput({ label, hint, error, placeholder = "Type and press En
           onKeyDown={handleKeyDown}
           onBlur={() => addTag(draft)}
           placeholder={value.length === 0 ? placeholder : ""}
-          className="min-w-[8rem] flex-1 bg-transparent text-sm text-text-primary placeholder:text-text-secondary focus:outline-none"
+          className="min-w-[8rem] flex-1 bg-transparent text-base text-text-primary sm:text-sm placeholder:text-text-secondary focus:outline-none"
         />
       </div>
       {hint && !error && <p className="text-xs text-text-secondary">{hint}</p>}

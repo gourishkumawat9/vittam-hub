@@ -4,27 +4,13 @@ import type { StartupSearchResultItem } from "@vittamhub/api-client";
 import { Badge, cn, Dialog, ProgressBar } from "@vittamhub/ui";
 import { formatCompactMoney } from "@vittamhub/utils";
 
+import { INDUSTRY_LABEL, STAGE_LABEL, labelFor } from "@/lib/startup-options";
+
 interface CompareStartupsDialogProps {
   startups: StartupSearchResultItem[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
-
-function titleCase(value: string) {
-  return value.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
-const STAGE_LABEL: Record<string, string> = {
-  IDEA: "Idea",
-  VALIDATION: "Validation",
-  PROTOTYPE: "Prototype",
-  MVP: "MVP",
-  CUSTOMERS: "Early customers",
-  REVENUE: "Revenue",
-  FUNDED: "Funded",
-  SCALING: "Scaling",
-  UNICORN: "Unicorn",
-};
 
 type RowKind = "text" | "badge" | "badge-verification" | "progress";
 
@@ -36,8 +22,8 @@ interface Row {
 }
 
 const ROWS: Row[] = [
-  { label: "Industry", kind: "text", getValue: (s) => titleCase(s.industry) },
-  { label: "Stage", kind: "badge", getValue: (s) => STAGE_LABEL[s.stage] ?? s.stage },
+  { label: "Industry", kind: "text", getValue: (s) => labelFor(INDUSTRY_LABEL, s.industry) },
+  { label: "Stage", kind: "badge", getValue: (s) => labelFor(STAGE_LABEL, s.stage) },
   { label: "Business model", kind: "text", getValue: (s) => s.businessModelSummary ?? "—" },
   { label: "Location", kind: "text", getValue: (s) => s.headquarters ?? s.location },
   { label: "Founder", kind: "text", getValue: (s) => s.owner.fullName },

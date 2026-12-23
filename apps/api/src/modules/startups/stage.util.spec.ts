@@ -2,13 +2,17 @@ import { deriveOverallStage } from "./stage.util";
 
 describe("deriveOverallStage", () => {
   it("is IDEA when nothing has progressed", () => {
-    expect(deriveOverallStage("CONCEPT", "NONE", "BOOTSTRAPPED")).toBe("VALIDATION");
+    expect(deriveOverallStage("CONCEPT", "NONE", "BOOTSTRAPPED")).toBe("IDEA");
+    expect(deriveOverallStage("CONCEPT", "NONE", "BOOTSTRAPPED", "IDEA")).toBe("IDEA");
   });
 
-  it("is IDEA only when every axis is at its floor", () => {
-    // CONCEPT alone maps to VALIDATION — true IDEA requires an even earlier product signal,
-    // which doesn't exist as its own enum value; this documents that CONCEPT is the floor.
-    expect(deriveOverallStage("CONCEPT", "NONE", "BOOTSTRAPPED")).not.toBe("IDEA");
+  it("takes the founder's word between Idea and Validation, which the axes can't tell apart", () => {
+    expect(deriveOverallStage("CONCEPT", "NONE", "BOOTSTRAPPED", "VALIDATION")).toBe("VALIDATION");
+  });
+
+  it("doesn't take the founder's word for anything the axes can check", () => {
+    expect(deriveOverallStage("CONCEPT", "NONE", "BOOTSTRAPPED", "REVENUE")).toBe("IDEA");
+    expect(deriveOverallStage("PROTOTYPE", "NONE", "BOOTSTRAPPED", "VALIDATION")).toBe("PROTOTYPE");
   });
 
   it("takes the furthest-progressed axis, not the average", () => {

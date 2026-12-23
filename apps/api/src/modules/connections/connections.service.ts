@@ -153,13 +153,14 @@ export class ConnectionsService {
     const connection = await this.prisma.connection.findUnique({ where: { id: connectionId } });
     if (!connection) throw new NotFoundException("Connection request not found");
     if (connection.recipientId !== recipientId) throw new ForbiddenException("Not your connection request to respond to");
-    if (connection.status !== "PENDING") throw new ConflictException("This connection request has already been responded to");
 
     const status = RESPONSE_ACTION_TO_STATUS[action];
-    const updated = await this.prisma.connection.update({
-      where: { id: connectionId },
+    // Answered only if it is still waiting at the moment of the write, so Accept and Decline tapped together can't both land.
+    const answered = await this.prisma.connection.updateMany({
+      where: { id: connectionId, status: "PENDING" },
       data: { status, respondedAt: new Date() },
     });
+    if (answered.count === 0) throw new ConflictException("This connection request has already been responded to");
 
     if (status === "ACCEPTED") {
       const recipient = await this.prisma.user.findUniqueOrThrow({ where: { id: recipientId } });
@@ -177,7 +178,7 @@ export class ConnectionsService {
       metadata: { action },
     });
 
-    return updated;
+    return this.prisma.connection.findUniqueOrThrow({ where: { id: connectionId } });
   }
 
   async listForUser(userId: string, filters: ConnectionListFilters) {

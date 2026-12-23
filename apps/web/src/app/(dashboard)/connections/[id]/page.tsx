@@ -367,7 +367,7 @@ export default function ConnectionThreadPage() {
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={onKeyDown}
                 placeholder="Write a message…"
-                className="max-h-40 min-h-[2.75rem] flex-1 resize-none rounded-button border border-border bg-background px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-secondary [field-sizing:content] focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
+                className="max-h-40 min-h-[2.75rem] flex-1 resize-none rounded-button border border-border bg-background px-3.5 py-2.5 text-base text-text-primary sm:text-sm placeholder:text-text-secondary [field-sizing:content] focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
               />
               <Button type="submit" isLoading={sendMessage.isPending} disabled={!draft.trim()} aria-label="Send message">
                 <Send className="h-4 w-4" aria-hidden="true" />

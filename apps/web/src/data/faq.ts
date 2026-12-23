@@ -12,6 +12,11 @@ export interface FaqItem {
  */
 export const HOME_FAQ: FaqItem[] = [
   {
+    question: "Do I need a registered company?",
+    answer:
+      "No. You can join with only an idea. Your profile says plainly that you aren't registered yet, and you can add the company's details if and when you register. The Verified badge is the one thing that waits: today a startup needs its incorporation certificate for that.",
+  },
+  {
     question: "Is VittamHub free for founders?",
     answer:
       "Yes. Creating your startup profile, being listed in discovery, mentor matching and the community cost nothing. Once investor connect opens, the free plan includes a set number of connect requests each month, and your dashboard shows how many you have left. Paid plans aren't live yet.",

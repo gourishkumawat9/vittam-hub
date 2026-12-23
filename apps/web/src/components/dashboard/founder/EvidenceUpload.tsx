@@ -6,12 +6,9 @@ import { FileText, Link2, Upload, X } from "@vittamhub/ui/icons";
 import { useRef, useState } from "react";
 
 import { externalHref } from "@/lib/safe-url";
+import { isImageUrl } from "@/lib/utils";
 
 const MAX_EVIDENCE_ITEMS = 6;
-
-function isImageUrl(url: string) {
-  return /\.(png|jpe?g|webp|gif)$/i.test(url);
-}
 
 interface EvidenceUploadProps {
   value: string[];

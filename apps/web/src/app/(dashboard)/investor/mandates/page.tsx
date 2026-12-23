@@ -49,7 +49,7 @@ function ChipGroup<T extends string>({
               aria-pressed={on}
               onClick={() => onToggle(value)}
               className={cn(
-                "inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                "tap-target inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                 on
                   ? "border-brand-primary bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200"
                   : "border-border text-text-secondary hover:border-brand-200 hover:text-text-primary",

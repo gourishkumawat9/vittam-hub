@@ -143,7 +143,7 @@ export default async function AudiencePage({ params }: Params) {
         </div>
       </section>
 
-      {(audience.id === "founders" || audience.id === "investors") && <ConnectRequestsBand />}
+      {(audience.id === "founders" || audience.id === "investors") && <ConnectRequestsBand audience={audience.id} />}
 
       <section className="bg-background">
         <div className="mx-auto grid max-w-content gap-10 px-6 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:py-24">
@@ -168,7 +168,7 @@ export default async function AudiencePage({ params }: Params) {
                   <other.icon className="h-6 w-6 text-brand-primary" aria-hidden="true" />
                   <span className="font-heading text-lg font-bold text-text-primary">{other.label}</span>
                   <span className="text-sm leading-relaxed text-text-secondary">{other.cardTitle}</span>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-brand-primary">
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-action-ink">
                     Learn more
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>

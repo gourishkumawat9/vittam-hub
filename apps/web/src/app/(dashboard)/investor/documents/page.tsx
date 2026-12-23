@@ -12,31 +12,8 @@ import { ListRowsSkeleton } from "@/components/dashboard/ListRowsSkeleton";
 import { PageHeader, PanelTitle } from "@/components/dashboard/PageHeader";
 import { UploadButton } from "@/components/documents/UploadButton";
 import { openFetchedLink } from "@/lib/open-link";
+import { DOCUMENT_LABEL } from "@/lib/startup-options";
 import { cn } from "@/lib/utils";
-
-const DOCUMENT_LABELS: Record<string, string> = {
-  PITCH_DECK: "Pitch deck",
-  FINANCIAL_STATEMENT: "Financials",
-  LEGAL_CONTRACT: "Legal and contracts",
-  CAP_TABLE: "Cap table",
-  DUE_DILIGENCE_REPORT: "Due diligence",
-  MEETING_NOTES: "Meeting notes",
-  INCORPORATION_CERTIFICATE: "Certificate of Incorporation",
-  PAN: "PAN",
-  GST: "GST",
-  DPIIT_RECOGNITION: "DPIIT recognition",
-  TRADEMARK: "Trademark",
-  PATENT: "Patent",
-  GOVERNMENT_ID: "Government ID",
-  DIGITAL_SIGNATURE: "Digital signature",
-  UDYAM_REGISTRATION: "Udyam (MSME) registration",
-  STUDENT_ID: "Student ID",
-  SEBI_REGISTRATION: "SEBI registration",
-  ACCREDITED_INVESTOR_CERTIFICATE: "Accredited investor certificate",
-  SCHEME_SANCTION_LETTER: "Scheme sanction letter",
-  AUTHORIZATION_LETTER: "Authorisation letter",
-  OTHER: "Other",
-};
 
 /** Deal papers an investor keeps for themselves while looking at a startup. */
 const DEAL_TYPES: DocumentType[] = [
@@ -59,7 +36,7 @@ const CREDENTIALS: { type: DocumentType; hint: string }[] = [
   { type: DocumentType.AUTHORIZATION_LETTER, hint: "If you invest on behalf of a firm or family office" },
 ];
 
-const TYPE_OPTIONS = [...DEAL_TYPES, ...CREDENTIALS.map((c) => c.type)].map((value) => ({ label: DOCUMENT_LABELS[value] ?? value, value }));
+const TYPE_OPTIONS = [...DEAL_TYPES, ...CREDENTIALS.map((c) => c.type)].map((value) => ({ label: DOCUMENT_LABEL[value] ?? value, value }));
 
 export default function DocumentVaultPage() {
   const { data: documents, isLoading } = useDocuments();
@@ -89,7 +66,7 @@ export default function DocumentVaultPage() {
       // A failure here is announced by the app's own error message.
       await uploadDocument
         .mutateAsync({ type, fileUrl, fileName: file.name })
-        .then(() => toast({ variant: "success", title: `${DOCUMENT_LABELS[type] ?? "Document"} uploaded`, description: "Only you can open it." }))
+        .then(() => toast({ variant: "success", title: `${DOCUMENT_LABEL[type] ?? "Document"} uploaded`, description: "Only you can open it." }))
         .catch(() => undefined);
     } finally {
       setUploadingType(null);
@@ -145,7 +122,7 @@ export default function DocumentVaultPage() {
                         {doc.fileName}
                       </span>
                       <span className="caption-5">
-                        {DOCUMENT_LABELS[doc.type] ?? doc.type} · {formatRelativeTime(doc.uploadedAt)}
+                        {DOCUMENT_LABEL[doc.type] ?? doc.type} · {formatRelativeTime(doc.uploadedAt)}
                       </span>
                     </div>
                   </div>
@@ -197,7 +174,7 @@ export default function DocumentVaultPage() {
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                   <div className="flex flex-col gap-0.5">
-                    <h3 className="title-3">{DOCUMENT_LABELS[slot.type]}</h3>
+                    <h3 className="title-3">{DOCUMENT_LABEL[slot.type]}</h3>
                     {doc ? (
                       <p className="caption-5 truncate" title={doc.fileName}>
                         {doc.fileName} · {formatRelativeTime(doc.uploadedAt)}

@@ -21,7 +21,6 @@
     "@vittamhub/types": "workspace:*",
     "@vittamhub/ui": "workspace:*",
     "@vittamhub/utils": "workspace:*",
-    "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "framer-motion": "^11.18.2",
     "next": "^15.5.29",

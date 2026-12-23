@@ -11,3 +11,10 @@ export function cn(...inputs: ClassValue[]) {
 export function isNotFoundError(error: unknown): boolean {
   return error instanceof ApiClientError && error.status === 404;
 }
+
+const UPLOADED_PICTURE = /\/pictures\/[0-9a-f-]{36}\/[0-9a-f-]{36}$/i;
+
+/** True for a picture: one uploaded to VittamHub (stored as /pictures/<member>/<id>, no file extension) or a pasted link that ends in one. */
+export function isImageUrl(url: string): boolean {
+  return UPLOADED_PICTURE.test(url) || /\.(png|jpe?g|webp|gif)$/i.test(url);
+}

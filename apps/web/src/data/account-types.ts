@@ -11,6 +11,8 @@ export interface PersonaOption {
   icon: IconComponent;
   title: string;
   description: string;
+  /** How the sign-up form says it back: "Joining as …". */
+  joiningAs: string;
 }
 
 /**
@@ -28,6 +30,7 @@ export const PERSONA_OPTIONS: PersonaOption[] = [
     icon: Rocket,
     title: "Startup founder",
     description: "You're building a startup, registered or not yet.",
+    joiningAs: "a startup founder",
   },
   {
     persona: MemberPersona.EXPLORER,
@@ -36,6 +39,7 @@ export const PERSONA_OPTIONS: PersonaOption[] = [
     icon: Lightbulb,
     title: "Exploring an idea",
     description: "You have an idea and want to test it before you build.",
+    joiningAs: "a founder with an idea",
   },
   {
     persona: MemberPersona.STUDENT,
@@ -44,6 +48,7 @@ export const PERSONA_OPTIONS: PersonaOption[] = [
     icon: BookOpen,
     title: "Student",
     description: "You're studying and want to start something.",
+    joiningAs: "a student founder",
   },
   {
     persona: MemberPersona.MENTOR,
@@ -52,6 +57,7 @@ export const PERSONA_OPTIONS: PersonaOption[] = [
     icon: GraduationCap,
     title: "Mentor",
     description: "You guide founders, free or for a fee.",
+    joiningAs: "a mentor",
   },
   {
     persona: MemberPersona.INDIVIDUAL_INVESTOR,
@@ -60,6 +66,7 @@ export const PERSONA_OPTIONS: PersonaOption[] = [
     icon: Handshake,
     title: "Angel investor",
     description: "You invest your own money in startups.",
+    joiningAs: "an angel investor",
   },
   {
     persona: MemberPersona.INVESTMENT_FIRM,
@@ -68,6 +75,7 @@ export const PERSONA_OPTIONS: PersonaOption[] = [
     icon: Landmark,
     title: "Investment firm or fund",
     description: "A VC fund, family office, corporate VC or angel network.",
+    joiningAs: "an investment firm or fund",
   },
   {
     persona: MemberPersona.INCUBATOR,
@@ -76,6 +84,7 @@ export const PERSONA_OPTIONS: PersonaOption[] = [
     icon: Building2,
     title: "Incubator",
     description: "You run an incubation programme for early startups.",
+    joiningAs: "an incubator",
   },
   {
     persona: MemberPersona.ACCELERATOR,
@@ -84,6 +93,7 @@ export const PERSONA_OPTIONS: PersonaOption[] = [
     icon: Users,
     title: "Accelerator",
     description: "You run a cohort-based programme for startups ready to grow.",
+    joiningAs: "an accelerator",
   },
   {
     persona: MemberPersona.INSTITUTION,
@@ -92,6 +102,7 @@ export const PERSONA_OPTIONS: PersonaOption[] = [
     icon: School,
     title: "University or institution",
     description: "A university, college or institute with an E-cell or incubator.",
+    joiningAs: "a university or institution",
   },
 ];
 

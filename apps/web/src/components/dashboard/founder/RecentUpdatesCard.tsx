@@ -6,12 +6,9 @@ import { FileText, History, Link2 } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
 
 import { externalHref } from "@/lib/safe-url";
+import { isImageUrl } from "@/lib/utils";
 
 import { PanelTitle } from "../PageHeader";
-
-function isImageUrl(url: string) {
-  return /\.(png|jpe?g|webp|gif)$/i.test(url);
-}
 
 function EvidenceRow({ evidenceUrls }: { evidenceUrls: string[] }) {
   if (evidenceUrls.length === 0) return null;

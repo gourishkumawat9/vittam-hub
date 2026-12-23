@@ -25,7 +25,7 @@ export function WizardNav({
         type="button"
         onClick={onBack}
         disabled={isFirstStep}
-        className="-ml-4 inline-flex items-center gap-1.5 rounded-button px-4 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:bg-background-secondary disabled:pointer-events-none disabled:opacity-0"
+        className="tap-target -ml-4 inline-flex items-center gap-1.5 rounded-button px-4 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:bg-background-secondary disabled:pointer-events-none disabled:opacity-0"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         {backLabel}
@@ -34,7 +34,7 @@ export function WizardNav({
         type="button"
         onClick={onNext}
         disabled={isSubmitting}
-        className="inline-flex items-center gap-1.5 rounded-button bg-action px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-200 ease-base hover:bg-action-hover disabled:pointer-events-none disabled:opacity-60"
+        className="tap-target inline-flex items-center gap-1.5 rounded-button bg-action px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-200 ease-base hover:bg-action-hover disabled:pointer-events-none disabled:opacity-60"
       >
         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
         {nextLabel}

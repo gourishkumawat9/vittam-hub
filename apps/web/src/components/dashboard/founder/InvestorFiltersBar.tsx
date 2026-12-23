@@ -3,9 +3,8 @@
 import { InvestorType, StartupStage, type InvestorSearchFilters } from "@vittamhub/types";
 import { Checkbox, Input, Select, TagsInput } from "@vittamhub/ui";
 
-function titleCase(value: string) {
-  return value.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-}
+import { INVESTOR_TYPE_LABEL } from "@/lib/signup-options";
+import { STAGE_LABEL, labelFor } from "@/lib/startup-options";
 
 const SORT_OPTIONS = [
   { label: "Newest first", value: "createdAt:desc" },
@@ -84,13 +83,13 @@ export function InvestorFiltersBar({ filters, onChange }: InvestorFiltersBarProp
               key={stage}
               type="button"
               onClick={() => toggleStage(stage)}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+              className={`tap-target rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                 (filters.stage ?? []).includes(stage)
                   ? "border-brand-primary bg-brand-100 text-brand-700"
                   : "border-border text-text-secondary hover:bg-background-secondary"
               }`}
             >
-              {titleCase(stage)}
+              {labelFor(STAGE_LABEL, stage)}
             </button>
           ))}
         </div>
@@ -104,13 +103,13 @@ export function InvestorFiltersBar({ filters, onChange }: InvestorFiltersBarProp
               key={type}
               type="button"
               onClick={() => toggleInvestorType(type)}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+              className={`tap-target rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                 (filters.investorType ?? []).includes(type)
                   ? "border-brand-primary bg-brand-100 text-brand-700"
                   : "border-border text-text-secondary hover:bg-background-secondary"
               }`}
             >
-              {titleCase(type)}
+              {labelFor(INVESTOR_TYPE_LABEL, type)}
             </button>
           ))}
         </div>

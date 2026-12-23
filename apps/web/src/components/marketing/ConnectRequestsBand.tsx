@@ -1,5 +1,6 @@
 "use client";
 
+import { foundersCanSee, UserRole } from "@vittamhub/types";
 import { Check, FileText, Link2 } from "@vittamhub/ui/icons";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -57,7 +58,7 @@ function ExampleRequest() {
       </dl>
 
       <div className="mt-8 grid grid-cols-3 gap-2 border-t border-border pt-6 text-center text-xs font-semibold" aria-hidden="true">
-        <span className="rounded-button bg-action px-2 py-2.5 text-white hover:bg-action-hover">Accept</span>
+        <span className="rounded-button bg-action px-2 py-2.5 text-white">Accept</span>
         <span className="rounded-button border border-border px-2 py-2.5 text-text-primary">Ask for more</span>
         <span className="rounded-button border border-border px-2 py-2.5 text-text-primary">Decline</span>
       </div>
@@ -72,19 +73,25 @@ function ExampleRequest() {
  * count is printed: the Free allowance is set by admins at runtime
  * (CLAUDE.md §5).
  */
-export function ConnectRequestsBand() {
+export function ConnectRequestsBand({ audience }: { audience: "founders" | "investors" }) {
+  const forFounders = audience === "founders";
+  // Founders can't reach investors yet (FOUNDER_VISIBLE_ROLES), so the band says it's coming.
+  const soon = !foundersCanSee(UserRole.INVESTOR);
   return (
     <section id="connect-requests" className="overflow-hidden border-y border-border bg-brand-50 dark:bg-background-secondary">
       <div className="mx-auto grid max-w-content items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
         <div className="flex flex-col items-start gap-6">
-          <span className="text-xs font-semibold uppercase tracking-wider text-brand-primary">Smart connect requests</span>
+          <span className="flex flex-wrap items-center gap-2 text-sm font-semibold text-brand-700 dark:text-brand-300">
+            Connect requests
+            {soon && <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-xs font-medium text-text-secondary">Opening soon</span>}
+          </span>
           <h2 className="font-display text-3xl font-medium tracking-tight text-text-primary sm:text-4xl">
             No cold messages. Every introduction comes with context.
           </h2>
           <p className="text-lg leading-relaxed text-text-secondary">
-            Founders can&apos;t message investors directly. They send a connect request with an introduction, their funding requirement
-            and, if they like, a pitch deck, summary or demo link. The investor accepts, declines or ignores it, and chat and meetings
-            open only after they accept.
+            {forFounders
+              ? "You won't need to write cold emails. You send an investor one connect request with a short introduction, what you're raising and, if you like, your pitch deck. Chat and meetings open once they accept."
+              : "Founders can't message you out of the blue. They send one connect request with an introduction, what they're raising and, if they like, a pitch deck. You accept, decline or ignore it, and chat and meetings open only after you accept."}
           </p>
           <ul className="flex flex-col gap-4">
             {POINTS.map((point) => (
@@ -95,11 +102,11 @@ export function ConnectRequestsBand() {
             ))}
           </ul>
           <div className="mt-2 flex flex-col gap-4 sm:flex-row">
-            <Link href="/register?role=founder" className={cta.primary}>
-              Start as a founder
+            <Link href={forFounders ? "/register?role=founder" : "/register?role=investor"} className={cta.primary}>
+              {forFounders ? "Build your profile first" : "Create your investor profile"}
             </Link>
-            <Link href="/for/founders" className={cta.outline}>
-              How it works for founders
+            <Link href={forFounders ? "/for/investors" : "/for/founders"} className={cta.outline}>
+              {forFounders ? "What investors see" : "What founders see"}
             </Link>
           </div>
         </div>

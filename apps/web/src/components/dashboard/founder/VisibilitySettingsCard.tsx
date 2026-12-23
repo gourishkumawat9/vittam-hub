@@ -6,14 +6,13 @@ import { Card, Select } from "@vittamhub/ui";
 import { Eye } from "@vittamhub/ui/icons";
 import { useState } from "react";
 
+import { labelFor } from "@/lib/startup-options";
+
 import { PanelTitle } from "../PageHeader";
 
-function titleCase(value: string) {
-  return value.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-}
 
-const VISIBILITY_OPTIONS = Object.values(ProfileVisibility).map((value) => ({ label: titleCase(value), value }));
-const METRIC_VISIBILITY_OPTIONS = Object.values(MetricVisibility).map((value) => ({ label: titleCase(value), value }));
+const VISIBILITY_OPTIONS = Object.values(ProfileVisibility).map((value) => ({ label: labelFor({}, value), value }));
+const METRIC_VISIBILITY_OPTIONS = Object.values(MetricVisibility).map((value) => ({ label: labelFor({}, value), value }));
 
 /** Bundle 30 — "founders share real data only if they control who sees it." */
 export function VisibilitySettingsCard({ startup }: { startup: Startup }) {

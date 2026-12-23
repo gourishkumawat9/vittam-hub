@@ -220,7 +220,7 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
 
   return (
     <AuthShell>
-      <button type="button" onClick={onChangePersona} className="mb-4 text-sm text-text-secondary hover:text-text-primary">
+      <button type="button" onClick={onChangePersona} className="tap-target -ml-1 mb-4 rounded-sm px-1 py-1 text-sm text-text-secondary hover:text-text-primary">
         ← Change who you are
       </button>
 
@@ -228,7 +228,7 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
         <persona.icon className="h-8 w-8 shrink-0 text-brand-primary" aria-hidden="true" />
         <div>
           <h1 className="heading-4">Create your account</h1>
-          <p className="text-xs text-text-secondary">Joining as {persona.title.toLowerCase()}</p>
+          <p className="text-xs text-text-secondary">Joining as {persona.joiningAs}</p>
         </div>
       </div>
 
@@ -261,7 +261,7 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
           <div className="flex gap-2">
             <select
               aria-label="Country code"
-              className="h-11 rounded-input border border-border bg-surface px-3 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              className="h-11 rounded-input border border-border bg-surface px-3 text-base text-text-primary sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               {...register("countryCode")}
             >
               {MOBILE_COUNTRY_CODES.map((code) => (
@@ -279,7 +279,7 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
               aria-required="true"
               aria-invalid={!!errors.mobile}
               aria-describedby={`${mobileId}-help`}
-              className={`h-11 w-full rounded-input border bg-surface px-4 text-sm text-text-primary placeholder:text-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
+              className={`h-11 w-full rounded-input border bg-surface px-4 text-base text-text-primary sm:text-sm placeholder:text-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
                 errors.mobile ? "border-danger-600" : "border-border"
               }`}
               {...register("mobile")}
@@ -360,7 +360,7 @@ function OpeningSoon({ persona, onChangePersona, onJoinAsFounder }: { persona: P
   const audience = PERSONA_EARLY_ACCESS[persona.persona];
   return (
     <AuthShell>
-      <button type="button" onClick={onChangePersona} className="mb-4 text-sm text-text-secondary hover:text-text-primary">
+      <button type="button" onClick={onChangePersona} className="tap-target -ml-1 mb-4 rounded-sm px-1 py-1 text-sm text-text-secondary hover:text-text-primary">
         ← Change who you are
       </button>
 
@@ -368,7 +368,7 @@ function OpeningSoon({ persona, onChangePersona, onJoinAsFounder }: { persona: P
         <persona.icon className="h-8 w-8 shrink-0 text-brand-primary" aria-hidden="true" />
         <div>
           <h1 className="heading-4">Sign-up opens soon</h1>
-          <p className="text-xs text-text-secondary">For {persona.title.toLowerCase()} accounts</p>
+          <p className="text-xs text-text-secondary">For anyone joining as {persona.joiningAs}</p>
         </div>
       </div>
 

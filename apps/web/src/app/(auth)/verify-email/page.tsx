@@ -103,7 +103,7 @@ export default function VerifyEmailPage() {
             type="button"
             onClick={() => resendMutation.mutate()}
             disabled={resendMutation.isPending || resendMutation.isSuccess}
-            className="text-sm font-medium text-action-ink hover:underline disabled:no-underline disabled:opacity-60"
+            className="tap-target text-sm font-medium text-action-ink hover:underline disabled:no-underline disabled:opacity-60"
           >
             {resendMutation.isSuccess ? "A new code is on its way" : resendMutation.isPending ? "Sending…" : "Send a new code"}
           </button>

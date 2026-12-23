@@ -10,6 +10,7 @@ import { useState } from "react";
 
 import { PageHeader } from "@/components/dashboard/PageHeader";
 import { STAGE_LABEL as STARTUP_STAGE_LABEL } from "@/components/dashboard/founder/startup-labels";
+import { INDUSTRY_LABEL, labelFor } from "@/lib/startup-options";
 import { cn } from "@/lib/utils";
 
 const STAGE_LABEL: Record<PipelineStage, string> = {
@@ -34,10 +35,6 @@ const STAGE_HINT: Record<PipelineStage, string> = {
 };
 
 const STAGES = Object.values(PipelineStage);
-
-function titleCase(value: string) {
-  return value.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-}
 
 /**
  * One startup on the board. It can be dragged to another column, or moved
@@ -65,7 +62,7 @@ function PipelineCard({ entry, onMove, moving }: { entry: PipelineEntryWithStart
       </div>
       <div className="flex flex-wrap gap-1.5">
         <Badge variant="brand">{STARTUP_STAGE_LABEL[startup.stage] ?? startup.stage}</Badge>
-        <Badge variant="neutral">{titleCase(startup.industry)}</Badge>
+        <Badge variant="neutral">{labelFor(INDUSTRY_LABEL, startup.industry)}</Badge>
       </div>
       <div className="flex items-center justify-between gap-2 border-t border-border pt-2">
         <span className="caption-5">Moved {formatRelativeTime(entry.updatedAt)}</span>

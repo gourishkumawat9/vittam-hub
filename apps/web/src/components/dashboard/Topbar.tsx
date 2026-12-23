@@ -54,7 +54,7 @@ export function Topbar() {
           type="button"
           onClick={() => setNavOpen(true)}
           aria-label="Open navigation"
-          className="-ml-2 rounded-button p-2 text-text-secondary hover:bg-background-secondary lg:hidden"
+          className="tap-target -ml-2 rounded-button p-2 text-text-secondary hover:bg-background-secondary lg:hidden"
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -84,7 +84,7 @@ export function Topbar() {
               aria-label="Account menu"
               aria-haspopup="menu"
               aria-expanded={menuOpen}
-              className="flex items-center gap-2 rounded-button px-2 py-1.5 hover:bg-background-secondary"
+              className="tap-target flex items-center gap-2 rounded-button px-2 py-1.5 hover:bg-background-secondary"
             >
               <Avatar name={user.fullName} src={user.avatarUrl} size="sm" />
             </button>
