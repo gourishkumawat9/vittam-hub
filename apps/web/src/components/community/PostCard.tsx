@@ -228,7 +228,15 @@ export function PostCard({ post, viewer }: { post: PostWithRelations; viewer: Us
       <div className="flex items-center gap-4">
         <Avatar name={post.author.fullName} src={externalHref(post.author.avatarUrl)} className="h-12 w-12 text-base" />
         <div className="min-w-0 flex-1">
-          <p className="title-3 truncate">{post.author.fullName}</p>
+          <div className="flex items-baseline justify-between gap-4">
+            <p className="title-3 truncate">{post.author.fullName}</p>
+            {/* An ordinary post needs no label; the other kinds say what they are. */}
+            {post.type !== "FOUNDER_POST" && (
+              <span className="shrink-0 text-sm font-semibold text-brand-700 dark:text-brand-300">
+                {post.type === "STARTUP_UPDATE" ? "Update" : POST_TYPE_LABEL[post.type]}
+              </span>
+            )}
+          </div>
           <p className="caption-2 truncate">
             {post.startup && (
               <>
@@ -241,12 +249,6 @@ export function PostCard({ post, viewer }: { post: PostWithRelations; viewer: Us
             {formatRelativeTime(post.createdAt)}
           </p>
         </div>
-        {/* An ordinary post needs no label; the other kinds say what they are. */}
-        {post.type !== "FOUNDER_POST" && (
-          <span className="shrink-0 self-start pt-1 text-sm font-semibold text-brand-700 dark:text-brand-300">
-            {post.type === "STARTUP_UPDATE" ? "Update" : POST_TYPE_LABEL[post.type]}
-          </span>
-        )}
       </div>
 
       <PostBody body={post.body} />
