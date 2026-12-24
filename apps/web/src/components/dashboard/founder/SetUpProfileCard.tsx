@@ -109,7 +109,7 @@ export function SetUpProfileCard() {
 
       <div className="flex w-full flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:w-80 lg:shrink-0">
         <div className="flex flex-col gap-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">Profile strength</p>
+          <p className="text-xs font-semibold text-text-secondary">Profile strength</p>
           {strength ? <StrengthBar percent={strength.percent} /> : <Skeleton className="h-14 w-full" />}
           <p className="text-xs text-text-secondary">
             {strength && strength.percent > SIGNUP_SHARE_PERCENT
@@ -118,7 +118,7 @@ export function SetUpProfileCard() {
           </p>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">Publishing unlocks</p>
+          <p className="text-xs font-semibold text-text-secondary">Publishing unlocks</p>
           <ul className="mt-2 flex flex-col gap-1.5">
             {unlocks.map((line) => (
               <li key={line} className="flex items-start gap-2 text-xs text-text-primary">

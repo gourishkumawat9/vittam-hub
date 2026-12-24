@@ -51,7 +51,7 @@ export function StatusScreen({
       >
         {illustration}
         <div className="flex max-w-md flex-col items-center gap-4">
-          {eyebrow && <p className="font-display text-7xl font-medium text-brand-700 dark:text-brand-300">{eyebrow}</p>}
+          {eyebrow && <p className="font-display text-7xl font-semibold text-brand-700 dark:text-brand-300">{eyebrow}</p>}
           <h1 className="heading-3">{title}</h1>
           {description && <p className="body-2 text-text-secondary">{description}</p>}
         </div>
@@ -79,7 +79,7 @@ export function StatusScreen({
         </div>
         <div className="flex flex-1 flex-col justify-center gap-8 py-12">
           <div className="flex max-w-md flex-col gap-4">
-            {eyebrow && <p className="font-display text-7xl font-medium text-brand-700 dark:text-brand-300">{eyebrow}</p>}
+            {eyebrow && <p className="font-display text-7xl font-semibold text-brand-700 dark:text-brand-300">{eyebrow}</p>}
             <h1 className="heading-3">{title}</h1>
             {description && <p className="body-2 text-text-secondary">{description}</p>}
           </div>

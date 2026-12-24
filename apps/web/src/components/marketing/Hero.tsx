@@ -39,7 +39,7 @@ export function Hero() {
             <p className="text-sm font-medium text-text-secondary">Visibility for tomorrow&apos;s unicorns</p>
           </div>
 
-          <h1 className="animate-rise max-w-xl font-display text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl" style={{ animationDelay: "80ms" }}>
+          <h1 className="animate-rise max-w-2xl font-display text-4xl font-semibold text-text-primary sm:text-5xl lg:text-6xl xl:text-7xl" style={{ animationDelay: "80ms" }}>
             From first idea to first investor.
           </h1>
 

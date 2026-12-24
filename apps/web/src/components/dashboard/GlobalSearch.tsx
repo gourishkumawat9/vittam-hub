@@ -94,7 +94,7 @@ export function GlobalSearch() {
         {shortcutHint && !query && (
           <kbd
             aria-hidden="true"
-            className="hidden shrink-0 rounded border border-border px-1.5 py-0.5 font-sans text-[10px] font-medium text-text-secondary sm:inline-block"
+            className="hidden shrink-0 rounded border border-border px-1.5 py-0.5 font-sans text-xs font-medium text-text-secondary sm:inline-block"
           >
             {shortcutHint}
           </kbd>
@@ -172,7 +172,7 @@ export function GlobalSearch() {
 function ResultGroup({ icon: Icon, label, children }: { icon: typeof Search; label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5 px-2 py-1">
-      <p className="flex items-center gap-1.5 px-2 py-1 text-xs font-semibold uppercase tracking-wide text-text-secondary">
+      <p className="flex items-center gap-1.5 px-2 py-1 text-xs font-semibold text-text-secondary">
         <Icon className="h-3 w-3" /> {label}
       </p>
       {children}

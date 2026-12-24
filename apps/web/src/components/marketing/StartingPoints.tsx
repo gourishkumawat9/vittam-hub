@@ -34,7 +34,7 @@ export function StartingPoints() {
               className="flex flex-col rounded-card border border-border bg-surface p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg lg:p-8"
             >
               <point.icon className="h-8 w-8 text-brand-primary" aria-hidden="true" />
-              <h3 className="mt-6 font-display text-2xl font-medium tracking-tight text-text-primary">{point.title}</h3>
+              <h3 className="mt-6 font-display text-2xl font-semibold text-text-primary">{point.title}</h3>
               <p className="mt-2 text-base text-text-secondary">{point.description}</p>
 
               <ul className="mt-6 flex flex-col gap-2">

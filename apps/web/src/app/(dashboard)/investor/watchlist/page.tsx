@@ -287,7 +287,7 @@ function WatchlistContent() {
             {item.count !== undefined && (
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.5 font-numeric text-[11px] leading-none",
+                  "rounded-full px-1.5 py-0.5 font-numeric text-xs leading-none",
                   tab === item.id ? "bg-brand-100 text-brand-700 dark:bg-brand-900 dark:text-brand-200" : "bg-background-secondary text-text-secondary",
                 )}
               >

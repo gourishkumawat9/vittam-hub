@@ -30,6 +30,8 @@ Read this before working here. It is a list of rules, not a diary: most importan
 
 6. **[2026-12-22] Opening a form changes its values:** unanswered fields turn from missing into "". Counting that as an edit told founders they had unsaved changes.
    Do instead: compare answers with `answersKey()` in `apps/web/src/hooks/useAutosave.ts`, never raw JSON.
+7. **[2026-12-24] Chrome answers `-apple-system` and `ui-sans-serif` on every system**, so putting them before the site's own font gives Android and Windows visitors another typeface.
+   Do instead: keep `var(--font-sans)` first (`packages/tokens/src/typography.ts`).
 
 ## Tools
 
@@ -41,6 +43,10 @@ Read this before working here. It is a list of rules, not a diary: most importan
    Do instead: search with grep there, and leave `graphify-out/` alone.
 4. **[2026-12-22] `pnpm install --offline` fails after a package change.**
    Do instead: `pnpm install --prefer-offline`, then read the lockfile diff for packages you didn't mean to change.
+5. **[2026-12-24] The website reads `packages/types` and `packages/utils` from their built `dist/`.** A message changed only in `src/` doesn't show up.
+   Do instead: run `pnpm build` in that package, then rebuild the site.
+6. **[2026-12-24] The product pictures on the website go stale when the look changes** (`public/images/product/`).
+   Do instead: retake them on the demo accounts after a visual change; `data/product-shots.ts` says how.
 
 ## The owner
 

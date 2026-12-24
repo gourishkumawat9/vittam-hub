@@ -7,6 +7,7 @@ import { formatRelativeTime } from "@vittamhub/utils";
 import Link from "next/link";
 import { useMemo } from "react";
 
+import { DateTile } from "@/components/dashboard/DateTile";
 import { ListRowsSkeleton } from "@/components/dashboard/ListRowsSkeleton";
 import { PageHeader } from "@/components/dashboard/PageHeader";
 import { externalHref } from "@/lib/safe-url";
@@ -23,15 +24,7 @@ function MeetingRow({ meeting, viewerName, past }: { meeting: MeetingItem; viewe
 
   return (
     <Card className={cn("flex flex-col gap-4 sm:flex-row sm:items-center", past && "opacity-80")}>
-      <div
-        className={cn(
-          "flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-card",
-          past ? "bg-background-secondary text-text-secondary" : "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200",
-        )}
-      >
-        <span className="caption-4 uppercase">{when.toLocaleDateString(undefined, { month: "short" })}</span>
-        <span className="font-numeric text-2xl font-bold leading-none">{when.getDate()}</span>
-      </div>
+      <DateTile date={when} size="lg" className={past ? "bg-background-secondary text-text-secondary" : undefined} />
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex flex-wrap items-center gap-2">

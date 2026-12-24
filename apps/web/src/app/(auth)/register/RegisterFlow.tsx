@@ -102,7 +102,7 @@ export function RegisterFlow({ signedIn }: { signedIn: SessionHint | null }) {
     return (
       <AuthShell variant="wide">
         <div className="mb-8 text-center">
-          <h1 className="font-display text-2xl font-medium text-text-primary sm:text-3xl">Who are you joining as?</h1>
+          <h1 className="font-display text-2xl font-semibold text-text-primary sm:text-3xl">Who are you joining as?</h1>
           <p className="mt-2 text-text-secondary">
             {soonOptions.length > 0
               ? "Sign-up is open to founders now, including ideas that aren't registered yet. The rest of the ecosystem joins soon."
@@ -227,7 +227,7 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
       <div className="mb-6 flex items-center gap-4">
         <persona.icon className="h-8 w-8 shrink-0 text-brand-primary" aria-hidden="true" />
         <div>
-          <h1 className="heading-4">Create your account</h1>
+          <h1 className="heading-5">Create your account</h1>
           <p className="text-xs text-text-secondary">Joining as {persona.joiningAs}</p>
         </div>
       </div>

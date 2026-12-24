@@ -46,10 +46,10 @@ export function AuthShell({ children, variant = "narrow", cardClassName }: AuthS
           <Logo height={30} />
         </Link>
         <div className="flex flex-col gap-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <p className="text-base font-semibold text-brand-700 dark:text-brand-300">
             Visibility for tomorrow&apos;s unicorns
           </p>
-          <p className="font-display text-3xl font-medium tracking-tight text-text-primary xl:text-4xl">From first idea to first investor.</p>
+          <p className="font-display text-3xl font-semibold text-text-primary xl:text-4xl">From first idea to first investor.</p>
           <ul className="flex flex-col gap-2">
             {POINTS.map((point) => (
               <li key={point} className="flex items-start gap-4 text-sm leading-relaxed text-text-primary">

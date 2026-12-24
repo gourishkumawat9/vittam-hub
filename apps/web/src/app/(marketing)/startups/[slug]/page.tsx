@@ -233,7 +233,7 @@ function StartupLogo({ startup, className }: { startup: StartupProfile; classNam
     <div
       className={cn(
         frame,
-        "flex items-center justify-center bg-brand-100 font-display text-3xl font-medium text-brand-800 dark:bg-brand-900 dark:text-brand-100",
+        "flex items-center justify-center bg-brand-100 font-display text-3xl font-semibold text-brand-800 dark:bg-brand-900 dark:text-brand-100",
         className,
       )}
     >

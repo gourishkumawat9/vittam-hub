@@ -128,7 +128,7 @@
   margin: 0;
   color: rgb(var(--color-text-secondary));
   font:
-    500 var(--tagline-size) / 1.2 var(--font-heading, Manrope),
+    500 var(--tagline-size) / 1.2 var(--font-sans, Inter),
     system-ui,
     sans-serif;
   letter-spacing: calc(0.06em + (1 - var(--tagline-in, 1)) * 0.3em);

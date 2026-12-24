@@ -37,6 +37,7 @@ export function formatUsd(amountUsd: number): string {
 export function formatRelativeTime(isoDate: string): string {
   const diffMs = Date.now() - new Date(isoDate).getTime();
   const diffMinutes = Math.round(diffMs / 60_000);
+  if (diffMinutes === 0) return "just now";
   const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 
   if (Math.abs(diffMinutes) < 60) return rtf.format(-diffMinutes, "minute");
