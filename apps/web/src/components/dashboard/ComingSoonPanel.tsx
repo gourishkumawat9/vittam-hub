@@ -1,4 +1,3 @@
-import { Check } from "@vittamhub/ui/icons";
 
 import { cn } from "@/lib/utils";
 
@@ -38,12 +37,9 @@ export function ComingSoonPanel({
       </div>
       <div className="flex flex-col gap-4">
         <h3 className="title-4">How it will work</h3>
-        <ul className="flex flex-col gap-4">
+        <ul className="line-list">
           {howItWillWork.map((line) => (
-            <li key={line} className="flex items-start gap-2 text-sm text-text-secondary">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
-              {line}
-            </li>
+            <li key={line}>{line}</li>
           ))}
         </ul>
       </div>

@@ -11,7 +11,6 @@ import { Controller, useForm } from "react-hook-form";
 
 import { AuthShell } from "@/components/auth/AuthShell";
 import { OAuthButtons } from "@/components/auth/OAuthButtons";
-import { SecurityBadges } from "@/components/auth/SecurityBadges";
 import { SignedInNotice } from "@/components/auth/SignedInNotice";
 import { Turnstile } from "@/components/auth/Turnstile";
 import { safeInternalPath } from "@/lib/safe-url";
@@ -180,7 +179,13 @@ export function LoginForm({ signedIn }: { signedIn: SessionHint | null }) {
             </Link>
           </p>
 
-          <SecurityBadges />
+          <p className="text-center text-xs text-text-secondary">
+            Your connection is encrypted, and we never share your data without permission. Read our{" "}
+            <Link href="/privacy" className="underline hover:text-text-primary">
+              Privacy Policy
+            </Link>
+            .
+          </p>
         </div>
       )}
     </AuthShell>

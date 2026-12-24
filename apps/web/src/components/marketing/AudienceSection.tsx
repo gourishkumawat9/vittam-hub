@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check } from "@vittamhub/ui/icons";
+import { ArrowRight } from "@vittamhub/ui/icons";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
@@ -77,12 +77,9 @@ export function AudienceSection() {
                 <h3 className="mt-4 font-display text-2xl font-semibold text-text-primary sm:text-3xl">{audience.title}</h3>
                 <p className="mt-4 text-base text-text-secondary sm:text-lg">{audience.description}</p>
 
-                <ul className="mt-6 flex flex-col gap-4">
+                <ul className="line-list mt-6">
                   {audience.points.map((point) => (
-                    <li key={point} className="flex items-start gap-4 text-sm text-text-primary">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
-                      {point}
-                    </li>
+                    <li key={point}>{point}</li>
                   ))}
                 </ul>
 

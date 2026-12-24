@@ -12,7 +12,9 @@ Read this before working here. It is a list of rules, not a diary: most importan
    Do instead: check the final address of each page before trusting its result, and sign up a fresh account when it is wrong.
 4. **[2026-12-22] A demo founder doesn't see what a real founder sees.** Demo accounts keep the full directories as labelled previews.
    Do instead: sign up a new founder to judge the real experience, and use the demo accounts only for full-looking screens.
-5. **[2026-12-22] Most visitors will be students on phones.**
+5. **[2026-12-24] With the API stopped, every page that needs it shows only "Waking up VittamHub".** The local database and API stop between sessions.
+   Do instead: check `curl localhost:4000/ping` before taking pictures or running sign-ups.
+6. **[2026-12-22] Most visitors will be students on phones.**
    Do instead: go through a changed page at 360px with touch on, from sign-up to a published profile if the wizard changed.
 
 ## Code
@@ -54,5 +56,5 @@ Read this before working here. It is a list of rules, not a diary: most importan
    Do instead: say what a visitor will notice, in plain words, with a picture where it helps.
 2. **[2026-12-22] VittamHub is for people who have only an idea, too.**
    Do instead: read each new page as a student with no registered company, and remove anything that assumes one.
-3. **[2026-12-22] Several looks have already been turned down** (navy and black bands, orange, light green, icons in circles).
+3. **[2026-12-22] Several looks have already been turned down** (navy and black bands, orange, light green, icons in circles, ticks as bullets).
    Do instead: read CLAUDE.md §9a before proposing a visual change.

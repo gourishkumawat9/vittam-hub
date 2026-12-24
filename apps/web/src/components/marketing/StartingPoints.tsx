@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check } from "@vittamhub/ui/icons";
+import { ArrowRight } from "@vittamhub/ui/icons";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
@@ -37,12 +37,9 @@ export function StartingPoints() {
               <h3 className="mt-6 font-display text-2xl font-semibold text-text-primary">{point.title}</h3>
               <p className="mt-2 text-base text-text-secondary">{point.description}</p>
 
-              <ul className="mt-6 flex flex-col gap-2">
+              <ul className="line-list mt-6 border-t border-border pt-3">
                 {point.steps.map((step) => (
-                  <li key={step} className="flex items-start gap-2 text-sm text-text-primary">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
-                    {step}
-                  </li>
+                  <li key={step}>{step}</li>
                 ))}
               </ul>
 

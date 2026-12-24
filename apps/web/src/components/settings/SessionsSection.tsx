@@ -62,9 +62,7 @@ export function SessionsSection({ isDemo }: { isDemo: boolean }) {
           {sessions.map((session) => (
             <li key={session.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 first:pt-0 last:pb-0">
               <div className="flex min-w-0 items-center gap-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
-                  <MonitorSmartphone className="h-4 w-4" aria-hidden="true" />
-                </span>
+                <MonitorSmartphone className="h-5 w-5 shrink-0 text-brand-primary" aria-hidden="true" />
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-text-primary">
                     <span className="truncate">{session.deviceLabel ?? "Unknown device"}</span>

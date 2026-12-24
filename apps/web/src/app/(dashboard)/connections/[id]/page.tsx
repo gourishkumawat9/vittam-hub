@@ -305,9 +305,7 @@ export default function ConnectionThreadPage() {
               </div>
             ) : days.length === 0 ? (
               <div className="m-auto flex max-w-sm flex-col items-center gap-2 text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200">
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                </span>
+                <MessageCircle className="h-8 w-8 text-brand-primary" aria-hidden="true" />
                 <p className="body-5 text-text-primary">Start the conversation</p>
                 <p className="caption-5">Say hello, ask what you want to know before a call, or propose a time to talk.</p>
               </div>

@@ -21,10 +21,8 @@ export default function ForgotPasswordPage() {
   if (mutation.isSuccess) {
     return (
       <AuthShell>
-        <div className="flex flex-col items-center gap-4 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50">
-            <CheckCircle2 className="h-6 w-6 text-brand-700 dark:text-brand-300" />
-          </span>
+        <div className="flex flex-col items-start gap-4">
+          <CheckCircle2 className="h-8 w-8 text-brand-700 dark:text-brand-300" aria-hidden="true" />
           <h1 className="heading-4">Check your email</h1>
           <p className="text-sm text-text-secondary">
             If an account exists for that address, we&apos;ve sent a link to reset your password.

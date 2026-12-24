@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowRight, Check } from "@vittamhub/ui/icons";
+import { ArrowDown, ArrowRight } from "@vittamhub/ui/icons";
 import { motion, useTransform } from "framer-motion";
 import Link from "next/link";
 
@@ -10,12 +10,6 @@ import { GradientOrbs } from "./hero/GradientOrbs";
 import { HeroFilm } from "./hero/HeroFilm";
 
 /** True today, and the things a founder weighs before signing up. */
-const REASSURANCES = [
-  "Free for founders",
-  "No company registration needed",
-  "Mentor introductions on request",
-];
-
 export function Hero() {
   const { x, y } = useParallax();
   const parallaxX = useTransform(x, (value) => value * 24);
@@ -66,14 +60,9 @@ export function Hero() {
             </a>
           </div>
 
-          <ul className="animate-rise flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-start" style={{ animationDelay: "320ms" }}>
-            {REASSURANCES.map((item) => (
-              <li key={item} className="flex items-center gap-1.5 text-sm text-text-secondary">
-                <Check className="h-4 w-4 text-brand-700 dark:text-brand-300" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
+          <p className="animate-rise text-balance text-sm text-text-secondary" style={{ animationDelay: "320ms" }}>
+            Free for founders. No company registration needed. Mentor introductions on request.
+          </p>
         </div>
 
         {/* Right column — the brand story, played live. On phones and tablets it leads the page, above the headline, edge to edge. */}

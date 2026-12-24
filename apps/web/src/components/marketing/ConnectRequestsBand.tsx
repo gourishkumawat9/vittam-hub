@@ -1,7 +1,7 @@
 "use client";
 
 import { foundersCanSee, UserRole } from "@vittamhub/types";
-import { Check, FileText, Link2 } from "@vittamhub/ui/icons";
+import { FileText, Link2 } from "@vittamhub/ui/icons";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
@@ -93,12 +93,9 @@ export function ConnectRequestsBand({ audience }: { audience: "founders" | "inve
               ? "You won't need to write cold emails. You send an investor one connect request with a short introduction, what you're raising and, if you like, your pitch deck. Chat and meetings open once they accept."
               : "Founders can't message you out of the blue. They send one connect request with an introduction, what they're raising and, if they like, a pitch deck. You accept, decline or ignore it, and chat and meetings open only after you accept."}
           </p>
-          <ul className="flex flex-col gap-4">
+          <ul className="line-list">
             {POINTS.map((point) => (
-              <li key={point} className="flex items-start gap-4 text-sm text-text-primary">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" aria-hidden="true" />
-                {point}
-              </li>
+              <li key={point}>{point}</li>
             ))}
           </ul>
           <div className="mt-2 flex flex-col gap-4 sm:flex-row">

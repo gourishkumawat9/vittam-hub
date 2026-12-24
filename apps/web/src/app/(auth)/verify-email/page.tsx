@@ -2,7 +2,7 @@
 
 import { useConfirmVerificationEmail, useCurrentUser, useResendVerificationEmail } from "@vittamhub/api-client";
 import { Button, OtpInput } from "@vittamhub/ui";
-import { CheckCircle2, MailCheck } from "@vittamhub/ui/icons";
+import { CheckCircle2 } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -57,10 +57,8 @@ export default function VerifyEmailPage() {
   if (justVerified || user.emailVerifiedAt) {
     return (
       <AuthShell>
-        <div className="flex flex-col items-center gap-4 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50">
-            <CheckCircle2 className="h-6 w-6 text-brand-700 dark:text-brand-300" />
-          </span>
+        <div className="flex flex-col items-start gap-4">
+          <CheckCircle2 className="h-8 w-8 text-brand-700 dark:text-brand-300" aria-hidden="true" />
           <h1 className="heading-4">
             {justVerified ? "Email verified" : "Your email is already verified"}
           </h1>
@@ -78,10 +76,7 @@ export default function VerifyEmailPage() {
 
   return (
     <AuthShell>
-      <div className="flex flex-col items-center gap-6 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100">
-          <MailCheck className="h-6 w-6 text-brand-700" />
-        </span>
+      <div className="flex flex-col items-start gap-6">
         <div>
           <h1 className="heading-4">Verify your email</h1>
           <p className="mt-1.5 text-sm text-text-secondary">
@@ -97,7 +92,7 @@ export default function VerifyEmailPage() {
           disabled={confirmMutation.isPending}
         />
 
-        <div className="flex flex-col items-center gap-1">
+        <div className="flex flex-col items-start gap-1">
           <p className="text-xs text-text-secondary">No email, or the code has expired?</p>
           <button
             type="button"
@@ -109,7 +104,7 @@ export default function VerifyEmailPage() {
           </button>
         </div>
 
-        <Button variant="ghost" onClick={() => router.push("/onboarding")} className="text-text-secondary">
+        <Button variant="ghost" onClick={() => router.push("/onboarding")} className="-ml-6 text-text-secondary">
           Skip for now
         </Button>
       </div>

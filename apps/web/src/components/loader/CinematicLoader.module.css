@@ -8,33 +8,27 @@
  * and framing in ./scene.ts.
  */
 .root {
-  --floor: 76%;
-  --brand-top: 45%;
-  --logo-width: 36%;
+  --floor: 70%;
+  --brand-top: 42%;
+  --logo-width: min(36%, 36rem);
   --brand-gap: 1.3cqi;
-  --tagline-size: clamp(0.75rem, 1.75cqi, 1.15rem);
+  --tagline-size: clamp(0.75rem, 1.6cqi, 1.5rem);
 
-  position: relative;
-  width: 100%;
-  max-width: 48rem;
-  aspect-ratio: 16 / 9;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   isolation: isolate;
   container-type: inline-size;
   background: radial-gradient(ellipse 55% 50% at 50% 42%, rgb(var(--color-brand-primary) / 0.08), transparent 70%);
 }
 
-/* A 9:16 frame on portrait phone screens. */
-@media (orientation: portrait) and (max-width: 40rem) {
-  .auto {
-    --floor: 70%;
-    --brand-top: 46%;
-    --logo-width: 70%;
+/* Phones and tablets held upright. */
+@media (orientation: portrait) {
+  .root {
+    --floor: 68%;
+    --logo-width: min(70%, 30rem);
     --brand-gap: 3cqi;
-    --tagline-size: clamp(0.75rem, 4.2cqi, 1.1rem);
-
-    max-width: min(26rem, calc(80svh * 9 / 16));
-    aspect-ratio: 9 / 16;
+    --tagline-size: clamp(0.75rem, 4.2cqi, 1.5rem);
   }
 }
 

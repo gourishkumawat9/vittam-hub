@@ -236,7 +236,7 @@ function MandateCard({ mandate }: { mandate: InvestmentMandate }) {
                     .slice(0, 3)
                     .map((reason) => (
                       <span key={reason.key} className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-800">
-                        <Check className="h-3 w-3" aria-hidden="true" /> {reason.label}
+                        {reason.label}
                       </span>
                     ))}
                 </div>

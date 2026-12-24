@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, Pause, Play } from "@vittamhub/ui/icons";
+import { ArrowRight, Pause, Play } from "@vittamhub/ui/icons";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -147,12 +147,9 @@ export function WhyVittamHub() {
                         className="overflow-hidden"
                       >
                         <div className="flex flex-col gap-4 px-6 pb-6 sm:pl-[4.75rem]">
-                          <ul className="flex flex-col gap-2">
+                          <ul className="line-list">
                             {feature.points.map((point) => (
-                              <li key={point} className="flex items-start gap-2 text-sm text-text-primary">
-                                <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
-                                {point}
-                              </li>
+                              <li key={point}>{point}</li>
                             ))}
                           </ul>
                           <Link

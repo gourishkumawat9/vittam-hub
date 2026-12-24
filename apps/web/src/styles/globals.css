@@ -142,6 +142,13 @@
   .link-action { @apply font-semibold text-action-ink underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:underline; }
 
   /*
+   * A short list of points: one per line with a hairline between, no ticks or
+   * bullets (owner's request). A tick means "done", "chosen" or "verified".
+   */
+  .line-list { @apply divide-y divide-border text-sm text-text-primary; }
+  .line-list > li { @apply py-3 first:pt-0 last:pb-0; }
+
+  /*
    * Grows a small control's touch area to 44px on touch screens without
    * changing how it looks (docs/02-design-system.md, "Phones").
    */
