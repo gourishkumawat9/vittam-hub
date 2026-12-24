@@ -46,7 +46,7 @@ export function CtaSection() {
         >
           <LogoMark variant="white" className="mx-auto mb-6 h-12 w-12" />
         </motion.div>
-        <h2 className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">Ready to build tomorrow&apos;s unicorn?</h2>
+        <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">Ready to build tomorrow&apos;s unicorn?</h2>
         <p className="mx-auto mt-4 max-w-xl text-white">
           Bring an idea, a prototype or a registered company. It&apos;s free for founders, and a profile takes about five minutes.
         </p>

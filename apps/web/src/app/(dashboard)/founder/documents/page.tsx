@@ -129,14 +129,11 @@ export default function FounderDocumentsPage() {
                 // A row on phones, a tile from tablet width up.
                 <Card key={slot.type} className={cn("flex items-center gap-4 sm:flex-col sm:items-stretch", !doc && "border-dashed")}>
                   <div className="flex items-start justify-between gap-4">
-                    <span
-                      className={cn(
-                        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
-                        doc ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200" : "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200",
-                      )}
-                    >
-                      {doc ? <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> : <FileText className="h-5 w-5" aria-hidden="true" />}
-                    </span>
+                    {doc ? (
+                      <CheckCircle2 className="h-6 w-6 shrink-0 text-brand-700 dark:text-brand-300" aria-label="Uploaded" />
+                    ) : (
+                      <FileText className="h-6 w-6 shrink-0 text-brand-primary" aria-hidden="true" />
+                    )}
                     {doc && (
                       <Badge variant="success" className="hidden sm:inline-flex">
                         Uploaded

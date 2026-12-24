@@ -70,7 +70,7 @@ function Bars({ buckets, label, order, empty }: { buckets: AnalyticsBucket[]; la
 function BarsPanel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-4">
-      <h3 className="caption-4 uppercase tracking-wide">{title}</h3>
+      <h3 className="caption-4">{title}</h3>
       {children}
     </div>
   );

@@ -3,6 +3,7 @@ import { BookOpen, Building2, GraduationCap, Handshake, Landmark, Lightbulb, Roc
 import type { IconComponent } from "@vittamhub/ui/icons";
 
 import type { EarlyAccessAudience } from "@/data/contact";
+import type { PhotoName } from "@/data/photos";
 
 export interface PersonaOption {
   persona: MemberPersona;
@@ -105,6 +106,15 @@ export const PERSONA_OPTIONS: PersonaOption[] = [
     joiningAs: "a university or institution",
   },
 ];
+
+/** The picture beside the sign-up form: what the person joining does. */
+export const SIGNUP_PHOTO: Record<RegisterableRole, PhotoName> = {
+  FOUNDER: "foundersHero",
+  INVESTOR: "investorsHero",
+  MENTOR: "mentorsHero",
+  INCUBATOR: "incubatorsHero",
+  UNIVERSITY: "universitiesHero",
+};
 
 export const PERSONA_GROUPS: { group: PersonaGroup; title: string; description: string }[] = [
   { group: "INDIVIDUAL", title: "As an individual", description: "You're joining for yourself." },

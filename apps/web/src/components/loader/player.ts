@@ -4,6 +4,8 @@ import type { Scene } from "./scene";
 const SHARPNESS = [2, 1.5, 1];
 /** If the median gap between frames is longer than this, drop a sharpness step. */
 const SLOW_FRAME_MS = 40;
+/** Longest side of the canvas in pixels: enough for a full laptop screen without straining its graphics. */
+const MAX_SIDE = 2560;
 /** Share of the frame that has to be in view for it to play. */
 const ON_SCREEN = 0.4;
 
@@ -70,9 +72,10 @@ export function play(root: HTMLElement, canvas: HTMLCanvasElement, scene: Scene,
   const seconds = (now: number) => (held >= 0 ? held : Math.max(0, now - zero)) / 1000;
   const still = () => motion.matches || tooSlow || savingData();
   const resize = () => {
-    const ratio = Math.min(window.devicePixelRatio || 1, SHARPNESS[sharpness] ?? 1);
-    canvas.width = Math.max(1, Math.round(Math.min(root.clientWidth * ratio, 2048)));
-    canvas.height = Math.max(1, Math.round(Math.min(root.clientHeight * ratio, 2048)));
+    const { clientWidth: width, clientHeight: height } = root;
+    const ratio = Math.min(window.devicePixelRatio || 1, SHARPNESS[sharpness] ?? 1, MAX_SIDE / Math.max(width, height, 1));
+    canvas.width = Math.max(1, Math.round(width * ratio));
+    canvas.height = Math.max(1, Math.round(height * ratio));
   };
   const paint = (t: number | "still") => {
     const { logo, tagline, glint } = scene.draw(t);

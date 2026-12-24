@@ -3,7 +3,7 @@
 import { useCurrentUser, useUniversity } from "@vittamhub/api-client";
 import { UserRole } from "@vittamhub/types";
 import { Avatar, Badge, Button, Card, ErrorState, Skeleton } from "@vittamhub/ui";
-import { ArrowRight, BookOpen, CheckCircle2, Globe, Lightbulb } from "@vittamhub/ui/icons";
+import { ArrowRight, BookOpen, Globe, Lightbulb } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
@@ -96,11 +96,8 @@ export default function UniversityDetailPage() {
             {university.programsOffered.length > 0 ? (
               <ul className="grid gap-4 sm:grid-cols-2">
                 {university.programsOffered.map((programme) => (
-                  <li key={programme} className="flex items-start gap-4 rounded-button border border-border p-4">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-button bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200">
-                      <Lightbulb className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <span className="body-5 pt-1.5 text-text-primary">{programme}</span>
+                  <li key={programme} className="body-5 rounded-button border border-border p-4 text-text-primary">
+                    {programme}
                   </li>
                 ))}
               </ul>
@@ -126,17 +123,14 @@ export default function UniversityDetailPage() {
         <aside className="flex flex-col gap-6 lg:sticky lg:top-24">
           <Card className="flex flex-col gap-4">
             <h2 className="title-2">Join {cell}</h2>
-            <ol className="flex flex-col gap-2">
+            <ul className="line-list text-text-secondary">
               {[
                 "Follow them to see campus events and calls in your feed",
                 website ? "Their website has how to join the cell" : "Ask about joining when they post an event",
               ].map((step) => (
-                <li key={step} className="flex items-start gap-2 caption-5">
-                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
-                  {step}
-                </li>
+                <li key={step}>{step}</li>
               ))}
-            </ol>
+            </ul>
             {website && (
               <Button variant="secondary" className="w-full" asChild>
                 <a href={website} target="_blank" rel="noopener noreferrer">

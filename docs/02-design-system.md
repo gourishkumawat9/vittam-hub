@@ -31,24 +31,31 @@ Components never reference `brand.600` or `neutral.900` directly — they use th
 
 ## Typography ([`typography.ts`](../packages/tokens/src/typography.ts))
 
-Two families with separate jobs since late November 2026, in the manner of BCG, J.P. Morgan and Goldman Sachs: a serif for what you read first, a plain sans for everything you work with. Both are self-hosted (see `apps/web/src/fonts/README.md`).
+Inspired by Apple's typography since December 2026 (owner's request; before that, Source Serif 4 headings over Manrope). One plain sans-serif family does everything, and size, weight and spacing do the work that a second typeface used to do:
 
-| Token | Family | Used for |
+- **One family: Inter**, self-hosted (see `apps/web/src/fonts/README.md`). Apple's San Francisco is licensed only for apps on Apple systems, so a website can't use it. Naming the visitor's system font first (`-apple-system`, `ui-sans-serif`) doesn't help either: Chrome answers those names on every system, so Android and Windows would show a different typeface each.
+- **Headings are semibold (600)** with tight lines: 1.05 to 1.13 from 32px up.
+- **Running text is 17px** on 25px lines, a lead paragraph is 19px, and secondary text is 14px. Nothing is smaller than 12px.
+- **Letter spacing belongs to the size.** Every `text-*` class carries its own: 0 at 12px, down to -0.022em at 80px. Never add `tracking-*` to a heading.
+- **No capitals with wide spacing** for small labels: an eyebrow above a heading is 17px semibold in sentence case, in brand blue. The month on a calendar tile (`DateTile`) is the one exception.
+
+| Class | Size / line | Used for |
 |---|---|---|
-| `fontFamily.display` | Source Serif 4 (400–600, 32pt optical size) | Page titles and section headings only: the `heading-*` classes, marketing `h1`/`h2`, the loading and status screens |
-| `fontFamily.heading` / `body` / `numeric` | Manrope | Card and panel titles (`title-*`), interface copy, buttons, forms, figures (with `tabular-nums`) |
-| `fontFamily.brand` | Henderson Sans, falling back to Manrope | Logo/wordmark only (licensed asset, not yet added) |
-| `fontFamily.mono` | System monospace | Request IDs and code only |
+| `text-xs` | 12 / 16 | Times, hints, badges |
+| `text-sm` | 14 / 20 | Secondary text, buttons, labels |
+| `text-base` | 17 / 25 | Running text, posts |
+| `text-lg` | 19 / 27 | Lead paragraphs |
+| `text-xl`, `text-2xl` | 21 / 28, 24 / 28 | Card and section titles |
+| `text-3xl`, `text-4xl` | 32 / 36, 40 / 44 | Page titles; marketing headings on a phone |
+| `text-5xl` to `text-7xl` | 48 / 52, 56 / 60, 80 / 84 | Marketing headings and heroes on a wide screen |
 
-Headings are set at a medium weight (500), not bold: serif display type carries authority through its shapes. Every line height sits on the 8px grid (12/20, 14/24, 16/24, 18/28, 20/32, 24/32, 32/40, 40/48, 48/56, 56/64, 72/80). Running text keeps lines under about 80 characters (`max-w-xl`/`max-w-2xl`).
+`fontFamily.display`, `heading`, `body` and `numeric` all point at Inter; the names stay so one job can get its own face later without touching components. `fontFamily.brand` is for the wordmark only (Henderson Sans, a licensed asset not yet added), and `fontFamily.mono` is for request IDs and code. Running text keeps lines under about 80 characters (`max-w-xl`/`max-w-2xl`).
 
-`textStyles` composes family + size + weight + tracking into named styles (`h1`, `bodyBase`, `metricLg`, ...) so a designer reviewing a screenshot can say "that should be `h3`" instead of "20px Manrope semibold" — the vocabulary is the token name.
+In the app, use the named text classes in `apps/web/src/styles/globals.css`, numbered from biggest to smallest within each role:
 
-In the app, the same idea is a set of text classes in `apps/web/src/styles/globals.css`, numbered from biggest to smallest within each role:
-
-- `heading-1` to `heading-6`: page and section titles, in the serif. A dashboard page title is `heading-4` (`heading-3` when the header has a photo); a section heading inside it (`SectionHeader`) is `heading-5`.
+- `heading-1` to `heading-6`: page and section titles. A dashboard page title is `heading-4` (`heading-3` when the header has a photo); a section heading inside it (`SectionHeader`) is `heading-5`.
 - `title-1` to `title-5`: card and panel titles (`PanelTitle` uses `title-3`), list item names (`title-4`).
-- `body-2` to `body-6`: running text (`body-2` is the 18px lead paragraph under a big title).
+- `body-2` to `body-6`: running text (`body-2` is the 19px lead paragraph under a big title).
 - `link-action`: the one inline-link style (action colour, underlined on hover).
 - `caption-1` to `caption-5`: secondary text in the muted grey (`caption-5` for hints under a field).
 
@@ -120,10 +127,16 @@ VittamHub draws its own icons; there is no stock icon library in the app (lucide
 
 **FAQ answers stay true.** The home page's questions (`data/faq.ts`) describe how the product works today: the free plan, connect requests, what "Verified" means, who sees documents, mentor sessions. When one of those rules changes, change the answer with it.
 
+**The community page starts with writing.** Its header holds the field to post from, the feed sits under one row of tabs (one kind at a time; on a phone the row scrolls sideways), and the side column has the next events, a way to a mentor and how to get good answers. A post's first line is shown as its headline when it is short (`splitPost`), an ordinary post has no label, and counts appear only once there is something to count, so a new community never shows rows of zeros. While nobody has posted, the page offers four ways to begin, each opening the composer on an outline to finish (`components/community/starters.ts`); it never shows made-up posts.
+
 **Photographs set the scene.** Each member's home and each directory (mentors, incubators, universities, investors, Discover, community) opens with `PageHeader photo=…`: the title on white beside a photograph. The audience pages and About pair a photo with a real product screen over its corner, and the home page's audience cards open with one. Photos live in `data/photos.ts` (pre-sized WebP in `public/images/photos`). Since December 2026 every one was made for VittamHub from the owner's image list: Indian settings, light and calm, no words or logos, people seen from behind, side-on or as hands. The About page says so ("None of them shows a VittamHub member"). Each photo shows what its page is for, and each page has its own: the audience pages (a founder building a prototype, an investor shown a prototype, a mentor at a drawing board, a workshop room, a college courtyard), each member's home (a founder's desk, an investor's desk, a mentor on a call, a pitch rehearsal, a campus lab), About (a shared co-working table), Discover (a demo day), the founders' mentorship page (a mentor going over sketches), the mentor directory (office hours), a founder's Investors page (a pitch deck taking shape), the incubator directory (a co-working floor), the university directory (the college courtyard again, until its own photo arrives), community (a meetup), two wide strips on the home page's audience cards, and three portrait panels on the status screens (an idea, guidance, investment). The social share card (`lib/og-card.tsx`) draws the official logo and tagline over `public/images/og/social-share.jpg`, whose left side is kept plain for them. Never landmarks, skylines or scenery that could be any website, and never a face presented as a member (CLAUDE.md §2).
 
 **Demo startups have their own made-up brand.** The two demo founder profiles carry a logo, a cover and a product picture of an invented product (`public/images/demo/`, set by the demo seed), each tagged "Demo startup, made up for VittamHub". A startup's first product screenshot shows on the public profile (Product section) and, uncropped, in the founder home's header in place of the stock photo.
 
-**Loading plays the brand film; other status screens show the journey.** While something loads (the root `loading.tsx`, waking the API, Google sign-in) the animated loader plays: `CinematicLoader` (`components/loader`), the same canvas story as the home page's `HeroFilm`, ending on the official logo. The owner asked for it back in December 2026 after it had been swapped for photographs, so keep it. `loading.tsx` shows it alone and fades it in after 400ms so quick loads never flash it; the other two pass it to `StatusScreen` as `illustration`, centred above the message and progress bar. Every other `StatusScreen` (outages, errors, 404, /unavailable) is the logo, tagline and message on white beside three tall photographs labelled "An idea", "Mentors and incubators" and "Investors"; on a phone they sit on top. A page can pass `photo` to show one photograph instead.
+**Login and sign-up have a photograph.** `AuthShell` puts a large rounded photograph beside the form, with "From first idea to first investor." on a white card at its foot; on phones and small tablets it is a short strip above the form. The login shows a founder at work, and the sign-up form a picture of what that kind of member does (`SIGNUP_PHOTO` in `data/account-types.ts`). The form sits straight on the page with no card around it, under the logo, aligned left.
+
+**No ticks as bullets.** A tick means something is done, chosen or verified. A short list of points is a `.line-list` (`globals.css`): one point per line with a hairline between, or a numbered list when the order matters. The owner found decorative ticks "very odd" (December 2026).
+
+**Loading plays the brand film on the whole screen; other status screens show the journey.** While something loads (the root `loading.tsx`, waking the API, Google sign-in) the animated loader fills the window: `CinematicLoader` (`components/loader`), the same canvas story as the home page's `HeroFilm`, ending on the official logo. The owner asked for it back, and then for full screen, in December 2026, so keep both. Its camera zooms to fit any window, from a narrow phone to a wide monitor. `loading.tsx` shows it alone and fades it in after 400ms so quick loads never flash it; the other two use `<StatusScreen loading>`, which sets a one-line title and the progress bar under the scene. Every other `StatusScreen` (outages, errors, 404, /unavailable) is the logo, tagline and message on white beside three tall photographs labelled "An idea", "Mentors and incubators" and "Investors"; on a phone they sit on top. A page can pass `photo` to show one photograph instead.
 
 **Public profiles read like a company page, in the order an investor reads one.** A cover across the top, the founder's own 4:1 picture or the light blue band when there isn't one (never a stock photo standing in for the company), with the logo overlapping it; the name, tagline, a one-line facts row and the stage, verified and raising chips; then four key numbers (`StatStrip`: stage, the raise, the lead traction number, the team). Tabs under the site bar (Overview, Product, Traction, Funding, Team, Milestones) follow the reader down the page. The story column holds those sections; the side column holds the key facts and what verification means today, plus, for a signed-out visitor, what a free account adds. Every section shows only what the founder filled in, and the owner sees a dashed prompt with a link to the wizard step where a section is still empty. Money follows the API's projection: revenue as a range or hidden for visitors as the founder chose, and the raise, goal, valuation, runway and use of funds only for investors and the owner, with a line saying so. Who is looking changes the actions: the owner gets "Edit profile" and changes pictures in place (a "Change cover" chip on the cover, a camera chip on the logo, "Add product pictures" in the bar at the top and in the Product section, and on each product picture "make main" and "remove"; `components/startups/ProfilePictures.tsx`, saved through `PATCH /v1/startups/me/pictures`), an investor "Save to watchlist" and a way back to Discover, other members "Follow". Demo profiles carry a line saying they are made up (CLAUDE.md §2). New profile fields belong in the key facts list or in one of the story sections.

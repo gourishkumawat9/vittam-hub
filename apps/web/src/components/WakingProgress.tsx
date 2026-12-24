@@ -23,7 +23,7 @@ export function WakingProgress() {
   return (
     <div className="flex w-full flex-col gap-2" aria-live="polite">
       <ProgressBar value={value} />
-      <p className="text-xs text-text-secondary">
+      <p className="text-xs text-text-secondary [@media(max-height:30rem)]:hidden">
         {seconds < EXPECTED_WAKE_SECONDS
           ? "This usually takes under a minute."
           : "Taking longer than usual. Hang tight, or try again shortly."}

@@ -59,7 +59,7 @@ export default function AboutPage() {
             {PRINCIPLES.map(({ icon: Icon, title, description }) => (
               <li key={title} className="flex flex-col gap-4 border-t-2 border-brand-primary pt-6">
                 <Icon className="h-8 w-8 text-brand-primary" aria-hidden="true" />
-                <h3 className="font-display text-2xl font-medium text-text-primary">{title}</h3>
+                <h3 className="font-display text-2xl font-semibold text-text-primary">{title}</h3>
                 <p className="leading-relaxed text-text-secondary">{description}</p>
               </li>
             ))}

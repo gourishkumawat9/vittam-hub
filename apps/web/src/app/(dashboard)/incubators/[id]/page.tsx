@@ -3,7 +3,7 @@
 import { useCurrentUser, useIncubator } from "@vittamhub/api-client";
 import { UserRole } from "@vittamhub/types";
 import { Avatar, Badge, Button, Card, ErrorState, Skeleton } from "@vittamhub/ui";
-import { CheckCircle2, ExternalLink, Globe, Layers, Rocket, Users } from "@vittamhub/ui/icons";
+import { ExternalLink, Globe, Layers, Rocket, Users } from "@vittamhub/ui/icons";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
@@ -171,12 +171,9 @@ export default function IncubatorDetailPage() {
               </Button>
             )}
             <div className="flex flex-col gap-2 border-t border-border pt-4">
-              <ol className="flex flex-col gap-2">
+              <ol className="caption-5 flex list-decimal flex-col gap-2 pl-4">
                 {HOW_TO_APPLY.map((step) => (
-                  <li key={step} className="flex items-start gap-2 caption-5">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
-                    {step}
-                  </li>
+                  <li key={step}>{step}</li>
                 ))}
               </ol>
             </div>

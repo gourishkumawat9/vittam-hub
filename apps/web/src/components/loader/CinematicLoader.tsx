@@ -13,17 +13,13 @@ const LOGO_SRC = "/brand/vittamhub-logo.svg";
 const LOADER_TAGLINE = "Nurturing Future Unicorns";
 
 export interface CinematicLoaderProps {
-  className?: string;
-  /** Line under the logo. */
-  tagline?: string;
   /** Fade in only after this many milliseconds, so loads that finish quickly never flash the loader. */
   appearAfter?: number;
-  /** "auto" switches to a 9:16 frame on portrait phone screens; "landscape" keeps 16:9, e.g. above a status message. */
-  framing?: "auto" | "landscape";
 }
 
 /**
- * VittamHub's loading animation, a ten-second loop in the site's own colours:
+ * VittamHub's loading animation, a ten-second loop in the site's own colours
+ * that fills the box it's in, which is the whole screen (owner's request):
  * founders push the Startups pillar to the Investors pillar, a bridge of
  * mentors, community and incubators joins them, the idea bubble of founders
  * who haven't joined yet is connected and pops into Startups, and startups
@@ -38,12 +34,7 @@ export interface CinematicLoaderProps {
  * playing the story. Decorative only (aria-hidden): the screen using it says
  * what is loading.
  */
-export function CinematicLoader({
-  className,
-  tagline = LOADER_TAGLINE,
-  appearAfter,
-  framing = "auto",
-}: CinematicLoaderProps) {
+export function CinematicLoader({ appearAfter }: CinematicLoaderProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -74,12 +65,7 @@ export function CinematicLoader({
   return (
     <div
       ref={rootRef}
-      className={cn(
-        styles.root,
-        framing === "auto" && styles.auto,
-        appearAfter !== undefined && styles.delayed,
-        className,
-      )}
+      className={cn(styles.root, appearAfter !== undefined && styles.delayed)}
       style={appearAfter !== undefined ? ({ "--appear-after": `${appearAfter}ms` } as CSSProperties) : undefined}
       aria-hidden="true"
     >
@@ -93,7 +79,7 @@ export function CinematicLoader({
             style={{ maskImage: `url(${LOGO_SRC})`, WebkitMaskImage: `url(${LOGO_SRC})` }}
           />
         </div>
-        <p className={styles.tagline}>{tagline}</p>
+        <p className={styles.tagline}>{LOADER_TAGLINE}</p>
       </div>
     </div>
   );

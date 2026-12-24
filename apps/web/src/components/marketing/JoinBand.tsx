@@ -23,7 +23,7 @@ export function JoinBand({
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
       <div className="mx-auto flex max-w-content flex-col items-start gap-8 px-6 py-16 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
-          <h2 className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">{title}</h2>
+          <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">{title}</h2>
           <p className="mt-4 text-lg text-white">{description}</p>
         </div>
         <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">

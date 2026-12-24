@@ -209,7 +209,7 @@ function MandateCard({ mandate }: { mandate: InvestmentMandate }) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="caption-4 uppercase tracking-wide">Best fits</p>
+        <p className="caption-4">Best fits</p>
         {isLoading ? (
           <div className="flex flex-col gap-2">
             <Skeleton className="h-14 w-full" />
@@ -235,8 +235,8 @@ function MandateCard({ mandate }: { mandate: InvestmentMandate }) {
                     .filter((reason) => reason.matched)
                     .slice(0, 3)
                     .map((reason) => (
-                      <span key={reason.key} className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] text-brand-800">
-                        <Check className="h-3 w-3" aria-hidden="true" /> {reason.label}
+                      <span key={reason.key} className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-800">
+                        {reason.label}
                       </span>
                     ))}
                 </div>

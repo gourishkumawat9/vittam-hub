@@ -33,15 +33,15 @@ export function CommunitySection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="flex w-[82%] shrink-0 snap-start flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-sm md:w-auto"
+              className="flex w-[82%] shrink-0 snap-start flex-col gap-4 rounded-card border border-border bg-surface p-6 lg:p-8 shadow-sm md:w-auto"
             >
-              <h3 className="flex items-center gap-2 font-heading text-base font-semibold text-text-primary">
-                <post.icon className="h-5 w-5 shrink-0 text-brand-primary" aria-hidden="true" />
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-brand-700 dark:text-brand-300">
+                <post.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                 {post.kind}
               </h3>
-              <figure className="flex flex-1 flex-col justify-between gap-4 rounded-button bg-background-secondary p-4">
-                <blockquote className="text-sm text-text-primary">{post.content}</blockquote>
-                <figcaption className="text-xs text-text-secondary">{post.author}</figcaption>
+              <figure className="flex flex-1 flex-col justify-between gap-6">
+                <blockquote className="text-base text-text-primary">{post.content}</blockquote>
+                <figcaption className="text-sm text-text-secondary">{post.author}</figcaption>
               </figure>
             </motion.li>
           ))}
