@@ -32,6 +32,8 @@ Read this before working here. It is a list of rules, not a diary: most importan
 
 6. **[2026-12-22] Opening a form changes its values:** unanswered fields turn from missing into "". Counting that as an edit told founders they had unsaved changes.
    Do instead: compare answers with `answersKey()` in `apps/web/src/hooks/useAutosave.ts`, never raw JSON.
+7. **[2026-12-29] Pages kept saying founders can find mentors, incubators and universities, or hear their posts.** They can't while a role is missing from `FOUNDER_VISIBLE_ROLES`.
+   Do instead: when that list changes, reword `data/audiences.ts`, the role home screens (`components/dashboard/home`) and the sign-up steps (`onboarding/role-steps`) together.
 7. **[2026-12-24] Chrome answers `-apple-system` and `ui-sans-serif` on every system**, so putting them before the site's own font gives Android and Windows visitors another typeface.
    Do instead: keep `var(--font-sans)` first (`packages/tokens/src/typography.ts`).
 

@@ -117,7 +117,7 @@ export default function MentorSessionsPage() {
             title={isMentor ? "No requests waiting" : "Nothing waiting for a reply"}
             description={
               isMentor
-                ? "New requests from founders show up here, with what they want to talk about and when they're free."
+                ? "Session requests from founders open soon. Until then, the VittamHub team introduces you by email."
                 : "Requests you send to mentors wait here until they reply."
             }
             action={

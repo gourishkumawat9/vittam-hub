@@ -24,14 +24,14 @@ function missingFromPage(incubator: IncubatorWithPrograms) {
   return missing;
 }
 
-/** The incubator's card as founders see it in the directory, and what would make it more complete. */
+/** The incubator's card as it looks in the directory, and what would make it more complete. */
 export function IncubatorProfilePreview({ incubator }: { incubator: IncubatorWithPrograms }) {
   const openCalls = openCallCount(incubator.programs);
   const missing = missingFromPage(incubator);
 
   return (
     <Card className="flex flex-col gap-4">
-      <PanelTitle icon={Eye} title="How founders see you" />
+      <PanelTitle icon={Eye} title="How your profile looks" />
       <div className="flex flex-col gap-4 rounded-button border border-border p-4">
         <div className="flex items-center gap-4">
           <Avatar name={incubator.organizationName} src={incubator.logoUrl} size="md" className="rounded-button" />

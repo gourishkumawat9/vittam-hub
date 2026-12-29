@@ -14,7 +14,7 @@ import { PageHeader } from "@/components/dashboard/PageHeader";
 /**
  * Every listed mentor, searchable by expertise. Each card says who they are,
  * what they help with, and how their sessions are priced, and opens their
- * profile to request a session.
+ * profile.
  */
 export default function MentorsDirectoryPage() {
   const [filters, setFilters] = useState<MentorSearchFilters>({ page: 1, pageSize: 20 });
@@ -27,7 +27,7 @@ export default function MentorsDirectoryPage() {
       <PageHeader
         photo="mentorsDirectory"
         title="Mentors"
-        description="Search by expertise and request a session with your question. A mentor sets the time once they accept."
+        description="Search by expertise to see what each mentor helps with and how they meet founders."
       />
 
       <Card className="flex flex-col gap-2">

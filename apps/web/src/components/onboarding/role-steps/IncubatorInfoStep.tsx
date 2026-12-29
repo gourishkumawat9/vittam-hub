@@ -93,7 +93,7 @@ export function IncubatorInfoStep({ defaultValues, onBack, isEditing = false }: 
       <StepHeader
         title={isAccelerator ? "Your accelerator" : "Your incubator"}
         minutes={3}
-        description="Founders find you by sector and location, then decide on your programmes. The first part takes a minute."
+        description="People find you by sector and location, then look at your programmes. The first part takes a minute."
       />
 
       <FieldSection title="The organisation">
@@ -142,7 +142,7 @@ export function IncubatorInfoStep({ defaultValues, onBack, isEditing = false }: 
         )}
       </FieldSection>
 
-      <FieldSection title="Your page" description="What founders see when they open it.">
+      <FieldSection title="Your page" description="What people see when they open it.">
         <Controller
           control={control}
           name="logoUrl"
@@ -178,7 +178,7 @@ export function IncubatorInfoStep({ defaultValues, onBack, isEditing = false }: 
         />
       </MoreDetails>
 
-      <FieldSection title="Programmes" description="Optional. Add the ones founders can apply to now; each shows on your page with its link.">
+      <FieldSection title="Programmes" description="Optional. Add the ones taking applications now; each shows on your page with its link.">
         {programs.fields.map((field, index) => (
           <div key={field.id} className="flex flex-col gap-4 rounded-card border border-border p-4">
             <div className="flex items-start gap-2">
