@@ -214,6 +214,9 @@ async function roleSection(prisma: Db, userId: string, role: string): Promise<Dr
           "sessionFeeAmount",
           "sessionLengthMinutes",
           "firstSessionFree",
+          "groupFeePerFounder",
+          "freeForIdeaStage",
+          "sponsoredSessions",
         ]),
       };
     }
