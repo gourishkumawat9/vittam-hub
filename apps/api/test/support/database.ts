@@ -19,5 +19,14 @@ export async function truncateAll(): Promise<void> {
     .filter((t) => t !== "_prisma_migrations")
     .map((t) => `"${TEST_SCHEMA}"."${t}"`);
   if (tables.length === 0) return;
-  await testDb.$executeRawUnsafe(`TRUNCATE ${tables.join(", ")} RESTART IDENTITY CASCADE;`);
+  // Work a request started without waiting for it (such as the verification recompute) can still be
+  // running when the next test begins. Postgres then ends one of the two as a deadlock (40P01), so try again.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await testDb.$executeRawUnsafe(`TRUNCATE ${tables.join(", ")} RESTART IDENTITY CASCADE;`);
+      return;
+    } catch (error) {
+      if (attempt === 3 || !String(error).includes("40P01")) throw error;
+    }
+  }
 }
