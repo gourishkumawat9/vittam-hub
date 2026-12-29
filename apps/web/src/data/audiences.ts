@@ -227,6 +227,8 @@ export const AUDIENCES: Audience[] = [
       },
     ],
   },
+  // Founders can't see mentors yet, so the team introduces them (/founder/mentorship).
+  // Reword this page when MENTOR joins FOUNDER_VISIBLE_ROLES.
   {
     id: "mentors",
     photo: "mentorsHero",
@@ -238,8 +240,8 @@ export const AUDIENCES: Audience[] = [
     cardBlurb: "List your expertise, choose the sessions you offer, and accept the founder requests that fit.",
     heroTitle: "Help founders skip the mistakes you've already made.",
     heroIntro:
-      "Create a mentor profile with your expertise, industries and the sessions you offer. Founders send you session requests saying what they want to discuss, and you choose which ones to accept.",
-    metaDescription: "Create a mentor profile, choose the sessions you offer, and accept session requests from founders.",
+      "Create a mentor profile with your expertise, industries and the sessions you offer. When a founder needs what you know, the VittamHub team introduces you, and you choose who to meet.",
+    metaDescription: "Create a mentor profile and say what you can help with. The VittamHub team introduces you to founders who need it, and you choose who to meet.",
     registerRole: "mentor",
     role: UserRole.MENTOR,
     earlyAccess: "mentor",
@@ -248,7 +250,7 @@ export const AUDIENCES: Audience[] = [
       {
         icon: UserCircle,
         title: "Mentor profile",
-        description: "Your headline, expertise, industries, experience and languages, listed in the mentor directory founders browse.",
+        description: "Your headline, expertise, industries, experience and languages in one place, so the VittamHub team can match you with the right founders.",
       },
       {
         icon: CalendarClock,
@@ -270,21 +272,21 @@ export const AUDIENCES: Audience[] = [
     steps: [
       { title: "Create your account", description: "Choose Mentor and sign up with your email. It's free." },
       { title: "Build your profile", description: "Add your expertise, industries, languages and the session types you offer." },
-      { title: "Get found", description: "Founders find you in the mentor directory and send session requests." },
-      { title: "Choose your sessions", description: "Accept the requests that fit your time and expertise, and decline the rest." },
+      { title: "Get introduced", description: "The VittamHub team gets in touch when a founder needs your expertise." },
+      { title: "Choose who you meet", description: "Say yes to the founders who fit your time and expertise, and no to the rest." },
     ],
     faq: [
       {
-        question: "Who can send me a session request?",
-        answer: "Founders on VittamHub. Each request says what they'd like to discuss and when suits them.",
+        question: "Who will I be introduced to?",
+        answer: "Founders on VittamHub who have asked the team for help with something you know. Session requests sent by founders themselves open soon.",
       },
       {
-        question: "Can I turn a request down?",
-        answer: "Yes. You accept or decline every request yourself, and a founder can ask again later.",
+        question: "Can I say no to a founder?",
+        answer: "Yes. You decide which founders you meet.",
       },
       {
         question: "Is it free to be a mentor?",
-        answer: "Yes. Creating a mentor profile and receiving requests is free.",
+        answer: "Yes. Creating a mentor profile and being introduced to founders is free.",
       },
     ],
   },
