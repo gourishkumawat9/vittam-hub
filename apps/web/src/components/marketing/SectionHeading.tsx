@@ -32,9 +32,9 @@ export function SectionHeading({ eyebrow, title, description, align = "center", 
       )}
     >
       <div className={cn("flex flex-col gap-4", align === "center" && !action && "items-center")}>
-        <span className="text-sm font-semibold text-brand-700 dark:text-brand-300">{eyebrow}</span>
-        <Heading className="font-display text-3xl font-medium tracking-tight text-text-primary sm:text-4xl">{title}</Heading>
-        {description && <p className="body-2 text-text-secondary">{description}</p>}
+        <span className="text-base font-semibold text-brand-700 dark:text-brand-300">{eyebrow}</span>
+        <Heading className="font-display text-3xl font-semibold text-text-primary sm:text-4xl lg:text-5xl">{title}</Heading>
+        {description && <p className="body-2 text-balance text-text-secondary">{description}</p>}
       </div>
       {action}
     </motion.div>

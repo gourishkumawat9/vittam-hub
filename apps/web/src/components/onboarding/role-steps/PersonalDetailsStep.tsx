@@ -159,7 +159,7 @@ export function PersonalDetailsStep({
 
         <Textarea
           label="A line about you"
-          rows={2}
+          rows={3}
           placeholder={bioPlaceholder}
           hint="One or two sentences on your background"
           {...register("bio")}

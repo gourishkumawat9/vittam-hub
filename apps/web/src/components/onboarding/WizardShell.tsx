@@ -122,7 +122,7 @@ function StepNav({
         ) : (
           <span
             className={cn(
-              "font-numeric flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
+              "font-numeric flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold",
               isComplete ? "bg-brand-700 text-white" : isActive ? "bg-brand-700 text-white" : "bg-border text-text-secondary",
             )}
           >

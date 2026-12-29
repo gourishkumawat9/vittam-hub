@@ -77,7 +77,7 @@ export function NotificationBell() {
                     <div className={`px-4 py-4 transition-colors hover:bg-background-secondary ${notification.readAt ? "" : "bg-brand-50"}`}>
                       <p className="text-sm font-medium text-text-primary">{notification.title}</p>
                       <p className="mt-0.5 text-xs text-text-secondary">{notification.body}</p>
-                      <p className="mt-1 text-[11px] text-text-secondary">{formatRelativeTime(notification.createdAt)}</p>
+                      <p className="mt-1 text-xs text-text-secondary">{formatRelativeTime(notification.createdAt)}</p>
                     </div>
                   );
                   return notification.linkUrl ? (

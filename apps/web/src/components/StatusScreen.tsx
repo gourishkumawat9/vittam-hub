@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { Logo } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
+import { CinematicLoader } from "@/components/loader/CinematicLoader";
 import type { PhotoName } from "@/data/photos";
 import { cn } from "@/lib/utils";
 
@@ -15,19 +16,19 @@ export interface StatusScreenProps {
   /** One photograph beside the message (data/photos.ts) instead of the founder's journey. */
   photo?: PhotoName;
   /**
-   * Shown above the message in place of the photographs, centred on white:
-   * the animated `CinematicLoader` while something loads (waking the API,
-   * signing in with Google), as the owner asked in December 2026.
+   * Something is loading (waking the API, signing in with Google): the brand
+   * animation fills the whole screen and the message sits under it, as the
+   * owner asked in December 2026.
    */
-  illustration?: ReactNode;
+  loading?: boolean;
   className?: string;
 }
 
 /**
  * The one full-page VittamHub screen for anything that isn't a normal page:
  * loading, waking the API, signing in with Google, outages, crashes and 404s.
- * While something loads, the animated loader sits above the message
- * (`illustration`). Otherwise the founder's journey fills one side (on a
+ * While something loads, the brand animation fills the screen above the
+ * message (`loading`). Otherwise the founder's journey fills one side (on a
  * phone, the top) in three photographs, and the message sits on white beside
  * it, under the logo and the tagline, so every one of those moments says what
  * VittamHub is for.
@@ -38,24 +39,17 @@ export function StatusScreen({
   eyebrow,
   children,
   photo,
-  illustration,
+  loading = false,
   className,
 }: StatusScreenProps) {
-  if (illustration) {
+  if (loading) {
     return (
-      <div
-        className={cn(
-          "flex min-h-screen w-full flex-col items-center justify-center gap-6 bg-background px-6 py-12 text-center",
-          className,
-        )}
-      >
-        {illustration}
-        <div className="flex max-w-md flex-col items-center gap-4">
-          {eyebrow && <p className="font-display text-7xl font-medium text-brand-700 dark:text-brand-300">{eyebrow}</p>}
-          <h1 className="heading-3">{title}</h1>
-          {description && <p className="body-2 text-text-secondary">{description}</p>}
+      <div className={cn("relative h-svh w-full overflow-hidden bg-background", className)}>
+        <CinematicLoader />
+        <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-md flex-col gap-3 px-6 pb-8 text-center [@media(max-height:30rem)]:gap-1 [@media(max-height:30rem)]:pb-3">
+          <h1 className="heading-5">{title}</h1>
+          {children}
         </div>
-        {children && <div className="flex w-full max-w-sm flex-col items-center gap-4">{children}</div>}
       </div>
     );
   }
@@ -79,7 +73,7 @@ export function StatusScreen({
         </div>
         <div className="flex flex-1 flex-col justify-center gap-8 py-12">
           <div className="flex max-w-md flex-col gap-4">
-            {eyebrow && <p className="font-display text-7xl font-medium text-brand-700 dark:text-brand-300">{eyebrow}</p>}
+            {eyebrow && <p className="font-display text-7xl font-semibold text-brand-700 dark:text-brand-300">{eyebrow}</p>}
             <h1 className="heading-3">{title}</h1>
             {description && <p className="body-2 text-text-secondary">{description}</p>}
           </div>

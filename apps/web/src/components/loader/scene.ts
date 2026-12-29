@@ -26,9 +26,9 @@
  * seconds and every third leaving as a unicorn.
  *
  * The world is measured in units: the floor is y = 0, up is negative, and the
- * frame is 100 units tall. Landscape and portrait frames share the world and
- * differ only in the camera; a third camera, closer in, serves frames that
- * are only a little wider than tall, such as the landing page's 4:3. The logo and tagline aren't drawn here: they're
+ * frame is 100 units tall. The loader fills the window, so its landscape and
+ * portrait cameras zoom to fit any shape; a third camera, closer in, serves
+ * the landing page's 4:3. The logo and tagline aren't drawn here: they're
  * live HTML over the canvas (see CinematicLoader), which this scene times.
  */
 import { CYCLE, STORY_END } from "./constants";
@@ -296,9 +296,10 @@ function sunk(t: number, delay: number): number {
 
 type Framing = "landscape" | "compact" | "portrait";
 
-function camera(t: number, framing: Framing): { x: number; zoom: number } {
+/** `aspect` is the frame's width over its height: a narrower one is seen from further back, so nothing is cut off. */
+function camera(t: number, framing: Framing, aspect: number): { x: number; zoom: number } {
   const push = 0.04 * (inOutSine(seg(t, 0.2, 7.6)) - inOutSine(seg(t, 7.6, 8.4)));
-  if (framing === "landscape") return { x: 0, zoom: 1.22 * (1 + push) };
+  if (framing === "landscape") return { x: 0, zoom: 1.22 * Math.min(1, aspect / 1.3) * (1 + push) };
   if (framing === "compact") {
     // Closer in: start on the founders' side, keep the founder with the idea in
     // view, and settle between the pillars once they've joined the others.
@@ -310,7 +311,7 @@ function camera(t: number, framing: Framing): { x: number; zoom: number } {
   // when there's nothing on the floor.
   const x =
     -26 + 19 * inOutCubic(seg(t, 1.45, 3.0)) + 6 * inOutSine(seg(t, 5.6, 6.3)) - 25 * inOutSine(seg(t, 8.4, 9.4));
-  return { x, zoom: 0.7 * (1 + push) };
+  return { x, zoom: 0.7 * Math.min(1.35, (aspect * 16) / 9) * (1 + push) };
 }
 
 function cubic(p: readonly [V2, V2, V2, V2], u: number): V2 {
@@ -1419,9 +1420,9 @@ export function createScene(
     c.clearRect(0, 0, w, h);
     if (w < 2 || h < 2) return overlay;
     const unit = h / 100;
-    const framing: Framing = h > w ? "portrait" : w / h < 1.6 ? "compact" : "landscape";
-    const floorY = h * { portrait: 0.76, compact: 0.73, landscape: 0.716 }[framing];
-    const cam = camera(t, framing);
+    const framing: Framing = live ? "compact" : h > w ? "portrait" : "landscape";
+    const floorY = h * { portrait: 0.76, compact: 0.73, landscape: 0.66 }[framing];
+    const cam = camera(t, framing, w / h);
     const k = unit * cam.zoom;
     const PIVOT = -20;
     const e = w / 2 - cam.x * k;

@@ -7,7 +7,6 @@ import { useState } from "react";
 
 import { StatusScreen } from "@/components/StatusScreen";
 import { WakingProgress } from "@/components/WakingProgress";
-import { CinematicLoader } from "@/components/loader/CinematicLoader";
 import { cn } from "@/lib/utils";
 
 const PROVIDERS = [
@@ -118,8 +117,7 @@ export function OAuthButtons({ className, persona }: { className?: string; perso
         >
           <StatusScreen
             title={`Connecting to ${connecting}`}
-            description="Getting VittamHub ready to sign you in."
-            illustration={<CinematicLoader framing="landscape" />}
+            loading
           >
             <WakingProgress />
           </StatusScreen>

@@ -106,7 +106,7 @@ export const PHOTOS = {
     "A young founder at a desk by a jaali window, with a laptop, a notebook of boxes and arrows, and sticky notes on the wall",
     1600,
     1066,
-    "40% 50%",
+    "40% 25%",
   ),
   /** An investor's desk, a chair waiting for a founder. Investor home. */
   investorHome: photo(

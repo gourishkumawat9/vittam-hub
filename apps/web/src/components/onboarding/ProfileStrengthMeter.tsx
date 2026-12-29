@@ -46,7 +46,7 @@ export function StrengthBar({ percent, className }: { percent: number; className
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="font-numeric text-3xl font-bold tracking-tight text-text-primary">{percent}%</span>
+        <span className="font-numeric text-3xl font-bold text-text-primary">{percent}%</span>
         <span className={cn("text-xs font-semibold", style.text)}>{style.label}</span>
       </div>
       <div

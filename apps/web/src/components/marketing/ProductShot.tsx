@@ -13,7 +13,7 @@ export interface ProductShotImage {
   device?: "browser" | "phone";
 }
 
-const demoTag = "rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand-800";
+const demoTag = "rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-800";
 
 /**
  * A real VittamHub screen in a light browser (or phone) frame: the site's
@@ -65,7 +65,7 @@ export function ProductShot({
         <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#F87171]/70" />
         <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]/70" />
         <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#34D399]/70" />
-        <span className="ml-3 min-w-0 truncate rounded-sm bg-surface px-2.5 py-0.5 text-[11px] text-text-secondary">
+        <span className="ml-3 min-w-0 truncate rounded-sm bg-surface px-2.5 py-0.5 text-xs text-text-secondary">
           vittamhub.com{image.path}
         </span>
         <span className={cn(demoTag, "ml-auto shrink-0")}>Demo data</span>

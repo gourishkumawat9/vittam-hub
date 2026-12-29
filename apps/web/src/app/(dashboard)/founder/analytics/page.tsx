@@ -74,7 +74,7 @@ function WeeklyViewsChart({ buckets }: { buckets: { label: string; count: number
           {ticks.map((tick) => (
             // Centred on its value, so the line sits exactly where a bar of that height ends.
             <div key={tick} className="absolute inset-x-0 flex translate-y-1/2 items-center gap-2" style={{ bottom: `${(tick / top) * 100}%` }}>
-              <span className="w-6 shrink-0 text-right font-numeric text-[11px] text-text-secondary">{tick}</span>
+              <span className="w-6 shrink-0 text-right font-numeric text-xs text-text-secondary">{tick}</span>
               <span className={cn("h-px flex-1", tick === 0 ? "bg-border" : "bg-border/50")} />
             </div>
           ))}
@@ -105,7 +105,7 @@ function WeeklyViewsChart({ buckets }: { buckets: { label: string; count: number
               />
               <span
                 className={cn(
-                  "absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] text-text-secondary",
+                  "absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs text-text-secondary",
                   // Every other week on narrow screens, so labels never collide.
                   index % 2 === 1 && "hidden sm:inline",
                   index % 2 === 0 && "inline",

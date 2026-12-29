@@ -51,7 +51,7 @@ const preset: Partial<Config> = {
       // tuples are readonly, so spread each into a fresh mutable array.
       fontFamily: Object.fromEntries(Object.entries(fontFamily).map(([key, value]) => [key, [...value]])),
       fontSize: Object.fromEntries(
-        Object.entries(fontSize).map(([key, { size, lineHeight }]) => [key, [size, { lineHeight }]]),
+        Object.entries(fontSize).map(([key, { size, ...rest }]) => [key, [size, rest]]),
       ),
       letterSpacing,
       spacing,

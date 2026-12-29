@@ -3,7 +3,7 @@
 import { useDeleteDocument, useDocumentDownloadUrl, useDocuments, useUploadDocument, uploadFile } from "@vittamhub/api-client";
 import { DocumentType } from "@vittamhub/types";
 import { Badge, Button, Card, EmptyState, Select, useToast } from "@vittamhub/ui";
-import { BadgeCheck, CheckCircle2, FileText, FolderLock, Lock, ShieldCheck, Trash2 } from "@vittamhub/ui/icons";
+import { CheckCircle2, FileText, FolderLock, Lock, ShieldCheck, Trash2 } from "@vittamhub/ui/icons";
 import { formatRelativeTime } from "@vittamhub/utils";
 import Link from "next/link";
 import { useState } from "react";
@@ -164,14 +164,11 @@ export default function DocumentVaultPage() {
             const doc = latestOf(slot.type);
             return (
               <Card key={slot.type} className={cn("flex items-start gap-4", !doc && "border-dashed")}>
-                <span
-                  className={cn(
-                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
-                    doc ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200" : "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200",
-                  )}
-                >
-                  {doc ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : <BadgeCheck className="h-4 w-4" aria-hidden="true" />}
-                </span>
+                {doc ? (
+                  <CheckCircle2 className="h-6 w-6 shrink-0 text-brand-700 dark:text-brand-300" aria-label="Uploaded" />
+                ) : (
+                  <FileText className="h-6 w-6 shrink-0 text-brand-primary" aria-hidden="true" />
+                )}
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                   <div className="flex flex-col gap-0.5">
                     <h3 className="title-3">{DOCUMENT_LABEL[slot.type]}</h3>

@@ -45,7 +45,7 @@ export function StatStrip({ stats, className }: { stats: Stat[]; className?: str
                 stat.label
               )}
             </dt>
-            <dd className="font-display font-numeric text-3xl font-medium text-text-primary">{stat.value}</dd>
+            <dd className="font-display font-numeric text-3xl font-semibold text-text-primary">{stat.value}</dd>
             {stat.hint && <dd className="caption-5">{stat.hint}</dd>}
           </div>
         );

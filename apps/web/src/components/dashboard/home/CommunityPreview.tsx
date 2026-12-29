@@ -45,7 +45,7 @@ export function CommunityPreview({ limit = 3, emptyHint }: { limit?: number; emp
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="body-5 truncate text-text-primary">{post.author.fullName}</span>
-                  <Badge variant="neutral">{POST_TYPE_LABEL[post.type]}</Badge>
+                  {post.type !== "FOUNDER_POST" && <Badge variant="neutral">{POST_TYPE_LABEL[post.type]}</Badge>}
                   <span className="caption-5">{formatRelativeTime(post.createdAt)}</span>
                 </div>
                 <Link href="/community" className="body-6 line-clamp-2 text-text-secondary transition-colors duration-300 ease-base hover:text-text-primary">

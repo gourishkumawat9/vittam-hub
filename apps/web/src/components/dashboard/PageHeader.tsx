@@ -34,7 +34,7 @@ export function PageHeader({
   className?: string;
 }) {
   if (photo || picture) {
-    const media = "h-48 sm:h-56 lg:order-2 lg:h-auto lg:min-h-[320px]";
+    const media = "h-40 sm:h-56 lg:order-2 lg:h-auto lg:min-h-[320px]";
     return (
       <header
         className={cn(

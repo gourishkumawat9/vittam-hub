@@ -32,10 +32,10 @@ export const createPostInputSchema = z
       .transform((value) => (value === "" ? undefined : value)),
     eventLocation: z.string().max(200).optional(),
     eventUrl: optionalHttpUrlSchema,
-    pollOptions: z.array(z.string().min(1).max(120)).min(2).max(10).optional(),
+    pollOptions: z.array(z.string().min(1).max(120)).min(2, "A poll needs at least two answers").max(10).optional(),
   })
   .refine((data) => data.type !== "POLL" || (data.pollOptions?.length ?? 0) >= 2, {
-    message: "A poll needs at least two options",
+    message: "A poll needs at least two answers",
     path: ["pollOptions"],
   })
   .refine((data) => data.type !== "EVENT" || !!data.eventStartsAt, {

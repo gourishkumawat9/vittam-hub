@@ -1,80 +1,54 @@
 /**
- * Type system: two families with separate jobs, in the manner of the big
- * consulting and banking sites (a serif for what you read first, a plain sans
- * for everything you work with).
- *   - `display`: Source Serif 4, for page titles and section headings only
- *     (the `heading-*` classes in globals.css).
- *   - `heading` / `body` / `numeric`: Manrope, for card titles, interface
- *     copy, buttons, forms and figures (tabular digits via `.font-numeric`).
+ * Type system, inspired by Apple's (December 2026, owner's request): one
+ * sans-serif family for everything, headings in semibold with tight lines and
+ * tight letter spacing, and generous 17px running text.
  *
- * Each stack leads with a `var(--font-*)` custom property, not a literal font
- * name: next/font (see apps/web/src/lib/fonts.ts) self-hosts the font under a
- * hashed internal family name and only exposes it through that CSS variable
- * on <body>. The literal name after the variable is a plain-CSS fallback.
+ * The family is Inter, the closest open relative of Apple's San Francisco.
+ * San Francisco itself is licensed only for apps on Apple's own systems, so a
+ * website can't ship it. Naming the visitor's system font first
+ * (`-apple-system`, `ui-sans-serif`) isn't a way round it: Chrome answers
+ * those names on every system, so Android and Windows would get Roboto and
+ * Segoe UI instead.
+ *
+ * The stack leads with a `var(--font-sans)` custom property, not a literal
+ * font name: next/font (see apps/web/src/lib/fonts.ts) self-hosts the font
+ * under a hashed internal family name and only exposes it through that CSS
+ * variable on <body>. The literal name after it is a plain-CSS fallback.
  */
+const sans = ["var(--font-sans, Inter)", "system-ui", "sans-serif"] as const;
 
+/** One family, with a name per job so a job can get its own face later. */
 export const fontFamily = {
-  brand: ["var(--font-brand, var(--font-heading, Manrope))", "sans-serif"], // Logo / wordmark only, falls back to Manrope until Henderson Sans is wired up
-  display: ["var(--font-display, 'Source Serif 4')", "Georgia", "Cambria", "'Times New Roman'", "serif"],
-  heading: ["var(--font-heading, Manrope)", "system-ui", "sans-serif"],
-  body: ["var(--font-heading, Manrope)", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
-  numeric: ["var(--font-heading, Manrope)", "system-ui", "sans-serif"],
+  brand: ["var(--font-brand, var(--font-sans, Inter))", "sans-serif"], // Logo / wordmark only, falls back to Inter until Henderson Sans is wired up
+  display: sans, // Page titles and section headings
+  heading: sans, // Card and panel titles
+  body: sans, // Everything else
+  numeric: sans, // Figures (tabular digits via `.font-numeric`)
   mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"], // Code and IDs only
 } as const;
 
 /**
- * Type scale in rem (1rem = 16px). Every line height lands on the 8px grid
- * (or its 4px half-step for the two smallest sizes). Running text is set
- * generously (16/24 and up, about 1.5) and headings tighter (about 1.2), the
- * way editorial sites do it.
+ * Type scale in rem (1rem = 16px), on the sizes and line heights apple.com
+ * uses. The bigger the text, the tighter its lines (1.47 for running text down
+ * to 1.05 for the largest heading) and its letters. Letter spacing belongs to
+ * the size, so a heading never needs a `tracking-*` class.
  */
 export const fontSize = {
-  xs: { size: "0.75rem", lineHeight: "1.25rem" }, // 12/20
-  sm: { size: "0.875rem", lineHeight: "1.5rem" }, // 14/24
-  base: { size: "1rem", lineHeight: "1.5rem" }, // 16/24
-  lg: { size: "1.125rem", lineHeight: "1.75rem" }, // 18/28
-  xl: { size: "1.25rem", lineHeight: "2rem" }, // 20/32
-  "2xl": { size: "1.5rem", lineHeight: "2rem" }, // 24/32
-  "3xl": { size: "2rem", lineHeight: "2.5rem" }, // 32/40
-  "4xl": { size: "2.5rem", lineHeight: "3rem" }, // 40/48
-  "5xl": { size: "3rem", lineHeight: "3.5rem" }, // 48/56
-  "6xl": { size: "3.5rem", lineHeight: "4rem" }, // 56/64
-  "7xl": { size: "4.5rem", lineHeight: "5rem" }, // 72/80
-} as const;
-
-export const fontWeight = {
-  regular: 400,
-  medium: 500,
-  semibold: 600,
-  bold: 700,
+  xs: { size: "0.75rem", lineHeight: "1rem", letterSpacing: "0" }, // 12/16
+  sm: { size: "0.875rem", lineHeight: "1.25rem", letterSpacing: "-0.006em" }, // 14/20
+  base: { size: "1.0625rem", lineHeight: "1.5625rem", letterSpacing: "-0.011em" }, // 17/25
+  lg: { size: "1.1875rem", lineHeight: "1.6875rem", letterSpacing: "-0.012em" }, // 19/27
+  xl: { size: "1.3125rem", lineHeight: "1.75rem", letterSpacing: "-0.013em" }, // 21/28
+  "2xl": { size: "1.5rem", lineHeight: "1.75rem", letterSpacing: "-0.014em" }, // 24/28
+  "3xl": { size: "2rem", lineHeight: "2.25rem", letterSpacing: "-0.016em" }, // 32/36
+  "4xl": { size: "2.5rem", lineHeight: "2.75rem", letterSpacing: "-0.018em" }, // 40/44
+  "5xl": { size: "3rem", lineHeight: "3.25rem", letterSpacing: "-0.02em" }, // 48/52
+  "6xl": { size: "3.5rem", lineHeight: "3.75rem", letterSpacing: "-0.021em" }, // 56/60
+  "7xl": { size: "5rem", lineHeight: "5.25rem", letterSpacing: "-0.022em" }, // 80/84
 } as const;
 
 export const letterSpacing = {
-  tighter: "-0.02em", // large display headings
-  tight: "-0.01em", // H1–H3
   normal: "0",
-  wide: "0.01em", // eyebrow / overline labels
-  wider: "0.04em", // all-caps micro labels
-} as const;
-
-/**
- * Named semantic styles — this is what components should consume
- * (e.g. `text.h1`, `text.bodyBase`), not raw fontSize/weight combos.
- */
-export const textStyles = {
-  display: { font: fontFamily.display, size: fontSize["7xl"], weight: fontWeight.medium, tracking: letterSpacing.tighter },
-  h1: { font: fontFamily.display, size: fontSize["5xl"], weight: fontWeight.medium, tracking: letterSpacing.tight },
-  h2: { font: fontFamily.display, size: fontSize["4xl"], weight: fontWeight.medium, tracking: letterSpacing.tight },
-  h3: { font: fontFamily.display, size: fontSize["3xl"], weight: fontWeight.medium, tracking: letterSpacing.tight },
-  h4: { font: fontFamily.display, size: fontSize["2xl"], weight: fontWeight.medium, tracking: letterSpacing.normal },
-  h5: { font: fontFamily.heading, size: fontSize.xl, weight: fontWeight.semibold, tracking: letterSpacing.normal },
-  h6: { font: fontFamily.heading, size: fontSize.lg, weight: fontWeight.semibold, tracking: letterSpacing.normal },
-  bodyLg: { font: fontFamily.body, size: fontSize.lg, weight: fontWeight.regular, tracking: letterSpacing.normal },
-  bodyBase: { font: fontFamily.body, size: fontSize.base, weight: fontWeight.regular, tracking: letterSpacing.normal },
-  bodySm: { font: fontFamily.body, size: fontSize.sm, weight: fontWeight.regular, tracking: letterSpacing.normal },
-  label: { font: fontFamily.body, size: fontSize.sm, weight: fontWeight.medium, tracking: letterSpacing.normal },
-  overline: { font: fontFamily.body, size: fontSize.xs, weight: fontWeight.semibold, tracking: letterSpacing.wider },
-  metricLg: { font: fontFamily.numeric, size: fontSize["5xl"], weight: fontWeight.bold, tracking: letterSpacing.tight },
-  metricBase: { font: fontFamily.numeric, size: fontSize["2xl"], weight: fontWeight.semibold, tracking: letterSpacing.normal },
-  code: { font: fontFamily.mono, size: fontSize.sm, weight: fontWeight.regular, tracking: letterSpacing.normal },
+  wide: "0.01em",
+  wider: "0.04em", // all-caps micro labels (a calendar tile's month)
 } as const;

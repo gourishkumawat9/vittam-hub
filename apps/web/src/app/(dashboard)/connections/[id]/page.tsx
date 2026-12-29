@@ -18,6 +18,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 
 import { ConnectionStatusBadge } from "@/components/connections/ConnectionStatusBadge";
 import { ProposeMeetingDialog } from "@/components/connections/ProposeMeetingDialog";
+import { DateTile } from "@/components/dashboard/DateTile";
 import { PanelTitle } from "@/components/dashboard/PageHeader";
 import { openFetchedLink } from "@/lib/open-link";
 import { externalHref } from "@/lib/safe-url";
@@ -81,10 +82,7 @@ function MeetingsCard({ connectionId, onPropose }: { connectionId: string; onPro
             const joinHref = externalHref(meeting.videoCallUrl);
             return (
               <li key={meeting.id} className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-button bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200">
-                  <span className="text-[10px] font-semibold uppercase leading-none">{when.toLocaleDateString(undefined, { month: "short" })}</span>
-                  <span className="font-numeric text-lg font-bold leading-tight">{when.getDate()}</span>
-                </div>
+                <DateTile date={when} />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <p className="body-5 text-text-primary">
                     {when.toLocaleDateString(undefined, { weekday: "long" })}, {timeLabel(meeting.scheduledAt)}
@@ -307,9 +305,7 @@ export default function ConnectionThreadPage() {
               </div>
             ) : days.length === 0 ? (
               <div className="m-auto flex max-w-sm flex-col items-center gap-2 text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200">
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                </span>
+                <MessageCircle className="h-8 w-8 text-brand-primary" aria-hidden="true" />
                 <p className="body-5 text-text-primary">Start the conversation</p>
                 <p className="caption-5">Say hello, ask what you want to know before a call, or propose a time to talk.</p>
               </div>

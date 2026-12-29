@@ -105,7 +105,7 @@ export function AvatarUpload({ value, onChange, label, hint, kind = "photo" }: A
               type="button"
               onClick={() => inputRef.current?.click()}
               disabled={isUploading || !uploadsEnabled}
-              className="inline-flex items-center gap-2 rounded-button border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-background-secondary disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-button border border-border bg-surface h-10 px-4 text-sm font-medium text-text-primary transition-colors hover:bg-background-secondary disabled:opacity-50"
             >
               <Camera className="h-4 w-4" aria-hidden="true" />
               {isUploading ? "Uploading…" : value ? "Change" : isLogo ? "Add logo" : "Add photo"}

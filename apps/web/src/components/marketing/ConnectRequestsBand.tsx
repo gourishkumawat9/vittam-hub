@@ -1,7 +1,7 @@
 "use client";
 
 import { foundersCanSee, UserRole } from "@vittamhub/types";
-import { Check, FileText, Link2 } from "@vittamhub/ui/icons";
+import { FileText, Link2 } from "@vittamhub/ui/icons";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
@@ -18,7 +18,7 @@ function ExampleRequest() {
   return (
     <figure className="rounded-card border border-border bg-surface p-6 shadow-xl lg:p-8">
       <div className="flex items-center justify-between gap-4">
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-text-secondary">Connect request</span>
+        <span className="text-sm font-semibold text-text-secondary">Connect request</span>
         <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-text-secondary">Example</span>
       </div>
 
@@ -34,18 +34,18 @@ function ExampleRequest() {
 
       <dl className="mt-6 flex flex-col gap-4 text-sm">
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-wider text-text-secondary">Introduction</dt>
+          <dt className="text-sm font-medium text-text-secondary">Introduction</dt>
           <dd className="mt-1.5 leading-relaxed text-text-primary">
             We turn a semester syllabus into a daily study plan that adapts when a student falls behind. We&apos;d value your view on our
             pricing before our seed round.
           </dd>
         </div>
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-wider text-text-secondary">Funding requirement</dt>
+          <dt className="text-sm font-medium text-text-secondary">Funding requirement</dt>
           <dd className="mt-1.5 font-numeric font-semibold text-text-primary">₹25,00,000</dd>
         </div>
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-wider text-text-secondary">Attached</dt>
+          <dt className="text-sm font-medium text-text-secondary">Attached</dt>
           <dd className="mt-2 flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-sm border border-border px-2.5 py-1 text-xs text-text-primary">
               <FileText className="h-3.5 w-3.5" aria-hidden="true" /> Pitch deck
@@ -85,7 +85,7 @@ export function ConnectRequestsBand({ audience }: { audience: "founders" | "inve
             Connect requests
             {soon && <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-xs font-medium text-text-secondary">Opening soon</span>}
           </span>
-          <h2 className="font-display text-3xl font-medium tracking-tight text-text-primary sm:text-4xl">
+          <h2 className="font-display text-3xl font-semibold text-text-primary sm:text-4xl lg:text-5xl">
             No cold messages. Every introduction comes with context.
           </h2>
           <p className="text-lg leading-relaxed text-text-secondary">
@@ -93,12 +93,9 @@ export function ConnectRequestsBand({ audience }: { audience: "founders" | "inve
               ? "You won't need to write cold emails. You send an investor one connect request with a short introduction, what you're raising and, if you like, your pitch deck. Chat and meetings open once they accept."
               : "Founders can't message you out of the blue. They send one connect request with an introduction, what they're raising and, if they like, a pitch deck. You accept, decline or ignore it, and chat and meetings open only after you accept."}
           </p>
-          <ul className="flex flex-col gap-4">
+          <ul className="line-list">
             {POINTS.map((point) => (
-              <li key={point} className="flex items-start gap-4 text-sm text-text-primary">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" aria-hidden="true" />
-                {point}
-              </li>
+              <li key={point}>{point}</li>
             ))}
           </ul>
           <div className="mt-2 flex flex-col gap-4 sm:flex-row">

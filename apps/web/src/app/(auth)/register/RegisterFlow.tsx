@@ -15,7 +15,7 @@ import { OAuthButtons } from "@/components/auth/OAuthButtons";
 import { SignedInNotice } from "@/components/auth/SignedInNotice";
 import { Turnstile } from "@/components/auth/Turnstile";
 import { ChoiceChips } from "@/components/onboarding/fields";
-import { PERSONA_EARLY_ACCESS, PERSONA_GROUPS, PERSONA_OPTIONS, personaFromQuery, personaOpen, type PersonaOption } from "@/data/account-types";
+import { PERSONA_EARLY_ACCESS, PERSONA_GROUPS, PERSONA_OPTIONS, personaFromQuery, personaOpen, SIGNUP_PHOTO, type PersonaOption } from "@/data/account-types";
 import { earlyAccessMailto, TEAM_EMAIL } from "@/data/contact";
 import { accountTypePhrase } from "@/lib/role-home";
 import type { SessionHint } from "@/lib/session-cookie";
@@ -100,9 +100,9 @@ export function RegisterFlow({ signedIn }: { signedIn: SessionHint | null }) {
     const pick = (value: string) => setSelected(PERSONA_OPTIONS.find((option) => option.persona === value) ?? null);
 
     return (
-      <AuthShell variant="wide">
-        <div className="mb-8 text-center">
-          <h1 className="font-display text-2xl font-medium text-text-primary sm:text-3xl">Who are you joining as?</h1>
+      <AuthShell variant="wide" photo="about">
+        <div className="mb-8">
+          <h1 className="font-display text-2xl font-semibold text-text-primary sm:text-3xl">Who are you joining as?</h1>
           <p className="mt-2 text-text-secondary">
             {soonOptions.length > 0
               ? "Sign-up is open to founders now, including ideas that aren't registered yet. The rest of the ecosystem joins soon."
@@ -219,7 +219,7 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
   });
 
   return (
-    <AuthShell>
+    <AuthShell photo={SIGNUP_PHOTO[persona.role]}>
       <button type="button" onClick={onChangePersona} className="tap-target -ml-1 mb-4 rounded-sm px-1 py-1 text-sm text-text-secondary hover:text-text-primary">
         ← Change who you are
       </button>
@@ -227,7 +227,7 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
       <div className="mb-6 flex items-center gap-4">
         <persona.icon className="h-8 w-8 shrink-0 text-brand-primary" aria-hidden="true" />
         <div>
-          <h1 className="heading-4">Create your account</h1>
+          <h1 className="heading-5">Create your account</h1>
           <p className="text-xs text-text-secondary">Joining as {persona.joiningAs}</p>
         </div>
       </div>
@@ -359,7 +359,7 @@ function AccountForm({ persona, onChangePersona, onDone }: { persona: PersonaOpt
 function OpeningSoon({ persona, onChangePersona, onJoinAsFounder }: { persona: PersonaOption; onChangePersona: () => void; onJoinAsFounder: () => void }) {
   const audience = PERSONA_EARLY_ACCESS[persona.persona];
   return (
-    <AuthShell>
+    <AuthShell photo={SIGNUP_PHOTO[persona.role]}>
       <button type="button" onClick={onChangePersona} className="tap-target -ml-1 mb-4 rounded-sm px-1 py-1 text-sm text-text-secondary hover:text-text-primary">
         ← Change who you are
       </button>

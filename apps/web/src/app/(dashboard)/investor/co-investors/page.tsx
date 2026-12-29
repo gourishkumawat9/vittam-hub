@@ -117,12 +117,12 @@ export default function CoInvestorGraphPage() {
                     {sectors.length + stages.length > 0 && (
                       <div className="flex flex-wrap gap-1">
                         {sectors.slice(0, 3).map((s) => (
-                          <span key={s} className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] text-brand-700 dark:bg-brand-950 dark:text-brand-200">
+                          <span key={s} className="rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-700 dark:bg-brand-950 dark:text-brand-200">
                             {INDUSTRY_LABEL[s] ?? s}
                           </span>
                         ))}
                         {stages.slice(0, 2).map((s) => (
-                          <span key={s} className="rounded-full bg-background-secondary px-2 py-0.5 text-[11px] text-text-secondary">
+                          <span key={s} className="rounded-full bg-background-secondary px-2 py-0.5 text-xs text-text-secondary">
                             {STAGE_LABEL[s] ?? s}
                           </span>
                         ))}

@@ -48,7 +48,7 @@ export function PageHero({
           <p className="animate-rise rounded-full border border-border bg-surface px-4 py-1 text-sm font-semibold text-brand-700 shadow-xs dark:text-brand-300">
             {eyebrow}
           </p>
-          <h1 className="animate-rise font-display text-4xl font-medium tracking-tight text-text-primary sm:text-5xl" style={{ animationDelay: "80ms" }}>
+          <h1 className="animate-rise font-display text-4xl font-semibold text-text-primary sm:text-5xl lg:text-6xl" style={{ animationDelay: "80ms" }}>
             {title}
           </h1>
           {intro && (

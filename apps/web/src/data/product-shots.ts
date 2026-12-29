@@ -34,10 +34,10 @@ export const PRODUCT_SHOTS = {
   founderMentorship: shot(
     "founder-mentorship",
     "/founder/mentorship",
-    "The mentorship page on a demo founder account: how a mentor introduction works and the email to the VittamHub team, filled in with the startup's details",
+    "The mentorship page on a demo founder account: ask the VittamHub team for a mentor by email or phone, and who the team aims to match founders with",
   ),
-  communityFeed: shot("community-feed", "/community", "The community feed on a demo account: a startup update and a poll from demo founders"),
-  mentors: shot("mentor-profile", "/mentors/…", "A demo mentor's profile as founders see it: experience, sessions completed, expertise and how to book a session", 630),
+  communityFeed: shot("community-feed", "/community", "The community on a demo account: a field to write a post, tabs for updates, polls and events, and a demo founder's startup update"),
+  mentors: shot("mentor-profile", "/mentors/…", "A demo mentor's profile: experience, sessions completed, expertise and how to book a session", 630),
   incubators: shot("incubator-profile", "/incubators/…", "A demo incubator's profile with its pre-incubation programme", 630),
   universities: shot("university-profile", "/universities/…", "A demo university startup cell's profile with the programmes it offers", 630),
   /** The public startup profile, captured at phone size (390 wide, 2× scale). */

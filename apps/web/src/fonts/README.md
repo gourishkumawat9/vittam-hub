@@ -1,23 +1,26 @@
 # Self-hosted fonts
 
-The site's two typefaces, served from this folder through `next/font/local`
+The site's typeface, served from this folder through `next/font/local`
 (see `src/lib/fonts.ts`) so builds never depend on downloading from Google
 Fonts.
 
 | File | Family | Weights | Used for |
 |---|---|---|---|
-| `Manrope-latin.woff2` | Manrope | 400–700 | Interface: card titles, body text, buttons and numbers (with tabular figures) |
-| `SourceSerif4-latin.woff2` | Source Serif 4 | 400–600, 32pt optical size | Page titles and section headings (`heading-*`, `font-display`) |
+| `Inter-latin.woff2` | Inter | 400–700, optical size 14–32pt | Everything: headings, interface, body text and numbers (with tabular figures) |
 
-A serif for headings over one plain sans for everything else, as in
-`docs/02-design-system.md`. Inter, IBM Plex Sans and JetBrains Mono were
-dropped in November 2026; numbers use Manrope with `tabular-nums` instead.
+One family since December 2026, when the owner asked for typography inspired
+by Apple's (`docs/02-design-system.md`, "Typography"). Apple's own San
+Francisco can't be used here: its licence covers apps on Apple systems, not
+websites. Inter is the closest open relative, and its optical-size axis does
+what San Francisco does, a tighter cut for headings and a roomier one for
+small text. It replaced Source Serif 4 (headings) and Manrope (the rest), and
+one file is a third smaller than the two were.
 
 It is the family's official variable font from
 [google/fonts](https://github.com/google/fonts), limited to those weights and
-subset to Google's "latin" range plus ₹ (U+20B9) and arrows (U+2190–2199).
-Both are under the SIL Open Font License 1.1; the licences are in `licenses/`
-and must stay with the files.
+subset to Google's "latin" range plus ₹ (U+20B9) and arrows (U+2190–2199),
+without Inter's alternate letterforms. It is under the SIL Open Font License
+1.1; the licence is in `licenses/` and must stay with the file.
 
 ## Rebuilding
 
@@ -27,10 +30,8 @@ from `apps/web/src/fonts`:
 ```sh
 python3 -m venv /tmp/ftenv && /tmp/ftenv/bin/pip install fonttools brotli
 mkdir -p /tmp/fonts-src
-for p in "manrope/Manrope%5Bwght%5D.ttf" "sourceserif4/SourceSerif4%5Bopsz,wght%5D.ttf"; do
-  name="$(dirname "$p")__$(basename "$p" | sed 's/%5B/[/; s/%5D/]/')"
-  curl -sSL -o "/tmp/fonts-src/$name" "https://raw.githubusercontent.com/google/fonts/main/ofl/$p"
-done
+curl -sSL -o "/tmp/fonts-src/inter__Inter[opsz,wght].ttf" \
+  "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf"
 /tmp/ftenv/bin/python tools/make_fonts.py /tmp/fonts-src .
 ```
 

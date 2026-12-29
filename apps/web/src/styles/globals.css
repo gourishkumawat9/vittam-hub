@@ -94,7 +94,8 @@
   }
 
   p,
-  li {
+  li,
+  dd {
     text-wrap: pretty;
   }
 
@@ -127,19 +128,25 @@
    * Body = running text, Caption = metadata, badges and fine print.
    */
   /*
-   * Headings are set in the display serif (Source Serif 4) at a medium weight,
-   * the way editorial and advisory sites set them; everything from title-1
-   * down is the interface sans (Manrope).
+   * Headings are semibold and get their tight lines and letter spacing from
+   * the size itself (packages/tokens/src/typography.ts), as on apple.com.
    */
-  .heading-1 { @apply font-display text-6xl font-medium tracking-tight text-text-primary; }
-  .heading-2 { @apply font-display text-5xl font-medium tracking-tight text-text-primary; }
-  .heading-3 { @apply font-display text-4xl font-medium tracking-tight text-text-primary; }
-  .heading-4 { @apply font-display text-3xl font-medium tracking-tight text-text-primary; }
-  .heading-5 { @apply font-display text-2xl font-medium text-text-primary; }
-  .heading-6 { @apply font-display text-xl font-medium text-text-primary; }
+  .heading-1 { @apply font-display text-6xl font-semibold text-text-primary; }
+  .heading-2 { @apply font-display text-5xl font-semibold text-text-primary; }
+  .heading-3 { @apply font-display text-4xl font-semibold text-text-primary; }
+  .heading-4 { @apply font-display text-3xl font-semibold text-text-primary; }
+  .heading-5 { @apply font-display text-2xl font-semibold text-text-primary; }
+  .heading-6 { @apply font-display text-xl font-semibold text-text-primary; }
 
   /* The one link style: action colour, underlined on hover. */
   .link-action { @apply font-semibold text-action-ink underline-offset-4 transition-colors duration-200 hover:text-action-hover hover:underline; }
+
+  /*
+   * A short list of points: one per line with a hairline between, no ticks or
+   * bullets (owner's request). A tick means "done", "chosen" or "verified".
+   */
+  .line-list { @apply divide-y divide-border text-sm text-text-primary; }
+  .line-list > li { @apply py-3 first:pt-0 last:pb-0; }
 
   /*
    * Grows a small control's touch area to 44px on touch screens without
@@ -153,11 +160,11 @@
     }
   }
 
-  .title-1 { @apply font-heading text-xl font-medium text-text-primary; }
-  .title-2 { @apply font-heading text-lg font-medium text-text-primary; }
+  .title-1 { @apply font-heading text-xl font-semibold text-text-primary; }
+  .title-2 { @apply font-heading text-lg font-semibold text-text-primary; }
   .title-3 { @apply font-heading text-base font-semibold text-text-primary; }
   .title-4 { @apply font-heading text-sm font-semibold text-text-primary; }
-  .title-5 { @apply font-heading text-xs font-medium text-text-primary; }
+  .title-5 { @apply font-heading text-xs font-semibold text-text-primary; }
   .body-2 { @apply text-lg font-normal; }
   .body-3 { @apply text-base font-normal; }
   .body-4 { @apply text-sm font-semibold; }

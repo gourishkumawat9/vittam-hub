@@ -1,4 +1,4 @@
-"""Build the self-hosted woff2 files in src/fonts (see README.md there): each family's variable font limited to the weights the site uses and subset to Google's "latin" range plus the rupee sign and arrows.
+"""Build the self-hosted woff2 files in src/fonts (see README.md there): the family's variable font limited to the weights the site uses and subset to Google's "latin" range plus the rupee sign and arrows.
 
 Usage: make_fonts.py <dir with the google/fonts TTFs> <output dir>
 """
@@ -13,12 +13,10 @@ LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,
 EXTRA = "U+20B9,U+2190-2199"  # ₹ and arrows used in UI copy
 
 JOBS = [
-    # Interface and body text (Manrope), regular to bold.
-    ("manrope__Manrope[wght].ttf", {"wght": (400, 700)}, "Manrope-latin.woff2"),
-    # Display serif for page titles and section headings (Source Serif 4),
-    # regular to semibold, pinned at the 32pt optical size (the display cut
-    # suits headings from 20px up and halves the file).
-    ("sourceserif4__SourceSerif4[opsz,wght].ttf", {"wght": (400, 600), "opsz": 32}, "SourceSerif4-latin.woff2"),
+    # Inter, regular to bold, with its optical-size axis kept: the browser
+    # sets small text in the text cut and headings in the tighter display cut
+    # (font-optical-sizing), the way Apple's San Francisco does.
+    ("inter__Inter[opsz,wght].ttf", {"wght": (400, 700)}, "Inter-latin.woff2"),
 ]
 
 def parse(ranges):
@@ -42,7 +40,8 @@ for src, axes, out in JOBS:
     buf.seek(0)
     font = TTFont(buf)
     opts = subset.Options()
-    opts.layout_features = ["*"]
+    # The usual features plus tabular figures and case-aware punctuation; Inter's alternate letterforms aren't used and double the file.
+    opts.layout_features = [*subset.Options().layout_features, "tnum", "case"]
     opts.name_IDs = ["*"]
     opts.name_languages = ["*"]
     opts.notdef_outline = True

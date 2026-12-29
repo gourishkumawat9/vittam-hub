@@ -12,7 +12,9 @@ Read this before working here. It is a list of rules, not a diary: most importan
    Do instead: check the final address of each page before trusting its result, and sign up a fresh account when it is wrong.
 4. **[2026-12-22] A demo founder doesn't see what a real founder sees.** Demo accounts keep the full directories as labelled previews.
    Do instead: sign up a new founder to judge the real experience, and use the demo accounts only for full-looking screens.
-5. **[2026-12-22] Most visitors will be students on phones.**
+5. **[2026-12-24] With the API stopped, every page that needs it shows only "Waking up VittamHub".** The local database and API stop between sessions.
+   Do instead: check `curl localhost:4000/ping` before taking pictures or running sign-ups.
+6. **[2026-12-22] Most visitors will be students on phones.**
    Do instead: go through a changed page at 360px with touch on, from sign-up to a published profile if the wizard changed.
 
 ## Code
@@ -30,17 +32,23 @@ Read this before working here. It is a list of rules, not a diary: most importan
 
 6. **[2026-12-22] Opening a form changes its values:** unanswered fields turn from missing into "". Counting that as an edit told founders they had unsaved changes.
    Do instead: compare answers with `answersKey()` in `apps/web/src/hooks/useAutosave.ts`, never raw JSON.
+7. **[2026-12-24] Chrome answers `-apple-system` and `ui-sans-serif` on every system**, so putting them before the site's own font gives Android and Windows visitors another typeface.
+   Do instead: keep `var(--font-sans)` first (`packages/tokens/src/typography.ts`).
 
 ## Tools
 
-1. **[2026-12-22] Merging to `main` puts the change live on the website and the API.**
-   Do instead: work on a branch, open a pull request, and wait for the owner's yes.
+1. **[2026-12-23] Merging to `main` updates only the API (Render).** Vercel is not connected to this repository, so the website keeps its old version until it is published by hand.
+   Do instead: wait for the owner's yes, merge, then publish the website from the same commit: `vercel --prod --yes` from the repo root, or the Vercel connector's `create_deployment` (project `vittamhub-web`, target `production`, GitHub `main` at that commit). Then look for a changed word on vittamhub.com.
 2. **[2026-12-22] Several pull requests are often open on the same files.**
    Do instead: before pushing, test each open one with `git merge-tree --write-tree --name-only HEAD <its branch>`.
 3. **[2026-12-22] `graphify` isn't installed in cloud sessions, and its hooks point at a path on a Mac.**
    Do instead: search with grep there, and leave `graphify-out/` alone.
 4. **[2026-12-22] `pnpm install --offline` fails after a package change.**
    Do instead: `pnpm install --prefer-offline`, then read the lockfile diff for packages you didn't mean to change.
+5. **[2026-12-24] The website reads `packages/types` and `packages/utils` from their built `dist/`.** A message changed only in `src/` doesn't show up.
+   Do instead: run `pnpm build` in that package, then rebuild the site.
+6. **[2026-12-24] The product pictures on the website go stale when the look changes** (`public/images/product/`).
+   Do instead: retake them on the demo accounts after a visual change; `data/product-shots.ts` says how.
 
 ## The owner
 
@@ -48,5 +56,5 @@ Read this before working here. It is a list of rules, not a diary: most importan
    Do instead: say what a visitor will notice, in plain words, with a picture where it helps.
 2. **[2026-12-22] VittamHub is for people who have only an idea, too.**
    Do instead: read each new page as a student with no registered company, and remove anything that assumes one.
-3. **[2026-12-22] Several looks have already been turned down** (navy and black bands, orange, light green, icons in circles).
+3. **[2026-12-22] Several looks have already been turned down** (navy and black bands, orange, light green, icons in circles, ticks as bullets).
    Do instead: read CLAUDE.md §9a before proposing a visual change.

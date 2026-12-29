@@ -63,20 +63,20 @@ function StageDetail({ stage, index, onStep }: { stage: JourneyStage; index: num
           className="mt-8 flex flex-col gap-6"
         >
           <div className="flex flex-col gap-2">
-            <span className="font-numeric text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+            <span className="font-numeric text-base font-semibold text-brand-700 dark:text-brand-300">
               Stage {index + 1} of {total}
             </span>
-            <h3 className="font-display text-3xl font-medium tracking-tight text-text-primary">{stage.label}</h3>
+            <h3 className="font-display text-3xl font-semibold text-text-primary">{stage.label}</h3>
             <p className="text-text-secondary">{stage.description}</p>
           </div>
 
           <div className="rounded-button bg-background-secondary p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">How VittamHub helps</p>
+            <p className="text-sm font-semibold text-text-secondary">How VittamHub helps</p>
             <p className="mt-2 text-base text-text-primary">{stage.howVittamHelps}</p>
           </div>
 
           <div className="flex flex-col gap-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">What you&apos;ll use most</p>
+            <p className="text-sm font-semibold text-text-secondary">What you&apos;ll use most</p>
             <UsesChips stage={stage} />
           </div>
         </motion.div>
