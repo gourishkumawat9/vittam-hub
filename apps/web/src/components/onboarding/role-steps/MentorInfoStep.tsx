@@ -107,7 +107,7 @@ export function MentorInfoStep({ defaultValues, onBack, isEditing = false }: Men
       <StepHeader
         title="Your mentor profile"
         minutes={3}
-        description="Founders choose a mentor on what you've done, what you help with, how you meet and what it costs. A tap each for most of it."
+        description="Founders are matched with a mentor on what you've done, what you help with, how you meet and what it costs. A tap each for most of it."
       />
 
       <FieldSection title="Who you are as a mentor">
@@ -115,7 +115,7 @@ export function MentorInfoStep({ defaultValues, onBack, isEditing = false }: Men
           label="Headline"
           required
           placeholder="Ex product lead at a payments company. Pricing and go to market."
-          hint="One line founders read first in the mentor directory"
+          hint="The first line people read on your profile"
           error={errors.headline?.message}
           {...register("headline")}
         />
@@ -167,7 +167,7 @@ export function MentorInfoStep({ defaultValues, onBack, isEditing = false }: Men
         />
       </FieldSection>
 
-      <FieldSection title="How founders book you">
+      <FieldSection title="How you meet founders">
         <ChoiceChips
           label="Kinds of session"
           required
@@ -185,7 +185,7 @@ export function MentorInfoStep({ defaultValues, onBack, isEditing = false }: Men
           )}
         />
         <Input
-          label="When founders can book you"
+          label="When you're free to meet founders"
           required
           placeholder="Weekday evenings, about 2 hours a week"
           error={errors.availability?.message}
@@ -193,7 +193,7 @@ export function MentorInfoStep({ defaultValues, onBack, isEditing = false }: Men
         />
       </FieldSection>
 
-      <FieldSection title="Your fee" description="Shown on your profile so founders know before they ask. Payments aren't taken through VittamHub yet; you agree them with the founder.">
+      <FieldSection title="Your fee" description="Shown on your profile, and founders are told before they meet you. Payments aren't taken through VittamHub yet; you agree them with the founder.">
         <Controller
           control={control}
           name="feeType"
@@ -239,7 +239,7 @@ export function MentorInfoStep({ defaultValues, onBack, isEditing = false }: Men
         )}
       </FieldSection>
 
-      <MoreDetails title="More about your mentoring" description="Optional. These help founders filter, and you can add them any time." defaultOpen={moreFilled}>
+      <MoreDetails title="More about your mentoring" description="Optional. These help match you with the right founders, and you can add them any time." defaultOpen={moreFilled}>
         <Controller
           control={control}
           name="industries"

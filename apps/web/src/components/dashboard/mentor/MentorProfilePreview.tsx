@@ -8,12 +8,12 @@ import { PanelLink, PanelTitle } from "../PageHeader";
 
 import { SESSION_TYPE_LABEL } from "./labels";
 
-/** The mentor's card as founders see it in the directory, with the two links to change it. */
+/** The mentor's card as it looks in the directory, with the two links to change it. */
 export function MentorProfilePreview({ mentor }: { mentor: MentorWithReputation }) {
   const rating = mentor.reputation.averageRating;
   return (
     <Card className="flex flex-col gap-4">
-      <PanelTitle icon={Eye} title="How founders see you" />
+      <PanelTitle icon={Eye} title="How your profile looks" />
       <div className="flex flex-col gap-4 rounded-button border border-border p-4">
         <div className="flex items-center gap-4">
           <Avatar name={mentor.owner.fullName} src={mentor.owner.avatarUrl} size="md" />

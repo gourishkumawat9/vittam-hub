@@ -32,7 +32,7 @@ export function startersFor(isFounder: boolean): Starter[] {
           type: "FOUNDER_POST",
           icon: UserRound,
           title: "Introduce yourself",
-          hint: "What you've done, and what founders can ask you about",
+          hint: "What you've done, and what people can ask you about",
           body: "Hello, I'm …\n\nWhat I've worked on: \nAsk me about: ",
         },
     {

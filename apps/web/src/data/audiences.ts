@@ -227,8 +227,8 @@ export const AUDIENCES: Audience[] = [
       },
     ],
   },
-  // Founders can't see mentors yet, so the team introduces them (/founder/mentorship).
-  // Reword this page when MENTOR joins FOUNDER_VISIBLE_ROLES.
+  // Founders can't see mentors, incubators or universities yet, so the pages below say
+  // what happens until then. Reword each one when its role joins FOUNDER_VISIBLE_ROLES.
   {
     id: "mentors",
     photo: "mentorsHero",
@@ -301,8 +301,8 @@ export const AUDIENCES: Audience[] = [
     cardBlurb: "List your programmes, eligibility and application windows where founders are already looking.",
     heroTitle: "Put your programmes in front of the right founders.",
     heroIntro:
-      "Create a profile for your incubator or accelerator, list each programme with its eligibility, duration and application window, and send founders straight to your application form.",
-    metaDescription: "List your incubation and acceleration programmes, eligibility and application windows where founders look for support.",
+      "Create a profile for your incubator or accelerator and list each programme with its eligibility, duration and application window. Founders will see them, with a link to your application form, when the incubator directory opens to them.",
+    metaDescription: "List your incubation and acceleration programmes, eligibility and application windows, ready for founders when the directory opens to them.",
     registerRole: "incubator",
     role: UserRole.INCUBATOR,
     earlyAccess: "incubator",
@@ -339,7 +339,7 @@ export const AUDIENCES: Audience[] = [
       { title: "Create your account", description: "Choose Incubator / Accelerator and sign up with your email. It's free." },
       { title: "Build your profile", description: "Add your focus industries, portfolio and mentor network." },
       { title: "Add your programmes", description: "Eligibility, duration, application dates and your application link." },
-      { title: "Get found", description: "Founders find your programmes in the directory and apply through your link." },
+      { title: "Get found", description: "Mentors and universities can find you in the directory now. Founders will once it opens to them, and apply through your link." },
     ],
     faq: [
       {
@@ -367,7 +367,7 @@ export const AUDIENCES: Audience[] = [
     cardBlurb: "Showcase your startup cell and programmes, and connect your campus to the wider ecosystem.",
     heroTitle: "Give your student founders a bigger stage.",
     heroIntro:
-      "Create a profile for your institution and its startup or incubation cell, show the departments and programmes you offer, and help student founders find mentors, incubators and investors.",
+      "Create a profile for your institution and its startup or incubation cell, and show the departments and programmes you offer. Student founders will see it when the university directory opens to them.",
     metaDescription: "Showcase your university's startup cell, departments and programmes, and connect student founders to the ecosystem.",
     registerRole: "university",
     role: UserRole.UNIVERSITY,
@@ -393,13 +393,13 @@ export const AUDIENCES: Audience[] = [
       {
         icon: MessageSquare,
         title: "Community",
-        description: "Share events, competitions and announcements with the founder community.",
+        description: "Share events, competitions and announcements in the community feed.",
       },
     ],
     steps: [
       { title: "Create your account", description: "Choose University / Institution and sign up with your email. It's free." },
       { title: "Build your profile", description: "Add your startup cell, departments and the programmes you offer." },
-      { title: "Get listed", description: "Founders and incubators find you in the university directory." },
+      { title: "Get listed", description: "Mentors and incubators can find you in the university directory now. Founders will once it opens to them." },
       { title: "Bring your founders", description: "Student founders sign up as founders and build their own startup profiles." },
     ],
     faq: [

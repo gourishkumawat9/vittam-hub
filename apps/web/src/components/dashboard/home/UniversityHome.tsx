@@ -29,14 +29,14 @@ const SUPPORT_FOUNDERS = [
   {
     href: "/community?compose=poll",
     icon: BarChart3,
-    label: "Ask students what help they need",
-    hint: "A quick poll on the community feed",
+    label: "Run a quick poll",
+    hint: "Ask other members how they help student founders",
   },
   {
     href: "/mentors",
     icon: GraduationCap,
     label: "Point students to mentors",
-    hint: "Founders can request a session with their question",
+    hint: "Founders ask the VittamHub team for an introduction",
   },
   {
     href: "/incubators",
@@ -95,8 +95,8 @@ export function UniversityHome() {
         }
         description={
           university
-            ? `Your campus page on VittamHub. Student founders find ${university.incubationCellName ?? "your startup cell"} in the university directory.`
-            : "Publish your campus profile and student founders can find your startup cell in the directory."
+            ? `Your campus page on VittamHub. Mentors and incubators can find ${university.incubationCellName ?? "your startup cell"} now, and student founders once the directory opens to them.`
+            : "Publish your campus profile now, so it's ready when the directory opens to student founders."
         }
         actions={
           <>
@@ -133,7 +133,7 @@ export function UniversityHome() {
             },
             {
               title: "Post your next event",
-              hint: "A talk, a hackathon or a demo day, so students hear about it.",
+              hint: "A talk, a hackathon or a demo day, shown under Upcoming events.",
               href: "/community?compose=event",
               cta: "Post an event",
               done: false,

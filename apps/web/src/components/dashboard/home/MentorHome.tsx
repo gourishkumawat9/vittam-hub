@@ -54,7 +54,7 @@ export function MentorHome({ firstName }: { firstName: string }) {
             ? `${pending.length} founder${pending.length === 1 ? " is" : "s are"} waiting for your reply.`
             : next?.scheduledAt
               ? `Your next session is with ${next.founder.fullName}, ${formatSessionTime(next.scheduledAt, null)}.`
-              : "Founders can find you in the mentor directory and request a session."
+              : "The VittamHub team gets in touch when a founder needs your expertise."
         }
         actions={
           <>
@@ -76,7 +76,7 @@ export function MentorHome({ firstName }: { firstName: string }) {
           steps={[
             {
               title: "Finish your mentor profile",
-              hint: "A headline, your expertise and when you are free. Founders choose on these.",
+              hint: "A headline, your expertise and when you are free. The VittamHub team matches you with founders on these.",
               href: "/onboarding/mentor",
               cta: mentor ? "Review profile" : "Finish profile",
               done: !!mentor,
@@ -90,7 +90,7 @@ export function MentorHome({ firstName }: { firstName: string }) {
             },
             {
               title: "Say hello to the community",
-              hint: "A short post on what you can help with brings the first requests in.",
+              hint: "A short post on what you can help with lets other members know you're here.",
               href: "/community",
               cta: "Write a post",
               done: false,
@@ -151,7 +151,7 @@ export function MentorHome({ firstName }: { firstName: string }) {
             </span>
             <div>
               <p className="body-5 text-text-primary">No requests waiting</p>
-              <p className="caption-5">New requests from founders show up here first, with what they want to talk about.</p>
+              <p className="caption-5">Session requests from founders open soon. Until then, the VittamHub team introduces you by email.</p>
             </div>
           </div>
         )}
@@ -176,7 +176,7 @@ export function MentorHome({ firstName }: { firstName: string }) {
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
         <div className="flex flex-col gap-6 lg:col-span-2">
           <YourFoundersPanel accepted={accepted} />
-          <CommunityPreview emptyHint="Mentors who share a short tip or an open office hour get found faster." />
+          <CommunityPreview emptyHint="Share a short tip or an open office hour with other members." />
         </div>
         <div className="flex flex-col gap-6">
           <ProfileStrengthCard />

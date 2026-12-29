@@ -18,13 +18,13 @@ function missingFromPage(university: UniversityWithOwner) {
   return missing;
 }
 
-/** The campus card as student founders see it in the directory, and what would make it more complete. */
+/** The campus card as it looks in the directory, and what would make it more complete. */
 export function UniversityProfilePreview({ university }: { university: UniversityWithOwner }) {
   const missing = missingFromPage(university);
 
   return (
     <Card className="flex flex-col gap-4">
-      <PanelTitle icon={Eye} title="How founders see you" />
+      <PanelTitle icon={Eye} title="How your profile looks" />
       <div className="flex flex-col gap-4 rounded-button border border-border p-4">
         <div className="flex items-center gap-4">
           <Avatar name={university.institutionName} src={university.logoUrl} size="md" className="rounded-button" />

@@ -61,7 +61,7 @@ export function UniversityInfoStep({ defaultValues, onBack, isEditing = false }:
       <StepHeader
         title="Your institution"
         minutes={2}
-        description="Student founders find you by name and city, then look for your E-cell and programmes."
+        description="People find you by name and city, then look for your E-cell and programmes."
       />
 
       <FieldSection title="The institution">
@@ -89,7 +89,7 @@ export function UniversityInfoStep({ defaultValues, onBack, isEditing = false }:
         </div>
       </FieldSection>
 
-      <FieldSection title="Your page" description="What students and founders see when they open it.">
+      <FieldSection title="Your page" description="What people see when they open it.">
         <Controller
           control={control}
           name="logoUrl"

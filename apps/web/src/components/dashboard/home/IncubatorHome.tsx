@@ -18,7 +18,7 @@ import { KIND_LABEL, openCallCount } from "../incubator/programmes";
 import { CommunityPreview } from "./CommunityPreview";
 import { StartHere } from "./StartHere";
 
-/** Ways to put the programme in front of founders, each a link to where it's done. */
+/** Ways to get the programme known, each a link to where it's done. */
 const REACH_FOUNDERS = [
   {
     href: "/community?compose=post",
@@ -36,7 +36,7 @@ const REACH_FOUNDERS = [
     href: "/mentors",
     icon: GraduationCap,
     label: "Find mentors for your founders",
-    hint: "Mentors on VittamHub take session requests from founders",
+    hint: "Browse the mentor directory by expertise",
   },
 ];
 
@@ -90,10 +90,10 @@ export function IncubatorHome() {
         }
         description={
           !incubator
-            ? "Publish your incubator profile and founders can find your programmes in the directory."
+            ? "Publish your incubator profile now, so it's ready when the directory opens to founders."
             : openCalls > 0
-              ? `${openCalls === 1 ? "1 programme is" : `${openCalls} programmes are`} taking applications. Founders apply from your page.`
-              : "Your programme page on VittamHub. Founders find it in the incubator directory."
+              ? `${openCalls === 1 ? "1 programme is" : `${openCalls} programmes are`} taking applications. Founders can apply from your page once the directory opens to them.`
+              : "Your programme page on VittamHub. Mentors and universities can find it now, and founders once the directory opens to them."
         }
         actions={
           <>
@@ -130,7 +130,7 @@ export function IncubatorHome() {
             },
             {
               title: "Announce it to the community",
-              hint: "A short post tells founders the call is open.",
+              hint: "A short post tells other members the call is open.",
               href: "/community?compose=post",
               cta: "Write a post",
               done: false,
@@ -170,7 +170,7 @@ export function IncubatorHome() {
               <div className="flex flex-col items-start gap-4 rounded-button border border-dashed border-border p-6">
                 <div>
                   <p className="body-5 text-text-primary">No programmes listed</p>
-                  <p className="caption-5">Add one with its dates and who can apply, and founders see it on your page.</p>
+                  <p className="caption-5">Add one with its dates and who can apply, and it shows on your page.</p>
                 </div>
                 <Button size="sm" variant="secondary" asChild>
                   <Link href="/onboarding/incubator">Add a programme</Link>
@@ -180,7 +180,7 @@ export function IncubatorHome() {
           </Card>
 
           <Card className="flex flex-col gap-4">
-            <PanelTitle icon={Megaphone} title="Reach founders" />
+            <PanelTitle icon={Megaphone} title="Get the word out" />
             <ul className="flex flex-col divide-y divide-border">
               {REACH_FOUNDERS.map((item) => (
                 <li key={item.label} className="py-4 first:pt-0 last:pb-0">
@@ -199,7 +199,7 @@ export function IncubatorHome() {
             </ul>
           </Card>
 
-          <CommunityPreview emptyHint="Announce an open call or a demo day so founders hear about it." />
+          <CommunityPreview emptyHint="Announce an open call or a demo day to other members." />
         </div>
 
         <div className="flex flex-col gap-6">
