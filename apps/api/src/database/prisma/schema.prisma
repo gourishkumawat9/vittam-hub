@@ -544,6 +544,8 @@ model User {
   updatedAt          DateTime            @updatedAt
   deletedAt          DateTime? // soft delete — preserves FK history for audit logs
   isDemo             Boolean             @default(false) // demo sandbox account (modules/demo): sees only other demo accounts, never shown to real users
+  suspendedAt        DateTime? // set by the VittamHub admin to stop an abusive account (modules/admin): it can't sign in and drops out of every list until restored
+  suspendedReason    String? // the admin's note on why, shown only in the admin panel
 
   profile             UserProfile?
   startup             Startup?

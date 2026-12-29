@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { UserRole, VerificationStatus } from "./enums";
+import { PostType, UserRole, VerificationStatus } from "./enums";
 
 /**
  * Read-only verification-status snapshot across every profile type — there is
@@ -69,14 +69,22 @@ export const verificationFunnelStageSchema = z.object({
 });
 export type VerificationFunnelStage = z.infer<typeof verificationFunnelStageSchema>;
 
-/** Read-only list/search — no ban/edit/role-change action anywhere (CLAUDE.md §6: no manual gatekeeping). */
+/**
+ * Members list/search. There is no approve/reject or role-change action
+ * (CLAUDE.md §6: nobody waits on a person). The one action is suspending an
+ * abusive account after the fact, which never sits in anyone's way.
+ */
 export const adminUserListFiltersSchema = z.object({
   query: z.string().max(200).optional(),
   role: z.array(z.nativeEnum(UserRole)).optional(),
+  status: z.enum(["active", "suspended"]).optional(),
+  /** Demo logins are left out unless asked for: they are not real members (CLAUDE.md §2). */
+  includeDemo: z.boolean().default(false),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(50).default(20),
 });
-export type AdminUserListFilters = z.infer<typeof adminUserListFiltersSchema>;
+export type AdminUserListFilters = z.input<typeof adminUserListFiltersSchema>;
+export type ParsedAdminUserListFilters = z.output<typeof adminUserListFiltersSchema>;
 
 export const adminUserSummarySchema = z.object({
   id: z.string().uuid(),
@@ -84,9 +92,136 @@ export const adminUserSummarySchema = z.object({
   fullName: z.string(),
   role: z.nativeEnum(UserRole),
   verificationStatus: z.nativeEnum(VerificationStatus),
+  isDemo: z.boolean(),
+  emailVerified: z.boolean(),
+  /** The public name the member goes by: their startup, firm or organisation, when they have one. */
+  profileName: z.string().nullable(),
   createdAt: z.string().datetime(),
+  lastSignInAt: z.string().datetime().nullable(),
+  suspendedAt: z.string().datetime().nullable(),
 });
 export type AdminUserSummary = z.infer<typeof adminUserSummarySchema>;
+
+export const adminUserDetailSchema = adminUserSummarySchema.extend({
+  suspendedReason: z.string().nullable(),
+  twoFactorEnabled: z.boolean(),
+  signInMethods: z.array(z.string()),
+  activeSessions: z.number().int().nonnegative(),
+  /** Where their public profile is, when it has a page. */
+  profilePath: z.string().nullable(),
+  activity: z.object({
+    connectRequestsSent: z.number().int().nonnegative(),
+    connectRequestsReceived: z.number().int().nonnegative(),
+    posts: z.number().int().nonnegative(),
+    comments: z.number().int().nonnegative(),
+  }),
+  /** Whether the admin panel lets you suspend this account (not yourself, another admin, or a demo login). */
+  canSuspend: z.boolean(),
+});
+export type AdminUserDetail = z.infer<typeof adminUserDetailSchema>;
+
+/** Suspending needs a note: it is what the audit log and a later "why?" rely on. */
+export const suspendUserInputSchema = z.object({
+  reason: z.string().trim().min(3, "Say briefly why").max(500),
+});
+export type SuspendUserInput = z.infer<typeof suspendUserInputSchema>;
+
+/**
+ * What the signed-in account still needs before the admin panel opens. Every
+ * admin route checks the same things on the server; this only lets the page
+ * explain the next step instead of showing a wall of "forbidden".
+ */
+export const adminAccessStatusSchema = z.object({
+  email: z.string(),
+  /** On the ADMIN_EMAILS list in the API's settings. */
+  allowlisted: z.boolean(),
+  emailVerified: z.boolean(),
+  twoFactorEnabled: z.boolean(),
+  /** All of the above: the panel is open. */
+  ready: z.boolean(),
+});
+export type AdminAccessStatus = z.infer<typeof adminAccessStatusSchema>;
+
+const countByKeySchema = z.object({ key: z.string(), count: z.number().int().nonnegative() });
+
+/** Real members only: demo logins and deleted accounts are never counted (CLAUDE.md §2). */
+export const adminOverviewSchema = z.object({
+  members: z.object({
+    total: z.number().int().nonnegative(),
+    byRole: z.array(countByKeySchema),
+    joinedLast7Days: z.number().int().nonnegative(),
+    joinedLast30Days: z.number().int().nonnegative(),
+    suspended: z.number().int().nonnegative(),
+    /** Signed up but haven't published a profile yet. */
+    withoutProfile: z.number().int().nonnegative(),
+  }),
+  profiles: z.object({
+    startups: z.number().int().nonnegative(),
+    unregisteredStartups: z.number().int().nonnegative(),
+    investors: z.number().int().nonnegative(),
+    mentors: z.number().int().nonnegative(),
+    incubators: z.number().int().nonnegative(),
+    universities: z.number().int().nonnegative(),
+  }),
+  connectRequests: z.array(countByKeySchema),
+  mentorSessions: z.array(countByKeySchema),
+  community: z.object({
+    posts: z.number().int().nonnegative(),
+    postsLast7Days: z.number().int().nonnegative(),
+    comments: z.number().int().nonnegative(),
+  }),
+});
+export type AdminOverview = z.infer<typeof adminOverviewSchema>;
+
+export const adminPostListFiltersSchema = z.object({
+  query: z.string().max(200).optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(50).default(20),
+});
+export type AdminPostListFilters = z.input<typeof adminPostListFiltersSchema>;
+export type ParsedAdminPostListFilters = z.output<typeof adminPostListFiltersSchema>;
+
+export const adminPostSummarySchema = z.object({
+  id: z.string().uuid(),
+  type: z.nativeEnum(PostType),
+  body: z.string(),
+  createdAt: z.string().datetime(),
+  author: z.object({
+    id: z.string().uuid(),
+    fullName: z.string(),
+    email: z.string(),
+    role: z.nativeEnum(UserRole),
+    suspended: z.boolean(),
+  }),
+  comments: z.number().int().nonnegative(),
+  likes: z.number().int().nonnegative(),
+});
+export type AdminPostSummary = z.infer<typeof adminPostSummarySchema>;
+
+export const removePostInputSchema = z.object({
+  reason: z.string().trim().min(3, "Say briefly why").max(500),
+});
+export type RemovePostInput = z.infer<typeof removePostInputSchema>;
+
+export const adminAuditFiltersSchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(30),
+});
+export type AdminAuditFilters = z.input<typeof adminAuditFiltersSchema>;
+export type ParsedAdminAuditFilters = z.output<typeof adminAuditFiltersSchema>;
+
+/** One thing an admin account did: signed in, suspended someone, removed a post, changed a plan limit. */
+export const adminAuditEntrySchema = z.object({
+  id: z.string().uuid(),
+  action: z.string(),
+  entityType: z.string(),
+  entityId: z.string(),
+  actorEmail: z.string().nullable(),
+  ipAddress: z.string().nullable(),
+  metadata: z.record(z.unknown()).nullable(),
+  createdAt: z.string().datetime(),
+});
+export type AdminAuditEntry = z.infer<typeof adminAuditEntrySchema>;
 
 /**
  * Live dependency status for the admin System Health panel.

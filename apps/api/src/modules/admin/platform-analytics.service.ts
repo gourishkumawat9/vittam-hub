@@ -1,7 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { Prisma } from "@prisma/client";
-import type { AdminUserListFilters, SignupsFilters } from "@vittamhub/types";
-import { buildPaginatedResult, paginationToOffset } from "@vittamhub/utils";
+import type { AdminOverview, SignupsFilters } from "@vittamhub/types";
 
 import { PrismaService } from "../../database/prisma/prisma.service";
 
@@ -9,9 +8,8 @@ import { PrismaService } from "../../database/prisma/prisma.service";
 const REAL_USER = { isDemo: false } as const;
 
 /**
- * Platform-wide, read-only metrics for the admin panel — no PII beyond what
- * the existing verification-overview lists already expose, no ban/edit/
- * role-change action anywhere (CLAUDE.md §6: no manual gatekeeping).
+ * Platform-wide, read-only numbers for the admin panel. The member list and
+ * the suspend action live in AdminMembersService.
  */
 @Injectable()
 export class PlatformAnalyticsService {
@@ -32,7 +30,7 @@ export class PlatformAnalyticsService {
     const rows = await this.prisma.$queryRaw<{ bucket: Date; count: bigint }[]>`
       SELECT date_trunc(${filters.bucket}, "createdAt") AS bucket, COUNT(*) AS count
       FROM "users"
-      WHERE "isDemo" = false
+      WHERE "isDemo" = false AND "role" <> 'ADMIN'
       GROUP BY bucket
       ORDER BY bucket DESC
       LIMIT ${filters.limit}
@@ -58,31 +56,71 @@ export class PlatformAnalyticsService {
     }));
   }
 
-  async listUsers(filters: AdminUserListFilters) {
-    const where: Prisma.UserWhereInput = {
-      ...(filters.query
-        ? {
-            OR: [
-              { email: { contains: filters.query, mode: "insensitive" } },
-              { fullName: { contains: filters.query, mode: "insensitive" } },
-            ],
-          }
-        : {}),
-      ...(filters.role?.length ? { role: { in: filters.role } } : {}),
-    };
+  /** The admin home page's numbers in one request. Real members only: no demo logins, no deleted accounts, not the admin accounts themselves. */
+  async getOverview(): Promise<AdminOverview> {
+    const member = { isDemo: false, deletedAt: null, role: { not: "ADMIN" } } satisfies Prisma.UserWhereInput;
+    const owner = { owner: member };
+    const day = 24 * 60 * 60 * 1000;
+    const since = (days: number) => new Date(Date.now() - days * day);
 
-    const { skip, take } = paginationToOffset(filters.page, filters.pageSize);
-    const [items, totalItems] = await Promise.all([
-      this.prisma.user.findMany({
-        where,
-        skip,
-        take,
-        orderBy: { createdAt: "desc" },
-        select: { id: true, email: true, fullName: true, role: true, verificationStatus: true, isDemo: true, createdAt: true },
+    const [
+      byRole,
+      joinedLast7Days,
+      joinedLast30Days,
+      suspended,
+      withoutProfile,
+      startups,
+      unregisteredStartups,
+      investors,
+      mentors,
+      incubators,
+      universities,
+      connectRequests,
+      mentorSessions,
+      posts,
+      postsLast7Days,
+      comments,
+    ] = await Promise.all([
+      this.prisma.user.groupBy({ by: ["role"], where: member, _count: true }),
+      this.prisma.user.count({ where: { ...member, createdAt: { gte: since(7) } } }),
+      this.prisma.user.count({ where: { ...member, createdAt: { gte: since(30) } } }),
+      this.prisma.user.count({ where: { ...member, suspendedAt: { not: null } } }),
+      this.prisma.user.count({
+        where: {
+          ...member,
+          startup: null,
+          investorProfile: null,
+          mentorProfile: null,
+          incubatorProfile: null,
+          universityProfile: null,
+        },
       }),
-      this.prisma.user.count({ where }),
+      this.prisma.startup.count({ where: { ...owner, deletedAt: null } }),
+      this.prisma.startup.count({ where: { ...owner, deletedAt: null, registrationStatus: { not: "REGISTERED" } } }),
+      this.prisma.investor.count({ where: owner }),
+      this.prisma.mentorProfile.count({ where: owner }),
+      this.prisma.incubatorProfile.count({ where: owner }),
+      this.prisma.universityProfile.count({ where: owner }),
+      this.prisma.connection.groupBy({ by: ["status"], where: { requester: member }, _count: true }),
+      this.prisma.mentorBookingRequest.groupBy({ by: ["status"], where: { founder: member }, _count: true }),
+      this.prisma.post.count({ where: { author: member } }),
+      this.prisma.post.count({ where: { author: member, createdAt: { gte: since(7) } } }),
+      this.prisma.comment.count({ where: { author: member } }),
     ]);
 
-    return buildPaginatedResult(items, totalItems, filters.page, filters.pageSize);
+    return {
+      members: {
+        total: byRole.reduce((sum, row) => sum + row._count, 0),
+        byRole: byRole.map((row) => ({ key: row.role, count: row._count })).sort((a, b) => b.count - a.count),
+        joinedLast7Days,
+        joinedLast30Days,
+        suspended,
+        withoutProfile,
+      },
+      profiles: { startups, unregisteredStartups, investors, mentors, incubators, universities },
+      connectRequests: connectRequests.map((row) => ({ key: row.status, count: row._count })),
+      mentorSessions: mentorSessions.map((row) => ({ key: row.status, count: row._count })),
+      community: { posts, postsLast7Days, comments },
+    };
   }
 }

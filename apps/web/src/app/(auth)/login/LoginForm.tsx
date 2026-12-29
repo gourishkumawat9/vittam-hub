@@ -22,6 +22,7 @@ const OAUTH_ERRORS: Record<string, string> = {
   oauth_email:
     "We couldn't get a verified email address from that account. Verify your email with the provider, or use your email and password.",
   oauth_closed: "That account has been deleted. You can create a new one.",
+  oauth_suspended: "This account has been suspended. Write to the VittamHub team if you think this is a mistake.",
   oauth_failed: "That sign-in didn't complete. Please try again.",
 };
 

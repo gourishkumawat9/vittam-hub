@@ -1,9 +1,11 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 import type { Prisma } from "@prisma/client";
-import type { CommunityFeedFilters, CreatePostInput, UserRole } from "@vittamhub/types";
+import type { CommunityFeedFilters, CreatePostInput } from "@vittamhub/types";
 import { buildPaginatedResult, paginationToOffset } from "@vittamhub/utils";
 
+import { isAllowlistedAdmin } from "../../common/admin/admin-allowlist";
 import { isDemoViewer } from "../../common/demo/demo-scope";
+import type { AuthenticatedUser } from "../../common/types/authenticated-user";
 import { rolesHiddenFrom } from "../../common/visibility/member-visibility";
 import { PrismaService } from "../../database/prisma/prisma.service";
 
@@ -20,8 +22,11 @@ const CLOCK_SLACK_MS = 5 * 60_000;
 export class PostsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(authorId: string, authorRole: UserRole, input: CreatePostInput) {
-    if (input.type === "ANNOUNCEMENT" && authorRole !== "ADMIN") {
+  async create(author: AuthenticatedUser, input: CreatePostInput) {
+    const authorId = author.sub;
+    // The VittamHub team speaks for the platform: an ADMIN account on the
+    // admin list (common/admin/admin-allowlist.ts), not the role alone.
+    if (input.type === "ANNOUNCEMENT" && !isAllowlistedAdmin(author)) {
       throw new ForbiddenException("Only admins can post announcements");
     }
 
@@ -66,7 +71,8 @@ export class PostsService {
     const where: Prisma.PostWhereInput = {
       // Demo accounts post into their own feed; real users never see demo posts (common/demo/demo-scope.ts).
       // A founder doesn't see posts by members founders can't see yet (common/visibility/member-visibility.ts).
-      author: { isDemo: await isDemoViewer(this.prisma, userId), role: { notIn: await rolesHiddenFrom(this.prisma, userId) } },
+      // A suspended member's posts drop out until the admin restores them (modules/admin).
+      author: { isDemo: await isDemoViewer(this.prisma, userId), role: { notIn: await rolesHiddenFrom(this.prisma, userId) }, suspendedAt: null },
       ...(filters.type?.length ? { type: { in: filters.type } } : {}),
       ...(filters.startupId ? { startupId: filters.startupId } : {}),
       ...(filters.bookmarkedOnly ? { bookmarks: { some: { userId } } } : {}),
@@ -111,12 +117,32 @@ export class PostsService {
     return buildPaginatedResult(forViewer, totalItems, filters.page, filters.pageSize);
   }
 
-  /** Authors delete their own posts. An admin can take any post down: a public feed needs a way to remove abuse. */
-  async remove(callerId: string, callerRole: UserRole, postId: string) {
+  /**
+   * Authors delete their own posts. An admin (on the admin list, not the role
+   * alone) can take any post down: a public feed needs a way to remove abuse.
+   * That goes in the audit log, as it does from the admin panel.
+   */
+  async remove(caller: AuthenticatedUser, postId: string) {
     const post = await this.prisma.post.findUnique({ where: { id: postId } });
     if (!post) throw new NotFoundException("Post not found");
-    if (post.authorId !== callerId && callerRole !== "ADMIN") throw new ForbiddenException("Not your post");
-    await this.prisma.post.delete({ where: { id: postId } });
+    const ownPost = post.authorId === caller.sub;
+    if (!ownPost && !isAllowlistedAdmin(caller)) throw new ForbiddenException("Not your post");
+    await this.prisma.$transaction([
+      this.prisma.post.delete({ where: { id: postId } }),
+      ...(ownPost
+        ? []
+        : [
+            this.prisma.auditLog.create({
+              data: {
+                actorId: caller.sub,
+                action: "admin.post_removed",
+                entityType: "Post",
+                entityId: postId,
+                metadata: { reason: "Removed from the community feed", authorId: post.authorId, type: post.type, excerpt: post.body.slice(0, 280) },
+              },
+            }),
+          ]),
+    ]);
     return { deleted: true };
   }
 }

@@ -1,327 +1,183 @@
 "use client";
 
-import {
-  useAdminUsers,
-  useConnectionAcceptanceRate,
-  usePlanLimits,
-  usePlatformTotals,
-  useSignups,
-  useUpdatePlanLimit,
-  useVerificationFunnel,
-  useVerificationOverview,
-} from "@vittamhub/api-client";
-import { UserRole, type AdminUserListFilters, type PlanLimit, type VerificationOverview } from "@vittamhub/types";
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle, EmptyState, Input, ProgressBar, Select, Skeleton } from "@vittamhub/ui";
-import { Users2 } from "@vittamhub/ui/icons";
-import { useState } from "react";
+import { useAdminOverview, useSignups } from "@vittamhub/api-client";
+import type { AdminOverview } from "@vittamhub/types";
+import { Button, Card, ErrorState, Skeleton } from "@vittamhub/ui";
+import Link from "next/link";
 
-import { ListRowsSkeleton } from "@/components/dashboard/ListRowsSkeleton";
+import { PageHeader } from "@/components/dashboard/PageHeader";
 import { StatTilesSkeleton } from "@/components/dashboard/StatTilesSkeleton";
 import { SystemHealthCard } from "@/components/dashboard/admin/SystemHealthCard";
+import { BOOKING_STATUS_LABEL, CONNECTION_STATUS_LABEL, ROLE_LABEL_PLURAL } from "@/components/dashboard/admin/labels";
+import { TEAM_EMAIL } from "@/data/contact";
 
-const ENTITY_LABEL: Record<keyof VerificationOverview["counts"], string> = {
-  startup: "Startups",
-  investor: "Investors",
-  mentorProfile: "Mentors",
-  incubatorProfile: "Incubators",
-};
+function StatTile({ label, value, hint, href }: { label: string; value: number; hint?: string; href?: string }) {
+  const body = (
+    <Card className="flex h-full flex-col gap-1 py-4">
+      <p className="text-xs text-text-secondary">{label}</p>
+      <p className="font-numeric text-2xl font-bold text-text-primary">{value}</p>
+      {hint && <p className="text-xs text-text-secondary">{hint}</p>}
+    </Card>
+  );
+  return href ? (
+    <Link href={href} className="rounded-card transition-shadow hover:shadow-md">
+      {body}
+    </Link>
+  ) : (
+    body
+  );
+}
 
-const STATUS_BADGE_VARIANT: Record<string, "success" | "warning" | "neutral" | "danger"> = {
-  VERIFIED: "success",
-  PENDING: "warning",
-  UNVERIFIED: "neutral",
-  REJECTED: "danger",
-};
-
-function VerificationOverviewSection() {
-  const { data, isLoading } = useVerificationOverview();
-
+/** A labelled list of counts, biggest first, with a bar for each so the split reads at a glance. */
+function CountList({ title, rows, labels, empty }: { title: string; rows: { key: string; count: number }[]; labels: Record<string, string>; empty: string }) {
+  const max = Math.max(1, ...rows.map((row) => row.count));
   return (
-    <section className="flex flex-col gap-4">
-      <div>
-        <h2 className="heading-6">Verification overview</h2>
-        <p className="text-sm text-text-secondary">
-          Read-only. Every profile&apos;s verification status is computed automatically from submitted documents and
-          profile completeness. There is no manual approve/reject step here.
-        </p>
-      </div>
-      {isLoading || !data ? (
-        <StatTilesSkeleton count={4} />
+    <Card className="flex flex-col gap-4">
+      <h2 className="font-heading text-sm font-semibold text-text-primary">{title}</h2>
+      {rows.length === 0 ? (
+        <p className="text-xs text-text-secondary">{empty}</p>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {(Object.keys(ENTITY_LABEL) as (keyof VerificationOverview["counts"])[]).map((entity) => (
-            <Card key={entity}>
-              <CardHeader>
-                <CardTitle>{ENTITY_LABEL[entity]}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-wrap gap-2">
-                {data.counts[entity].length === 0 ? (
-                  <span className="text-sm text-text-secondary">No profiles yet</span>
-                ) : (
-                  data.counts[entity].map((entry) => (
-                    <Badge key={entry.status} variant={STATUS_BADGE_VARIANT[entry.status] ?? "neutral"}>
-                      {entry.status} · <span className="font-numeric">{entry.count}</span>
-                    </Badge>
-                  ))
-                )}
-              </CardContent>
-            </Card>
+        <ul className="flex flex-col gap-2">
+          {rows.map((row) => (
+            <li key={row.key} className="flex items-center gap-4 text-xs">
+              <span className="w-36 shrink-0 truncate text-text-secondary">{labels[row.key] ?? row.key}</span>
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-background-secondary">
+                <div className="h-full rounded-full bg-brand-primary" style={{ width: `${(row.count / max) * 100}%` }} />
+              </div>
+              <span className="w-8 shrink-0 text-right font-numeric text-text-primary">{row.count}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-    </section>
+    </Card>
   );
 }
 
-const PLAN_LABEL: Record<string, string> = {
-  FREE: "Free",
-  FOUNDER_PRO: "Founder Pro",
-  INVESTOR_PRO: "Investor Pro",
-  ENTERPRISE: "Enterprise",
-};
-
-function PlanLimitRow({ planLimit }: { planLimit: PlanLimit }) {
-  const updatePlanLimit = useUpdatePlanLimit();
-  const [value, setValue] = useState(planLimit.monthlyConnectRequestLimit?.toString() ?? "");
-
-  const save = () => {
-    const trimmed = value.trim();
-    updatePlanLimit.mutate({
-      plan: planLimit.plan,
-      input: { monthlyConnectRequestLimit: trimmed === "" ? null : Number(trimmed) },
-    });
-  };
-
-  return (
-    <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-      <div>
-        <p className="text-sm font-medium text-text-primary">{PLAN_LABEL[planLimit.plan] ?? planLimit.plan}</p>
-        <p className="text-xs text-text-secondary">Monthly connect requests. Blank means unlimited.</p>
-      </div>
-      <div className="flex items-center gap-2">
-        <div className="w-28">
-          <Input type="number" min={0} placeholder="Unlimited" className="font-numeric" value={value} onChange={(e) => setValue(e.target.value)} />
-        </div>
-        <Button size="sm" onClick={save} isLoading={updatePlanLimit.isPending}>
-          Save
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-function PlatformTotalsSection() {
-  const { data: totals, isLoading } = usePlatformTotals();
-
-  if (isLoading || !totals) return <StatTilesSkeleton count={4} />;
-
-  const tiles: { label: string; value: number }[] = [
-    { label: "Users", value: totals.users },
-    { label: "Startups", value: totals.startups },
-    { label: "Investors", value: totals.investors },
-    { label: "Connect requests", value: totals.connections },
-  ];
-
-  return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {tiles.map((tile) => (
-        <Card key={tile.label} className="py-4">
-          <p className="text-xs text-text-secondary">{tile.label}</p>
-          <p className="font-numeric text-2xl font-bold text-text-primary">{tile.value}</p>
-        </Card>
-      ))}
-    </div>
-  );
-}
-
-function SignupsSection() {
+function SignupsCard() {
   const { data: buckets, isLoading } = useSignups({ bucket: "week", limit: 12 });
   const max = Math.max(1, ...(buckets?.map((b) => b.count) ?? []));
 
   return (
     <Card className="flex flex-col gap-4">
-      <h2 className="font-heading text-sm font-semibold text-text-primary">Signups per week</h2>
+      <h2 className="font-heading text-sm font-semibold text-text-primary">New sign-ups per week</h2>
       {isLoading ? (
         <Skeleton className="h-32 w-full" />
       ) : buckets && buckets.length > 0 ? (
-        <div className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-2">
           {buckets.map((bucket) => (
-            <div key={bucket.bucket} className="flex items-center gap-4 text-xs">
+            <li key={bucket.bucket} className="flex items-center gap-4 text-xs">
               <span className="w-20 shrink-0 truncate text-text-secondary">
                 {new Date(bucket.bucket).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
               </span>
               <div className="h-2 flex-1 overflow-hidden rounded-full bg-background-secondary">
                 <div className="h-full rounded-full bg-brand-primary" style={{ width: `${(bucket.count / max) * 100}%` }} />
               </div>
-              <span className="w-6 shrink-0 text-right font-numeric text-text-primary">{bucket.count}</span>
-            </div>
+              <span className="w-8 shrink-0 text-right font-numeric text-text-primary">{bucket.count}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
-        <p className="text-xs text-text-secondary">No signups yet.</p>
+        <p className="text-xs text-text-secondary">No sign-ups yet.</p>
       )}
     </Card>
   );
 }
 
-function ConnectionAcceptanceSection() {
-  const { data, isLoading } = useConnectionAcceptanceRate();
-
+function Overview({ data }: { data: AdminOverview }) {
   return (
-    <Card className="flex flex-col gap-4">
-      <h2 className="font-heading text-sm font-semibold text-text-primary">Connect request acceptance rate</h2>
-      {isLoading || !data ? (
-        <Skeleton className="h-8 w-full" />
-      ) : data.rate != null ? (
-        <>
-          <ProgressBar value={Math.round(data.rate * 100)} />
-          <p className="text-xs text-text-secondary">
-            {data.accepted} accepted · {data.declined} declined
-          </p>
-        </>
-      ) : (
-        <p className="text-xs text-text-secondary">No responded requests yet.</p>
-      )}
-    </Card>
-  );
-}
-
-const FUNNEL_BADGE_VARIANT: Record<string, "success" | "warning" | "neutral" | "danger"> = {
-  UNVERIFIED: "neutral",
-  PENDING: "warning",
-  VERIFIED: "success",
-  REJECTED: "danger",
-};
-
-function VerificationFunnelSection() {
-  const { data: funnel, isLoading } = useVerificationFunnel();
-
-  return (
-    <Card className="flex flex-col gap-4">
-      <h2 className="font-heading text-sm font-semibold text-text-primary">Startup verification funnel</h2>
-      {isLoading || !funnel ? (
-        <div className="flex flex-wrap gap-2">
-          <Skeleton className="h-6 w-20 rounded-full" />
-          <Skeleton className="h-6 w-24 rounded-full" />
-          <Skeleton className="h-6 w-16 rounded-full" />
+    <>
+      <section className="flex flex-col gap-4">
+        <h2 className="heading-6">Members</h2>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <StatTile label="Members" value={data.members.total} hint="Real accounts, not demo logins or admins" href="/admin/members" />
+          <StatTile label="Joined this week" value={data.members.joinedLast7Days} hint={`${data.members.joinedLast30Days} in the last 30 days`} />
+          <StatTile label="Haven't set up a profile" value={data.members.withoutProfile} hint="Signed up, no public profile yet" />
+          <StatTile label="Suspended" value={data.members.suspended} href="/admin/members?status=suspended" />
         </div>
-      ) : (
-        <div className="flex flex-wrap items-center gap-2">
-          {funnel.map((stage) => (
-            <Badge key={stage.stage} variant={FUNNEL_BADGE_VARIANT[stage.stage] ?? "neutral"}>
-              {stage.stage} · <span className="font-numeric">{stage.count}</span>
-            </Badge>
-          ))}
+        <div className="grid gap-4 lg:grid-cols-2">
+          <CountList title="Members by type" rows={data.members.byRole} labels={ROLE_LABEL_PLURAL} empty="Nobody has signed up yet." />
+          <SignupsCard />
         </div>
-      )}
-    </Card>
-  );
-}
+      </section>
 
-const ROLE_OPTIONS = Object.values(UserRole).map((role) => ({ label: role.replace(/_/g, " "), value: role }));
-
-function AdminUsersSection() {
-  const [filters, setFilters] = useState<AdminUserListFilters>({ page: 1, pageSize: 20 });
-  const { data, isLoading } = useAdminUsers(filters);
-  const items = data?.items ?? [];
-
-  return (
-    <section className="flex flex-col gap-4">
-      <div>
-        <h2 className="heading-6">Users</h2>
-        <p className="text-sm text-text-secondary">Read-only list/search. No ban, edit, or role-change actions here.</p>
-      </div>
-
-      <div className="flex flex-wrap gap-4">
-        <div className="max-w-xs flex-1">
-          <Input
-            placeholder="Search by name or email…"
-            value={filters.query ?? ""}
-            onChange={(e) => setFilters({ ...filters, query: e.target.value || undefined, page: 1 })}
+      <section className="flex flex-col gap-4">
+        <h2 className="heading-6">Profiles</h2>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+          <StatTile
+            label="Startups"
+            value={data.profiles.startups}
+            hint={`${data.profiles.unregisteredStartups} not registered as a company yet`}
           />
+          <StatTile label="Investors" value={data.profiles.investors} />
+          <StatTile label="Mentors" value={data.profiles.mentors} />
+          <StatTile label="Incubators" value={data.profiles.incubators} />
+          <StatTile label="Universities" value={data.profiles.universities} />
         </div>
-        <div className="w-48">
-          <Select
-            placeholder="All roles"
-            options={ROLE_OPTIONS}
-            value={filters.role?.[0]}
-            onChange={(role) => setFilters({ ...filters, role: role ? [role as (typeof UserRole)[keyof typeof UserRole]] : undefined, page: 1 })}
-          />
-        </div>
-      </div>
+      </section>
 
-      {isLoading ? (
-        <ListRowsSkeleton count={5} />
-      ) : items.length > 0 ? (
-        <Card className="p-0">
-          <div className="flex flex-col divide-y divide-border">
-            {items.map((u) => (
-              <div key={u.id} className="flex items-center justify-between gap-4 px-4 py-2.5 text-sm">
-                <div>
-                  <p className="font-medium text-text-primary">{u.fullName}</p>
-                  <p className="text-xs text-text-secondary">{u.email}</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Badge variant="neutral">{u.role}</Badge>
-                  <Badge variant={u.verificationStatus === "VERIFIED" ? "success" : "neutral"}>{u.verificationStatus}</Badge>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-      ) : (
-        <EmptyState icon={Users2} title="No users found" description="Try a different search or role filter." />
-      )}
-    </section>
+      <section className="flex flex-col gap-4">
+        <h2 className="heading-6">Connections and mentorship</h2>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <CountList title="Connect requests to investors" rows={data.connectRequests} labels={CONNECTION_STATUS_LABEL} empty="No connect requests yet." />
+          <Card className="flex flex-col gap-4">
+            <h2 className="font-heading text-sm font-semibold text-text-primary">Mentorship requests</h2>
+            <p className="text-sm text-text-secondary">
+              Founders ask for a mentor by email, so those requests arrive in the team inbox (<span className="font-medium text-text-primary">{TEAM_EMAIL}</span>),
+              not here. In-app mentor sessions open once mentors are visible to founders.
+            </p>
+            {data.mentorSessions.length > 0 && (
+              <ul className="flex flex-wrap gap-2 text-xs text-text-secondary">
+                {data.mentorSessions.map((row) => (
+                  <li key={row.key} className="rounded-md border border-border px-2 py-1">
+                    {BOOKING_STATUS_LABEL[row.key] ?? row.key}: <span className="font-numeric text-text-primary">{row.count}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="heading-6">Community</h2>
+          <Button size="sm" variant="secondary" asChild>
+            <Link href="/admin/community">Review posts</Link>
+          </Button>
+        </div>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+          <StatTile label="Posts" value={data.community.posts} href="/admin/community" />
+          <StatTile label="Posts this week" value={data.community.postsLast7Days} />
+          <StatTile label="Comments" value={data.community.comments} />
+        </div>
+      </section>
+    </>
   );
 }
 
-export default function AdminDashboardPage() {
-  const { data: planLimits, isLoading } = usePlanLimits();
+export default function AdminOverviewPage() {
+  const { data, isLoading, isError, refetch } = useAdminOverview();
 
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="heading-5">Admin</h1>
+      <PageHeader
+        title="Admin overview"
+        description="How VittamHub is doing today. Every number counts real members only: demo logins and deleted accounts are left out."
+      />
 
-      {/* First on the page on purpose: an operator's first question is whether
-          the platform is up, and there was previously no surface anywhere that
-          answered it — an outage went unnoticed for two days. */}
-      <SystemHealthCard />
+      {isLoading ? (
+        <StatTilesSkeleton count={4} />
+      ) : isError || !data ? (
+        <ErrorState title="Couldn't load the numbers" onRetry={() => refetch()} />
+      ) : (
+        <Overview data={data} />
+      )}
 
+      {/* An operator's other first question: is the platform up? An outage once went unnoticed for two days. */}
       <section className="flex flex-col gap-4">
-        <div>
-          <h2 className="heading-6">Platform overview</h2>
-          <p className="text-sm text-text-secondary">Real, read-only counts. No manual moderation actions anywhere in this panel.</p>
-        </div>
-        <PlatformTotalsSection />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <SignupsSection />
-          <ConnectionAcceptanceSection />
-        </div>
-        <VerificationFunnelSection />
+        <h2 className="heading-6">System health</h2>
+        <SystemHealthCard />
       </section>
-
-      <section className="flex flex-col gap-4">
-        <div>
-          <h2 className="heading-6">Connect request limits</h2>
-          <p className="text-sm text-text-secondary">
-            Controls how many investor connect requests a founder can send per calendar month, per plan.
-          </p>
-        </div>
-        {isLoading ? (
-          <ListRowsSkeleton count={4} />
-        ) : (
-          <Card className="p-0">
-            <div className="flex flex-col divide-y divide-border">
-              {planLimits?.map((planLimit) => <PlanLimitRow key={planLimit.plan} planLimit={planLimit} />)}
-            </div>
-          </Card>
-        )}
-      </section>
-
-      <VerificationOverviewSection />
-
-      <AdminUsersSection />
     </div>
   );
 }

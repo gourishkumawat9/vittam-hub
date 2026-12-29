@@ -259,13 +259,21 @@ describe("Auth (e2e)", () => {
       expect(res.status).toBe(401);
     });
 
-    it("allows an ADMIN through the admin route", async () => {
+    it("allows an ADMIN on ADMIN_EMAILS, with two-step sign-in on, through the admin route", async () => {
       const admin = await createUser({ role: "ADMIN", emailVerified: true });
       const login = await loginViaApi(app, admin.email, TEST_PASSWORD);
-      const res = await request(app.getHttpServer())
-        .get("/v1/admin/plan-limits")
-        .set("Cookie", cookieHeader(login.cookies));
-      expect(res.status).toBe(200);
+      const previous = process.env.ADMIN_EMAILS;
+      process.env.ADMIN_EMAILS = admin.email;
+      try {
+        // Turned on after signing in: with it on, signing in would ask for a code.
+        await testDb.user.update({ where: { id: admin.id }, data: { twoFactorEnabled: true } });
+        const res = await request(app.getHttpServer())
+          .get("/v1/admin/plan-limits")
+          .set("Cookie", cookieHeader(login.cookies));
+        expect(res.status).toBe(200);
+      } finally {
+        process.env.ADMIN_EMAILS = previous;
+      }
     });
   });
 });

@@ -16,9 +16,14 @@ export async function isDemoViewer(prisma: Pick<PrismaService, "user">, userId?:
   return user?.isDemo ?? false;
 }
 
-/** Where-clause fragment for any profile model whose owner relation is `owner`. */
+/**
+ * Where-clause fragment for any profile model whose owner relation is `owner`:
+ * the viewer's own sandbox, and never an account the VittamHub admin has
+ * suspended (modules/admin), so one fragment takes a suspended member out of
+ * every directory, search and recommendation at once.
+ */
 export function sameSandbox(viewerIsDemo: boolean) {
-  return { owner: { isDemo: viewerIsDemo } };
+  return { owner: { isDemo: viewerIsDemo, suspendedAt: null } };
 }
 
 /** True when two accounts may interact (connect, book, message): both demo or both real. */
